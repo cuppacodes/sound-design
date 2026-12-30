@@ -14,7 +14,11 @@ REPO = "cuppacodes/audio-library"
 BASE = f"https://raw.githubusercontent.com/{REPO}/main"
 CC = "https://creativecommons.org/licenses/by/4.0/"
 HEADER = "<!-- Generated from tracks.json by sound-design/scripts/library.py -->"
-SOURCE = {"procedural": "Procedural engine", "studio": "Sound plugin and editing"}
+SOURCE = {
+    "neural": "Local neural synthesis and scene processing",
+    "procedural": "Procedural engine",
+    "studio": "Sound plugin and editing",
+}
 
 
 def ffmpeg():
@@ -50,9 +54,10 @@ def preview(wav, path):
 
 
 def check_files(root, tracks):
-    if set(tracks) != set(SOURCE):
+    if set(tracks) not in (set(SOURCE), set(SOURCE) - {"neural"}):
         raise ValueError("unexpected track groups")
-    for group, items in tracks.items():
+    for group in SOURCE:
+        items = tracks.get(group, {})
         expected = set()
         for slug in items:
             if not re.fullmatch("[a-z][a-z0-9_]{0,31}", slug):
@@ -60,6 +65,8 @@ def check_files(root, tracks):
             expected.update([slug + ".wav", slug + ".mp3"])
             if group == "procedural":
                 expected.add(slug + ".json")
+            elif group == "neural":
+                expected.update((slug + ".json", slug + ".source.wav"))
         folder = root / group
         if folder.is_symlink():
             raise ValueError(f"linked track folder: {group}")
@@ -142,8 +149,16 @@ def catalog(root, encode=False):
         ),
     ]
     for group, source in SOURCE.items():
+        if group not in tracks:
+            continue
         lines.extend(["", f"## {source}", ""])
-        if group == "procedural":
+        if group == "neural":
+            lines.append(
+                "V6 starts with a local [MOSS-SoundEffect v2](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) "
+                "generation from text. Download the JSON and its source WAV together. "
+                "Recreate or edit the mix on CPU with the [V6 replay guide](https://github.com/cuppacodes/sound-design/blob/main/references/neural.md)."
+            )
+        elif group == "procedural":
             lines.append(
                 "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
                 "in the skill folder. For a moving FiveM emitter, remove each layer's `travel` "
@@ -239,6 +254,24 @@ def catalog(root, encode=False):
                         raise ValueError(f"unlisted reference in {recipe.name}")
                     row["references"] = [f"studio/{name}" for name in sorted(references)]
                 patch_link = f"[JSON]({base}.json)"
+            elif group == "neural":
+                from foley.neural import RATE, replay
+
+                p = json.loads(recipe.read_text(encoding="utf-8-sig"))
+                mix = replay(p, root / (base + ".source.wav"))
+                if rate != RATE or len(mix) != frames or channels != (2 if mix.ndim == 2 else 1):
+                    raise ValueError(f"V6 format mismatch: {recipe}")
+                if np.max(np.abs(np.rint(mix.ravel() * 32767) - pcm)) > 1:
+                    raise ValueError(f"V6 recipe does not reproduce WAV: {recipe}")
+                row.update(
+                    recipe=f"{BASE}/{base}.json",
+                    source_wav=f"{BASE}/{base}.source.wav",
+                    source_sha256=p["source_sha256"],
+                    model=p["model"],
+                    revision=p["revision"],
+                    loop=False,
+                )
+                patch_link = f"[JSON]({base}.json) / [source]({row['source_wav']})"
             if encode and not mp3.exists():
                 with tempfile.TemporaryDirectory(dir=root) as tmp:
                     temp = Path(tmp) / mp3.name

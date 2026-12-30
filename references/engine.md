@@ -2,6 +2,10 @@
 
 Run from the skill folder or use the absolute path to `scripts/synth.py`. Relative outputs follow the caller's working directory. Render into the project or a fresh folder. No files are overwritten. Inspect and audition before sharing.
 
+## V6 local neural effects
+
+See the [V6 guide](neural.md) for local CUDA generation, editing a saved source on CPU, acoustic controls and matched V5 comparisons. The separate `neural` command keeps pretrained models out of scratch mode.
+
 ## V5 from scratch
 
 These three independent presets keep the scratch guard on. Use `--stems` for the named layers. All stems start at time zero with their original placement, gain and room returns. Trim leading silence for isolated playback. For a dry mono source set `space.wet_db` to -80 in a copy of the JSON and render with `--mono`. The report also has its own reflections.

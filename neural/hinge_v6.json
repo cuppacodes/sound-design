@@ -1,0 +1,45 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "An old wooden door creaks open very slowly with a long drawn-out squeal from the hinges. Detailed close up creaking sound.",
+  "seconds": 4,
+  "seed": 947,
+  "guidance": 4,
+  "steps": 100,
+  "stereo": true,
+  "peak_db": -4,
+  "start": 0.697,
+  "end": 3.72,
+  "material": "timber",
+  "body_db": -17,
+  "highpass": 54,
+  "air": 0.019,
+  "paths": [
+    [
+      1.8,
+      -19,
+      6300,
+      -0.8
+    ],
+    [
+      3.6,
+      -16,
+      4400,
+      0.74
+    ],
+    [
+      5.2,
+      -21,
+      3400,
+      -0.6
+    ],
+    [
+      9.4,
+      -23,
+      2730,
+      0.58
+    ]
+  ],
+  "fade_ms": 90,
+  "source_sha256": "13f8d9f1ebb794373f34ce5bc9ea1be610042f9eb0457a43c13a9df717e6af41"
+}

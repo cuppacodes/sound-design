@@ -1,0 +1,37 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "A single mallard duck quacking rhythmically, several natural quacks decrescendo, field recording of a duck at close range.",
+  "seconds": 3.8,
+  "seed": 735,
+  "guidance": 4,
+  "steps": 100,
+  "stereo": true,
+  "peak_db": -10.3,
+  "start": 0.187,
+  "end": 3.66,
+  "highpass": 160,
+  "air": 0.012,
+  "paths": [
+    [
+      2.2,
+      -18,
+      4200,
+      0.58
+    ],
+    [
+      7.6,
+      -22,
+      4770,
+      -0.43
+    ],
+    [
+      24.6,
+      -27,
+      2470,
+      0.83
+    ]
+  ],
+  "fade_ms": 110,
+  "source_sha256": "5ed0745b61f8a07185590601ffec427ee87cf70a738dacbd22a2d8e75f24f3d7"
+}

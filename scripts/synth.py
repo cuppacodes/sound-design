@@ -93,6 +93,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="show built-in presets")
+    neural = commands.add_parser(
+        "neural", help="V6 local text-to-effect or replay of a saved dry take"
+    )
+    choice = neural.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--prompt", help="describe an original sound effect")
+    choice.add_argument("--recipe", help="V6 preset or recipe JSON")
+    neural.add_argument("-o", "--output", type=Path, required=True)
+    neural.add_argument("--source", type=Path, help="replay a saved V6 source WAV without a GPU")
+    neural.add_argument("--seed", type=int)
+    neural.add_argument("--seconds", type=float)
+    neural.add_argument("--takes", type=int, default=1)
+    channels = neural.add_mutually_exclusive_group()
+    channels.add_argument("--stereo", action="store_true", default=None)
+    channels.add_argument("--mono", action="store_false", dest="stereo", default=None)
     analyze_cmd = commands.add_parser(
         "analyze", help="measure a permitted local effect for resynthesis"
     )
@@ -142,6 +156,12 @@ def main():
                     f"{p.stem:12} {data['duration']:5.2f}s  "
                     f"{'loop' if data.get('loop') else 'shot'}  {', '.join(data['layers'])}"
                 )
+            for path in sorted((PRESETS.parent / "neural").glob("*.json")):
+                print(f"{path.stem:12} V6    neural --recipe {path.stem}")
+        elif args.action == "neural":
+            from foley.neural import export as export_neural
+
+            export_neural(args)
         elif args.action == "analyze":
             try:
                 from foley.analysis import analyze
@@ -155,6 +175,8 @@ def main():
             export(args)
         else:
             pack(args.folder, args.wavs, args.builder)
+    except ModuleNotFoundError as e:
+        parser.error(f"missing {e.name}. Install requirements.txt")
     except (
         ValueError,
         KeyError,

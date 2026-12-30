@@ -1,0 +1,45 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "Interior door gently squeaks open with a short uneven metallic creak and soft wood rattle, close microphone, quiet room.",
+  "seconds": 3,
+  "seed": 832,
+  "guidance": 4,
+  "steps": 100,
+  "stereo": true,
+  "peak_db": -2.7,
+  "start": 0,
+  "end": 2.92,
+  "material": "timber",
+  "body_db": -22,
+  "highpass": 48,
+  "air": 0.02,
+  "paths": [
+    [
+      2.1,
+      -19,
+      6600,
+      -0.89
+    ],
+    [
+      4.3,
+      -17,
+      4400,
+      0.8
+    ],
+    [
+      6.5,
+      -20,
+      3260,
+      -0.73
+    ],
+    [
+      9.4,
+      -24,
+      2480,
+      0.36
+    ]
+  ],
+  "fade_ms": 155,
+  "source_sha256": "756e14ce013e291f31cfbb463505db1ca1b5fabd3d0f4946d09194bec1ceadaa"
+}

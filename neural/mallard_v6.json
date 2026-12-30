@@ -1,0 +1,37 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "Loud clear quacking from a single mallard duck. Three distinct quacks in a row at close range.",
+  "seconds": 2.7,
+  "seed": 8152,
+  "guidance": 4,
+  "steps": 100,
+  "stereo": true,
+  "peak_db": -15.9,
+  "start": 0.418,
+  "end": 2.38,
+  "highpass": 145,
+  "air": 0.015,
+  "paths": [
+    [
+      4.6,
+      -23,
+      5600,
+      -0.73
+    ],
+    [
+      13.2,
+      -23,
+      3260,
+      0.66
+    ],
+    [
+      18,
+      -29,
+      2400,
+      -0.6
+    ]
+  ],
+  "fade_ms": 90,
+  "source_sha256": "718a3ce378d6a936ea43387efb9b4dd19cdec80a3513e68f5d48d23b54b5816a"
+}

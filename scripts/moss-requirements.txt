@@ -1,0 +1,21 @@
+# Isolated worker only. CPython 3.12, Windows or Linux x86-64.
+torch @ https://download.pytorch.org/whl/cu128/torch-2.9.0%2Bcu128-cp312-cp312-win_amd64.whl ; sys_platform == "win32"
+torchaudio @ https://download.pytorch.org/whl/cu128/torchaudio-2.9.0%2Bcu128-cp312-cp312-win_amd64.whl ; sys_platform == "win32"
+torchvision @ https://download.pytorch.org/whl/cu128/torchvision-0.24.0%2Bcu128-cp312-cp312-win_amd64.whl ; sys_platform == "win32"
+torch==2.9.0 ; sys_platform == "linux"
+torchaudio==2.9.0 ; sys_platform == "linux"
+torchvision==0.24.0 ; sys_platform == "linux"
+numpy==1.26.4
+einops==0.8.2
+tqdm==4.67.3
+safetensors==0.7.0
+transformers==4.57.1
+diffusers==0.37.1
+ftfy==6.3.1
+soundfile==0.13.1
+imageio==2.37.3
+descript-audiotools==0.7.2
+accelerate==1.13.0
+imageio-ffmpeg==0.8.2
+scipy==1.16.3
+setuptools==80.10.2

@@ -1,0 +1,57 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "A single loud handgun gunshot outdoors. One extremely sharp crack and deep concussive bang followed by a rolling echo fading into silence across a field. Clean isolated sound effect.",
+  "seconds": 4,
+  "seed": 844,
+  "guidance": 4,
+  "steps": 100,
+  "stereo": true,
+  "peak_db": -4,
+  "start": 0,
+  "end": 3.25,
+  "material": "shell",
+  "body_db": -17,
+  "highpass": 29,
+  "air": 0.042,
+  "paths": [
+    [
+      5.7,
+      -17,
+      4700,
+      -0.53
+    ],
+    [
+      15.4,
+      -18,
+      3900,
+      0.7
+    ],
+    [
+      61.5,
+      -21,
+      2870,
+      0.9
+    ],
+    [
+      78.2,
+      -20,
+      2360,
+      -0.86
+    ],
+    [
+      128.4,
+      -26,
+      1820,
+      0.4
+    ],
+    [
+      213,
+      -33,
+      1400,
+      -0.63
+    ]
+  ],
+  "fade_ms": 180,
+  "source_sha256": "07f9a308b9dc292afad53ee2b502281761529218e547d5db212ca5ec182d7712"
+}

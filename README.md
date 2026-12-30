@@ -8,6 +8,8 @@ The [worked hinge example](references/hinges.md) separates the quiet rub, the sh
 
 ## Render a sound
 
+For natural one-shots, try [V6 local neural synthesis](references/neural.md). Hear a [door hinge](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/hinge_v6.mp3), [mallard](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/duck_v6.mp3) or [outdoor report](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/gunshot_v6.mp3). The optional pretrained generator runs on a CUDA GPU. Replay and remix the saved takes with the regular CPU dependencies.
+
 Listen to [the public audio library](https://github.com/cuppacodes/audio-library) or use its [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [procedural engine](references/engine.md) runs offline on Python 3.10+ with NumPy and SciPy. From the repository root in an environment of your choice, run
@@ -22,7 +24,7 @@ python scripts/synth.py render out/door.json -o out/slower.wav --duration 1.8
 
 Each WAV has a matching JSON recipe. Edit its layers or start with [a preset](presets). Choose `--stereo` for listening or `--mono` for spatial playback in a game. The renderer needs no model weights, API key, audio hardware or game installation.
 
-Start with [V5](references/engine.md#v5-from-scratch) for `hinge_v5`, `duck_v5` and `gunshot_v5`. For vehicles use [V4](references/engine.md#v4-from-scratch) with `car_v4`, `motorbike_v4` and `siren_v4`. V3 through V5 enforce `--scratch` on render and replay. No recordings, profiles or Sound plugin are needed.
+For purely procedural sound start with [V5](references/engine.md#v5-from-scratch) for `hinge_v5`, `duck_v5` and `gunshot_v5`. For vehicles use [V4](references/engine.md#v4-from-scratch) with `car_v4`, `motorbike_v4` and `siren_v4`. V3 through V5 enforce `--scratch` on render and replay. No recordings, profiles or Sound plugin are needed.
 
 Read the [research and listening guide](references/realism.md). With FFmpeg or imageio-ffmpeg installed, run `python scripts/compare.py out/listen --v5` for three blind V4/V5 pairs. Omit `--v5` for the six V3/V4 pairs. Listen to `pairs.wav` before opening `key.txt`.
 

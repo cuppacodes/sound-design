@@ -51,18 +51,25 @@ def loudness(samples):
     return level
 
 
-def matched_pair(name, versions=("v3", "v4")):
+def matched_pair(name, versions=("v3", "v4"), library=None):
     pair = []
     for version in versions:
         preset = f"{name}_{version}"
-        patch = load_patch(preset)
-        _, y, _ = render(dict(patch, scratch=True, stereo=True, rate=RATE))
+        if version == "v6":
+            from foley.neural import replay
+
+            folder = library / "neural"
+            patch = json.loads((folder / f"{preset}.json").read_text(encoding="utf-8-sig"))
+            y = replay(dict(patch, stereo=True), folder / f"{preset}.source.wav")
+        else:
+            patch = load_patch(preset)
+            _, y, _ = render(dict(patch, scratch=True, stereo=True, rate=RATE))
         pair.append((preset, y, loudness(y)))
     target = min(-20, *(level for _, _, level in pair))
     return [(preset, y * db(target - level)) for preset, y, level in pair]
 
 
-def compare(folder, seed=None, v5=False):
+def compare(folder, seed=None, v5=False, v6=None):
     if folder.exists():
         raise FileExistsError("choose a new comparison folder")
     rng = random.Random(seed)
@@ -70,14 +77,14 @@ def compare(folder, seed=None, v5=False):
     key = []
     pause = np.zeros((int(0.36 * RATE), 2))
     # Counterbalance presentation order across effects.
-    names = REVISED if v5 else EFFECTS
-    versions = ("v4", "v5") if v5 else ("v3", "v4")
+    names = REVISED if v5 or v6 else EFFECTS
+    versions = ("v5", "v6") if v6 else ("v4", "v5") if v5 else ("v3", "v4")
     count = len(names) // 2
     if len(names) % 2:
         count += rng.randrange(2)
     newer_first = rng.sample(names, count)
     for name in names:
-        pair = matched_pair(name, versions)
+        pair = matched_pair(name, versions, v6)
         if name in newer_first:
             pair.reverse()
         levels = []
@@ -99,9 +106,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--seed", type=int, help="repeat the order")
-    parser.add_argument("--v5", action="store_true", help="compare only the three V4/V5 pairs")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--v5", action="store_true", help="compare only the three V4/V5 pairs")
+    version.add_argument(
+        "--v6",
+        type=Path,
+        metavar="LIBRARY",
+        help="compare V5 to the V6 takes in an audio-library checkout",
+    )
     args = parser.parse_args()
     try:
-        compare(args.folder, args.seed, args.v5)
+        compare(args.folder, args.seed, args.v5, args.v6)
     except (ValueError, OSError, subprocess.SubprocessError) as e:
         parser.error(str(e))
