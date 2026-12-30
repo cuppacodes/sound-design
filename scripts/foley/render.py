@@ -9,7 +9,7 @@ import numpy as np
 
 from .dsp import Clock, check, db
 from .models import SOURCES
-from .space import spatialize
+from .space import spatialize, travel_path
 
 
 def layer_audio(layer, name, n, rate, seed):
@@ -134,7 +134,23 @@ def render(patch, stems=False):
             if isinstance(layer, dict) and "pan" in layer:
                 layer = layer.copy()
                 placement = dict(space, pan=layer.pop("pan"))
+            travel = None
+            if isinstance(layer, dict) and "travel" in layer:
+                layer = layer.copy()
+                travel = layer.pop("travel")
+                if (
+                    not isinstance(travel, dict)
+                    or "pan" in placement
+                    or layer.get("speed", 0)
+                    or overlap
+                ):
+                    raise ValueError(
+                        "travel needs a one-shot, an object and no pan or source speed"
+                    )
             raw = layer_audio(layer, name, frames + overlap, rate, seed)
+            if travel is not None:
+                raw, pan = travel_path(raw, rate, **travel)
+                placement = dict(space, pan=pan)
             if stereo or placement:
                 raw = spatialize(raw, rate, seed, stereo, overlap, **placement)
         except (ValueError, TypeError, OverflowError) as exc:

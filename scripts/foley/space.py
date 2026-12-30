@@ -20,6 +20,41 @@ def response(rate, decay, distance, rng):
     return np.pad(ir, (round(distance * 0.001 * rate), 0))
 
 
+def travel_path(x, rate, speed, offset, closest=0.5, focus=0, ground=0.24):
+    """Direct and image paths, returned on the receiver clock. Trim initial flight time."""
+    check(speed, -100, 100, "speed")
+    check(offset, 1, 100, "offset")
+    check(closest, 0, 1, "closest")
+    check(focus, -1, 1, "focus")
+    check(ground, 0, 1, "ground")
+    if speed == 0:
+        return x, np.zeros(len(x))
+    t = np.arange(len(x)) / rate
+    along = speed * (t - closest * t[-1])
+    d = np.hypot(offset, along)
+    bearing = along / d
+    forward = -np.sign(speed) * bearing
+    # Directionality and distance affect the bright part most.
+    low = signal.sosfilt(signal.butter(2, 1750, fs=rate, output="sos"), x)
+    near = offset / d
+    directivity = 1 - 0.46 * (abs(focus) - focus * forward)
+    colour = low + (x - low) * (0.33 + 0.67 * near) * directivity
+    emitted = colour * (0.72 + 0.28 * directivity) * near**0.86
+    arrival = t + (d - d[0]) / 343
+
+    def receive(samples, times):
+        y = np.interp(t, times, samples, left=0, right=0)
+        return y * np.clip((times[-1] - t) / 0.025, 0, 1)
+
+    y = receive(emitted, arrival)
+    if ground:
+        # Approximate combined height above the reflecting plane, in metres.
+        image = np.hypot(d, 2.4)
+        reflected = signal.sosfilt(signal.butter(1, 3600, fs=rate, output="sos"), emitted)
+        y += ground * receive(reflected * d / image, t + (image - d[0]) / 343)
+    return y, 0.85 * np.interp(t, arrival, bearing)
+
+
 def spatialize(x, rate, seed, stereo, overlap, pan=0, wet_db=-80, decay=0.42, delay_ms=14):
     """Apply identical linear room processing to each stem, including any loop pre-roll."""
     check(decay, 0.04, 2, "decay")
@@ -27,7 +62,7 @@ def spatialize(x, rate, seed, stereo, overlap, pan=0, wet_db=-80, decay=0.42, de
     check(wet_db, -80, -4, "wet_db")
     rng = np.random.default_rng([seed, 7951])
     c = Clock(rate, len(x), rng)
-    pos = c.curve(pan, -1, 1, "pan")
+    pos = pan if isinstance(pan, np.ndarray) else c.curve(pan, -1, 1, "pan")
     if stereo:
         # The far ear gets a darker, later signal. Do not pan the room with the source.
         muffled = signal.sosfilt(signal.butter(1, 2100, fs=rate, output="sos"), x)

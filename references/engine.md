@@ -2,6 +2,20 @@
 
 Run from the skill folder or use the absolute path to `scripts/synth.py`. Relative outputs follow the caller's working directory. Render into the project or a fresh folder. No files are overwritten. Inspect and audition before sharing.
 
+## V4 from scratch
+
+Start with `python scripts/synth.py render hinge_v4 --scratch --stereo --stems -o out/door.wav`. These independent models use the same scratch guard as V3. See the [research notes and comparison procedure](realism.md) for what to listen for.
+
+| Preset and source | Controls |
+|---|---|
+| `hinge_v4` · `bearing` | Keep `pin.motion` and `lower.motion` aligned (0–1). Each pin has its own `bind` position and `wear` (0–1), `grain` (20–800 nominal marks per stroke) and `pitch` (240–2400 Hz). The `door` and `knock` layers add separate contacts. |
+| `duck_v4` · `waterfowl` | One layer per note. Shape `pressure` and `gape` (0–1) independently of `hz` (95–750). `rasp` (0–1) varies timing and noise. |
+| `car_v4`, `motorbike_v4` · `cylinder_bank` | Set `bike` true for an inline four or false for a V8. Supply `rpm` (450–16000), `load` and `road` (0–1). A longer `pipe` (0.55–1.8 multiplier) delays the returns and lowers the resonances. |
+| `siren_v4` · `horn` and `noise` | Edit `wail.period`, `base` and `span` as in V3. Keep the two layers on the same route. Remove `tyres` for an isolated tone. |
+| `gunshot_v4` · `field_report` | Set `scale` (0.55–2) for the front and `returns` (0–1) for the environment. `path` (6–130 m) is the extra travel of the first distant return. At 34.3 m it arrives about 100 ms after the direct sound. |
+
+Add a layer-level `"travel": {"speed":39, "offset":9, "closest":0.54, "focus":-0.5, "ground":0.24}` for a moving one-shot. The clock spans the entire patch. Speed is signed (-100 to 100 m/s), offset is lateral distance (1–100 m), closest is a fraction of emission time (0–1), focus is rear to front (-1 to 1) and ground is bounce amount (0–1). Omit manual pan and source speed. For a spatial game emitter remove travel and use mono. To bypass movement from the CLI, set the whole object, for example `--set 'motor.travel={"speed":0,"offset":9}'`.
+
 ## V3 from scratch
 
 Use the six `_v3` presets for independent synthesis. Each recipe saves `"scratch": true`. Add `--scratch` to apply the same restriction to other patches. The renderer checks every layer before synthesis and rejects `texture`, `profile` and `character`, even at zero mix. This controls the engine's inputs. It cannot establish how someone authored arbitrary JSON control points.
@@ -103,7 +117,7 @@ Start with a saved recipe. JSON numbers are literal. Use arrays of [time fractio
 ```
 
 - A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop`, `stereo`, `scratch` (boolean, default false), `space` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms, loop and stereo to false, and reflections to off.
-- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain`, `combustion`, `reed`, `pivot`, `horn`, `blast` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
+- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain`, `combustion`, `reed`, `pivot`, `horn`, `blast`, `bearing`, `waterfowl`, `cylinder_bank`, `field_report` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
 - Use `--set layer.parameter=JSON` for small edits. For curves, editing the JSON file avoids shell escaping. With `--stems` the layer files use the mix gain, so their sum matches the mix within PCM rounding. The renderer rejects a stem that would clip.
 - `--loop` renders extra material and overlaps the ends at equal power. This preserves the requested frame count. Use it for noise textures and check several wraps. It does not phase-lock pitched oscillators. `--no-loop` gives a faded one-shot. MP3 may add padding. Use WAV for loops.
 - Check `python -m unittest discover -s tests -v`. Set `FIVEM_AUDIOBUILD` before this command to include the real binary round trip.

@@ -147,7 +147,7 @@ def catalog(root, encode=False):
             lines.append(
                 "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
                 "in the skill folder. Add `--mono` for a FiveM master. "
-                "V3 recipes enforce scratch mode and need no profiles. The V2 car, bike, duck, "
+                "V4 and V3 recipes enforce scratch mode and need no profiles. The V2 car, bike, duck, "
                 "hinge, gunshot and siren use spectral measurements of the corresponding "
                 "[studio clips](studio) by cuppacodes. The engine synthesizes the tones and "
                 "noise locally, then adds a physical model and spatial processing. "
@@ -167,7 +167,12 @@ def catalog(root, encode=False):
         )
         for slug, title in sorted(
             tracks[group].items(),
-            key=lambda item: (not item[0].endswith("_v3"), not item[0].endswith("_v2"), item[0]),
+            key=lambda item: (
+                not item[0].endswith("_v4"),
+                not item[0].endswith("_v3"),
+                not item[0].endswith("_v2"),
+                item[0],
+            ),
         ):
             base = f"{group}/{slug}"
             wav, mp3, recipe = [root / (base + ext) for ext in (".wav", ".mp3", ".json")]

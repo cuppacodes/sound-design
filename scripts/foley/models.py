@@ -6,6 +6,7 @@ import numpy as np
 from scipy import signal
 
 from .dsp import check
+from .organic import bearing, cylinder_bank, field_report, waterfowl
 from .physical import blast, combustion, horn, pivot, reed
 
 
@@ -228,5 +229,9 @@ SOURCES = {
         pivot,
         horn,
         blast,
+        bearing,
+        waterfowl,
+        cylinder_bank,
+        field_report,
     )
 }

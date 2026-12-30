@@ -69,14 +69,82 @@ class SynthTests(unittest.TestCase):
         np.testing.assert_allclose((take(0.25) - dry)[lag:], dry[:-lag] * 0.25, atol=1e-10)
 
     def test_scratch_replay(self):
-        for name in ("hinge", "duck", "gunshot", "siren", "car", "motorbike"):
-            p = load_patch(name + "_v3")
+        from compare import EFFECTS
+
+        for stem in [f"{effect}_v{version}" for effect in EFFECTS for version in (3, 4)]:
+            p = load_patch(stem)
             self.assertTrue(p["scratch"])
             p.update(rate=44100, stereo=True)
             with patch("foley.texture.load_profile", side_effect=AssertionError):
                 y = render(p)[1]
                 np.testing.assert_array_equal(y, render(p)[1])
                 self.assertFalse(np.array_equal(y, render(dict(p, seed=8))[1]))
+
+    def test_physical_path(self):
+        from foley.space import travel_path
+
+        rate = 48000
+        x = np.sin(2 * np.pi * 640 * np.arange(rate * 3) / rate)
+        moving, pan = travel_path(x, rate, 36, 9, ground=0)
+        reversed_y, opposite = travel_path(x, rate, -36, 9, ground=0)
+        np.testing.assert_array_equal(moving, reversed_y)
+        np.testing.assert_array_equal(pan, -opposite)
+        crossing = 1.5 + (9 - np.hypot(9, 36 * 1.5)) / 343
+        self.assertAlmostEqual(np.argmin(abs(pan)) / rate, crossing, places=4)
+
+        # Count positive-going zero crossings well away from closest approach.
+        def pitch(at):
+            part = moving[int(rate * at) : int(rate * (at + 0.25))]
+            return 4 * np.count_nonzero((part[1:] > 0) & (part[:-1] <= 0))
+
+        self.assertGreater(pitch(0.2), 690)
+        self.assertLess(pitch(2.4), 600)
+        np.testing.assert_array_equal(travel_path(x, rate, 0, 9)[0], x)
+        for change in ({"pan": 0}, {"speed": 30}, {"travel": None}):
+            p = load_patch("siren_v4")
+            p["layers"]["wail"].update(change)
+            with self.assertRaisesRegex(ValueError, "travel"):
+                render(p)
+
+    def test_contact_and_breath(self):
+        from foley.organic import bearing, waterfowl
+
+        c = Clock(48000, 96000, np.random.default_rng(4))
+        y = bearing(c, [[0, 0], [0.25, 0.48], [0.75, 0.48], [1, 0]])
+        self.assertLess(abs(y[42000:62000]).max(), 1e-8)
+        self.assertGreater(np.std(y[:24000]), 0.01)
+        self.assertGreater(np.std(y[-24000:]), 0.01)
+        self.assertFalse(waterfowl(c, pressure=0, hz=260, gape=0.5).any())
+        with self.assertRaises(ValueError):
+            bearing(c, 0, grain=0)
+
+    def test_excess_path(self):
+        from foley.organic import field_report
+
+        def shot(path):
+            return field_report(Clock(48000, 48000, np.random.default_rng(42)), path=path)
+
+        delta = shot(34.3) - shot(68.6)
+        self.assertLess(np.max(abs(delta[:4900])), 1e-10)
+        self.assertGreater(np.std(delta[5200:9400]), 0.001)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") or find_spec("imageio_ffmpeg"), "needs FFmpeg")
+    def test_blind_pairs(self):
+        from compare import EFFECTS, compare
+
+        dest = self.root / "blind"
+        compare(dest, seed=19)
+        rows = (dest / "key.txt").read_text().splitlines()
+        self.assertEqual(len(rows), 2 * len(EFFECTS))
+        self.assertEqual(sum("_v4" in row for row in rows[::2]), 3)
+        for i, name in enumerate(EFFECTS):
+            a, b = (line.split() for line in rows[i * 2 : i * 2 + 2])
+            self.assertEqual({a[1], b[1]}, {name + "_v3", name + "_v4"})
+            self.assertLessEqual(abs(float(a[2]) - float(b[2])), 0.301)
+        with wave.open(str(dest / "pairs.wav")) as audio:
+            self.assertEqual(audio.getparams()[:3], (2, 2, 48000))
+        with self.assertRaises(FileExistsError):
+            compare(dest)
 
     def test_all_presets(self):
         for file in sorted((ROOT / "presets").glob("*.json")):

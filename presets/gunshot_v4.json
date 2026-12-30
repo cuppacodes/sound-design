@@ -1,0 +1,57 @@
+{
+  "scratch": true,
+  "duration": 1.72,
+  "seed": 238,
+  "rate": 48000,
+  "loop": false,
+  "peak_db": -4,
+  "fade_ms": 1,
+  "space": {
+    "wet_db": -18,
+    "decay": 1.36,
+    "delay_ms": 42
+  },
+  "layers": {
+    "pressure": {
+      "source": "field_report",
+      "start": 0.012,
+      "path": 24,
+      "returns": 0.59
+    },
+    "action": {
+      "source": "impact",
+      "hits": [
+        [
+          0.005,
+          0.34
+        ],
+        [
+          0.043,
+          1
+        ],
+        [
+          0.074,
+          0.75
+        ]
+      ],
+      "gain_db": -23,
+      "modes": [
+        [
+          670,
+          0.034,
+          0.5
+        ],
+        [
+          2642,
+          0.038,
+          0.72
+        ],
+        [
+          4273,
+          0.028,
+          0.37
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scratch": true,
+  "duration": 5.6,
+  "seed": 236,
+  "rate": 48000,
+  "loop": false,
+  "peak_db": -4,
+  "fade_ms": 410,
+  "space": {
+    "wet_db": -13,
+    "decay": 0.83,
+    "delay_ms": 38
+  },
+  "layers": {
+    "wail": {
+      "source": "horn",
+      "travel": {
+        "speed": 25,
+        "offset": 10,
+        "closest": 0.54,
+        "focus": 0.86,
+        "ground": 0.37
+      },
+      "reflection": 0.036,
+      "base": 635,
+      "span": 898,
+      "period": 3.12
+    },
+    "tyres": {
+      "source": "noise",
+      "low": 160,
+      "high": 3500,
+      "gain_db": -16,
+      "travel": {
+        "speed": 25,
+        "offset": 10,
+        "closest": 0.54,
+        "focus": 0,
+        "ground": 0.37
+      }
+    }
+  }
+}
