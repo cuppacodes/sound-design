@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "synth.py"
 sys.path.insert(0, str(SCRIPT.parent))
 from foley import neural
-from foley.scene import RATE, validate
+from foley.scene import RATE, air_modulation, validate
 from library import catalog
 
 
@@ -123,6 +123,11 @@ class NeuralTests(unittest.TestCase):
             a, b = (line.split() for line in lines[2 * i : 2 * i + 2])
             self.assertEqual({a[1], b[1]}, {name + "_v5", name + "_v6"})
             self.assertLessEqual(abs(float(a[2]) - float(b[2])), 0.301)
+
+    def test_air_modulation_portable(self):
+        # Published gunshot. A fused initial multiply-add changed the Mac replay.
+        values = air_modulation(np.random.default_rng(844), 500)
+        self.assertEqual(float(values[-1]).hex(), "0x1.7fe9544265c81p-4")
 
     def test_body_and_paths(self):
         base = dict(self.p, start=0.1, end=0.45, stereo=True, air=0.1, paths=[[3, -10, 4000, 0.6]])

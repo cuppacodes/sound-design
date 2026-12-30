@@ -128,15 +128,23 @@ def body_response(force, material):
     return 0.69 * unit(out) + 0.31 * unit(c.modes(force, modes[1:]))
 
 
+def air_modulation(rng, count):
+    """Keep the chaotic sequence reproducible on x86 and ARM."""
+    chaos = np.empty(count)
+    # NumPy uniform can fuse multiply-add on ARM. Even one bit changes the
+    # logistic map after a few dozen steps. Round each operation in Python.
+    y = 0.22 + (0.38 - 0.22) * rng.random()
+    for i in range(len(chaos)):
+        y = 3.92 * y * (1 - y)
+        chaos[i] = y
+    return chaos
+
+
 def spray(c, x):
     """Motion in a noisy air jet follows the transient energy of the source."""
     flow = np.sqrt(np.maximum(0, signal.lfilter([0.005], [1, -0.995], x * x)))
     # Bound chaotic modulation to the noise amplitude, away from phase and feedback.
-    chaos = np.empty(math.ceil(len(x) / 96))
-    y = c.rng.uniform(0.22, 0.38)
-    for i in range(len(chaos)):
-        y = 3.92 * y * (1 - y)
-        chaos[i] = y
+    chaos = air_modulation(c.rng, math.ceil(len(x) / 96))
     mod = np.interp(c.t, np.arange(len(chaos)) * 96 / RATE, chaos)
     return c.noise(1450, 12500) * flow * (0.35 + 0.65 * mod)
 
