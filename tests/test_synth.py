@@ -17,9 +17,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "synth.py"
 sys.path.insert(0, str(SCRIPT.parent))
+from foley.analysis import analyze
 from foley.dsp import Clock
 from foley.fivem import pack
 from foley.render import render, write_wav
+from foley.texture import load_profile
 from library import catalog
 from synth import load_patch
 
@@ -175,6 +177,82 @@ class SynthTests(unittest.TestCase):
         self.assertGreater(abs(y[: sr // 2]).max(), 0.1)
         self.assertGreater(abs(y[-sr // 2 :]).max(), 0.1)
         self.assertLess(abs(y[sr : sr + sr // 4]).max(), 1.0e-5)
+
+    def test_stereo_playback(self):
+        for path in sorted((ROOT / "presets").glob("*.json")):
+            with self.subTest(preset=path.stem):
+                p = load_patch(path.stem)
+                sr, y, stems = render(dict(p, stereo=True), stems=True)
+                self.assertEqual(y.shape, (round(sr * p["duration"]), 2))
+                np.testing.assert_allclose(sum(stems.values()), y, atol=1.0e-12)
+                self.assertGreater(np.std(y[:, 0] - y[:, 1]), 0.001)
+                self.assertGreater(np.std(y.mean(axis=1)), np.std(y) * 0.6)
+                if p.get("loop"):
+                    self.assertLess(np.max(abs(y[0] - y[-1])), 6 * np.std(np.diff(y, axis=0)))
+                else:
+                    self.assertFalse(y[[0, -1]].any())
+
+    def test_approach_and_departure(self):
+        p = load_patch("motorbike")
+        _, y, _ = render(dict(p, stereo=True))
+        left, right = np.std(y[: len(y) // 3], axis=0)
+        self.assertGreater(left, 1.2 * right)
+        left, right = np.std(y[-len(y) // 3 :], axis=0)
+        self.assertGreater(right, 1.2 * left)
+
+    def test_profile_measurement_and_replay(self):
+        reference = self.root / "test.wav"
+        rate = 44100
+        x = 0.54 * np.sin(np.arange(rate) * 2 * np.pi * 440 / rate)
+        write_wav(reference, rate, x)
+        profile = analyze(reference, "pure", "siren", self.root)
+        self.assertTrue(profile.exists())
+        with self.assertRaises(FileExistsError):
+            analyze(reference, "pure", "siren", self.root)
+        with self.assertRaises(ValueError):
+            analyze(reference, "../bad", "siren", self.root)
+        with patch("foley.texture.PROFILES", self.root):
+            load_profile.cache_clear()
+            self.addCleanup(load_profile.cache_clear)
+            # A local resynthesis needs neither the input WAV nor its original phase.
+            reference.unlink()
+            layer = {"source": "texture", "profile": "pure", "drift": 0, "noise_db": -26}
+            p = {"duration": 0.84, "seed": 32, "layers": {"signal": layer}}
+            sr, y, _ = render(p)
+            np.testing.assert_array_equal(y, render(p)[1])
+            self.assertFalse(np.array_equal(y, render(dict(p, seed=10))[1]))
+            for duration, shift in ((0.5, 0), (1.6, 12)):
+                p["duration"] = duration
+                layer["bend"] = shift
+                sr, y, _ = render(p)
+                peak = np.argmax(abs(np.fft.rfft(y))) * sr / len(y)
+                self.assertAlmostEqual(peak, 440 * 2 ** (shift / 12), delta=4)
+
+    def test_profile_hinge_reversal(self):
+        p = load_patch("hinge")
+        pivot = p["layers"]["pivot"]
+        pivot["angle"] = [[0, 0], [0.26, 0.78], [0.66, 0.78], [1, 0]]
+        pivot.pop("amp")
+        p["layers"] = {"pivot": pivot}
+        p["duration"] = 2
+        sr, y, _ = render(p)
+        self.assertGreater(np.std(y[: sr // 2]), 0.02)
+        self.assertLess(abs(y[sr : sr + sr // 4]).max(), 1.0e-5)
+        self.assertGreater(np.std(y[-sr // 2 :]), 0.02)
+        pivot["character"]["mix"] = 0
+        physical = render(p)[1]
+        pivot.pop("character")
+        np.testing.assert_array_equal(physical, render(p)[1])
+
+    def test_stereo_cli_and_builder_guard(self):
+        self.cli("render", "duck", "-o", "duck.wav", "--stereo", "--set", "reed.character.bend=2")
+        with wave.open(str(self.root / "duck.wav")) as audio:
+            self.assertEqual(audio.getnchannels(), 2)
+        self.cli("render", "duck.json", "-o", "wrong.wav", "--fivem", "demo", success=False)
+        self.assertFalse((self.root / "wrong.wav").exists())
+        self.cli("render", "duck.json", "-o", "mono.wav", "--mono")
+        with wave.open(str(self.root / "mono.wav")) as audio:
+            self.assertEqual(audio.getnchannels(), 1)
 
     def test_resonance(self):
         c = Clock(48000, 48000, np.random.default_rng(1))

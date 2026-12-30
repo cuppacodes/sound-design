@@ -116,7 +116,8 @@ def catalog(root, encode=False):
         "# Audio library",
         "",
         (
-            "Download the WAV for editing or play the MP3. The WAV is the loop master. "
+            "Start with the **V2 stereo** mixes below. Download the WAV for editing or play the MP3. "
+            "Use WAV for loops. "
             "Use the [JSON catalog](catalog.json) for direct URLs, format, duration and credit."
         ),
         "",
@@ -144,8 +145,12 @@ def catalog(root, encode=False):
         lines.extend(["", f"## {source}", ""])
         if group == "procedural":
             lines.append(
-                "Render any downloaded recipe with "
-                "`python scripts/synth.py render file.json -o take.wav` in the skill folder."
+                "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
+                "in the skill folder. Add `--mono` for a FiveM master. The V2 car, bike, duck, "
+                "hinge, gunshot and siren use spectral measurements of the corresponding "
+                "[studio clips](studio) by cuppacodes. The engine synthesizes the tones and "
+                "noise locally, then adds a physical model and spatial processing. "
+                "Earlier mono recipes remain available below."
             )
         else:
             lines.append(
@@ -159,7 +164,9 @@ def catalog(root, encode=False):
                 "| --- | ---: | --- | --- | --- | --- |",
             ]
         )
-        for slug, title in sorted(tracks[group].items()):
+        for slug, title in sorted(
+            tracks[group].items(), key=lambda item: (not item[0].endswith("_v2"), item[0])
+        ):
             base = f"{group}/{slug}"
             wav, mp3, recipe = [root / (base + ext) for ext in (".wav", ".mp3", ".json")]
             with wave.open(str(wav)) as w:
@@ -202,14 +209,24 @@ def catalog(root, encode=False):
                 if (
                     p.get("rate", 48000) != rate
                     or round(rate * p["duration"]) != frames
-                    or channels != 1
+                    or channels != (2 if p.get("stereo") else 1)
                 ):
                     raise ValueError(f"recipe does not match WAV format: {recipe}")
                 # Permit a single PCM quantization step between different math libraries.
                 _, mix, _ = render(p)
-                if np.max(np.abs(np.rint(mix * 32767) - pcm)) > 1:
+                if np.max(np.abs(np.rint(mix.ravel() * 32767) - pcm)) > 1:
                     raise ValueError(f"recipe does not reproduce WAV: {recipe}")
                 row.update(recipe=f"{BASE}/{base}.json", loop=p.get("loop", False))
+                references = set()
+                for layer in p["layers"].values():
+                    if "character" in layer:
+                        references.add(layer["character"]["profile"])
+                    if layer["source"] == "texture":
+                        references.add(layer["profile"])
+                if references:
+                    if not references.issubset(tracks["studio"]):
+                        raise ValueError(f"unlisted reference in {recipe.name}")
+                    row["references"] = [f"studio/{name}" for name in sorted(references)]
                 patch_link = f"[JSON]({base}.json)"
             if encode and not mp3.exists():
                 with tempfile.TemporaryDirectory(dir=root) as tmp:

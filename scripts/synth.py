@@ -25,7 +25,7 @@ def load_patch(source):
 
 def configure(args):
     patch = load_patch(args.patch)
-    for key in ("seed", "duration", "rate", "peak_db", "loop"):
+    for key in ("seed", "duration", "rate", "peak_db", "loop", "stereo"):
         value = getattr(args, key)
         if value is not None:
             patch[key] = value
@@ -41,7 +41,10 @@ def configure(args):
             and isinstance(layers.get(layer), dict)
         ):
             raise ValueError(f"expected existingLayer.parameter=JSON, got {change!r}")
-        layers[layer][field] = json.loads(value)
+        if field.startswith("character.") and isinstance(layers[layer].get("character"), dict):
+            layers[layer]["character"][field.split(".", 1)[1]] = json.loads(value)
+        else:
+            layers[layer][field] = json.loads(value)
     return patch
 
 
@@ -61,6 +64,8 @@ def export(args):
     if args.fivem and patch.get("loop"):
         raise ValueError("FiveM export builds one-shots. Render a WAV loop separately")
     if args.fivem:
+        if patch.get("stereo"):
+            raise ValueError("use --mono to render a native FiveM one-shot")
         identifier(args.fivem.absolute().name)
         identifier(out.stem)
         tool_command(args.builder)
@@ -76,7 +81,8 @@ def export(args):
         f.write("\n")
     for name, part in stems.items():
         write_wav(stemdir / (name + ".wav"), rate, part)
-    print(f"{out}: {len(y)} frames at {rate} Hz, mono PCM16. Recipe: {sidecar}")
+    layout = "mono" if y.ndim == 1 else "stereo"
+    print(f"{out}: {len(y)} frames at {rate} Hz, {layout} PCM16. Recipe: {sidecar}")
     if args.fivem:
         pack(args.fivem, [out], args.builder)
 
@@ -85,6 +91,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="show built-in presets")
+    analyze_cmd = commands.add_parser(
+        "analyze", help="measure a permitted local effect for resynthesis"
+    )
+    analyze_cmd.add_argument("wav", type=Path)
+    analyze_cmd.add_argument("name", help="new local profile identifier")
+    analyze_cmd.add_argument(
+        "--model",
+        default="hinge",
+        help="analysis settings from hinge, duck, car, motorbike, siren or gunshot",
+    )
     show = commands.add_parser("show", help="print a preset or patch as JSON")
     show.add_argument("patch")
     render = commands.add_parser("render", help="write a WAV and replayable JSON recipe")
@@ -95,6 +111,17 @@ def main():
     render.add_argument("--rate", type=int, choices=[44100, 48000])
     render.add_argument("--peak-db", type=float, help="sample peak in dBFS")
     render.add_argument("--loop", action=argparse.BooleanOptionalAction, default=None)
+    layout = render.add_mutually_exclusive_group()
+    layout.add_argument(
+        "--stereo", action="store_true", default=None, help="two-channel listening mix"
+    )
+    layout.add_argument(
+        "--mono",
+        action="store_false",
+        dest="stereo",
+        default=None,
+        help="mono master for spatial playback",
+    )
     render.add_argument("--set", action="append", default=[], metavar="LAYER.PARAM=JSON")
     render.add_argument("--stems", action="store_true", help="also save individual layer WAVs")
     render.add_argument("--fivem", type=Path, help="also build a new one-shot resource folder")
@@ -112,6 +139,13 @@ def main():
                     f"{p.stem:12} {data['duration']:5.2f}s  "
                     f"{'loop' if data.get('loop') else 'shot'}  {', '.join(data['layers'])}"
                 )
+        elif args.action == "analyze":
+            try:
+                from foley.analysis import analyze
+                from foley.texture import PROFILES
+            except ModuleNotFoundError as e:
+                raise ValueError(f"missing {e.name}. Install requirements.txt") from e
+            print(analyze(args.wav, args.name, args.model, PROFILES))
         elif args.action == "show":
             print(json.dumps(load_patch(args.patch), indent=2))
         elif args.action == "render":

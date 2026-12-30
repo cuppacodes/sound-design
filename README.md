@@ -15,11 +15,14 @@ The [procedural engine](references/engine.md) runs offline on Python 3.10+ with 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/synth.py list
+python scripts/synth.py render motorbike -o out/pass.wav --stereo
 python scripts/synth.py render hinge -o out/door.wav --seed 18 --set pivot.wear=0.36 --stems
 python scripts/synth.py render out/door.json -o out/slower.wav --duration 1.8
 ```
 
-Each WAV has a matching JSON recipe. Edit its layers or start with [one of ten presets](presets). The renderer uses oscillators, noise, impulse trains, filters and resonances. It needs no model weights, API key, audio hardware or game installation.
+Each WAV has a matching JSON recipe. Edit its layers or start with [one of ten presets](presets). Choose `--stereo` for listening or `--mono` for spatial playback in a game. The renderer needs no model weights, API key, audio hardware or game installation.
+
+The V2 vehicle, hinge, duck, siren and gunshot presets combine physical models with [spectral measurements](profiles) from the earlier studio effects. The renderer follows measured pitches and noise levels with new oscillators and seeded noise. It reads no recorded samples. You can [analyze another effect](references/engine.md#measure-an-effect) or turn off this component with `--set pivot.character.mix=0` on a hinge.
 
 With [fivem-audiobuild](https://github.com/cuppacodes/fivem-audiobuild) installed, add `--fivem build/doors` to a one-shot render, or use `python scripts/synth.py pack build/doors out/door.wav out/slower.wav`. Both paths verify the packed audio and event links.
 
@@ -52,4 +55,4 @@ You can also run the engine without an agent. The optional FiveM builder remains
 
 The guides link to DSP references, published research and production interviews. The FiveM examples consolidate observations from the [vehicle](https://github.com/cuppacodes/fivem-vehicle-workflow), [weapon](https://github.com/cuppacodes/fivem-weapon-workflow), [prop](https://github.com/cuppacodes/fivem-prop-workflow) and [local test](https://github.com/cuppacodes/fivem-local-harness) workflows. Measurements refer to the examples described. Validate them against your build.
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+The code and guides are GPL-3.0-or-later. See [LICENSE](LICENSE). The six [spectral profiles](profiles) are measurements of [studio effects by cuppacodes](https://github.com/cuppacodes/audio-library/tree/04828b5/studio) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each profile includes its source credit.

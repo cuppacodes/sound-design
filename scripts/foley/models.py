@@ -6,6 +6,7 @@ import numpy as np
 from scipy import signal
 
 from .dsp import check
+from .texture import texture
 
 
 def tone(c, hz, partials=(1,), vibrato_hz=0, vibrato_cents=0, fm_hz=0, fm_depth=0):
@@ -115,7 +116,7 @@ def engine(c, rpm, load, cylinders=8, growl=0.5, exhaust=1):
     return np.tanh((1.55 + power) * exhaust_note) * (0.19 + 0.81 * power)
 
 
-def voice(c, pitch, formants, breath=0.15, rasp=0.12, vibrato=0):
+def voice(c, pitch, formants, breath=0.15, rasp=0.12, vibrato=0, opening=None):
     """Voiced excitation and breath filtered through parallel formants."""
     f = c.curve(pitch, 35, 1600, "pitch")
     air = check(breath, 0, 1, "breath")
@@ -127,6 +128,8 @@ def voice(c, pitch, formants, breath=0.15, rasp=0.12, vibrato=0):
         + check(vibrato, 0, 0.15, "vibrato") * np.sin(c.phase(5.3))
     )
     p = c.phase(f)
+    if opening is not None:
+        return phonate(c, p, formants, air, grit, opening)
     source = np.exp((np.cos(p) - 1) * (4 + 24 * grit)) * (1 + 0.52 * grit * np.cos(0.5 * p))
     source *= 1 + 0.55 * grit * c.drift(96)
     source += air * c.noise(250, 8500)
@@ -138,6 +141,37 @@ def voice(c, pitch, formants, breath=0.15, rasp=0.12, vibrato=0):
         b, a = signal.iirpeak(center, center / check(width, 10, 3000, "width"), fs=c.rate)
         voice += check(gain, 0, 10, "formant gain") * signal.lfilter(b, a, source)
     return voice
+
+
+def phonate(c, phase, formants, air, grit, opening):
+    """Asymmetric glottal pulse with moving vocal-tract resonances and aspiration."""
+    jaw = c.curve(opening, name="opening")
+    u = (phase / (2 * np.pi)) % 1
+    up = 0.49 + 0.038 * c.drift(9)
+    down = 0.13 + 0.072 * (1 - jaw) + 0.011 * c.drift(16)
+    flow = np.where(
+        u < up,
+        0.5 - 0.5 * np.cos(np.pi * u / up),
+        np.cos(np.pi / 2 * np.minimum(1, (u - up) / down)),
+    )
+    # Radiation at the lips emphasizes changes in airflow.
+    voiced = np.gradient(flow) * c.rate / 1200
+    breath = c.noise(210, 8500) * (0.2 + 0.8 * flow) * air * (2.5 - 2 * jaw)
+    src = voiced * (0.3 + 0.7 * jaw) * (1 + grit * c.drift(94)) + breath
+    result = np.zeros(c.n)
+    if not 1 <= len(formants) <= 12:
+        raise ValueError("use 1 to 12 moving formants")
+    for closed, opened, width, gain in formants:
+        check(closed, 50, 14000, "closed Hz")
+        check(opened, 50, 14000, "open Hz")
+        hz = closed + (opened - closed) * jaw
+        # Mix down to baseband before filtering so the resonator follows a
+        # continuous pitch trajectory without resetting on a frame boundary.
+        carrier = np.exp(1j * c.phase(hz))
+        pole = np.exp(-np.pi * check(width, 10, 3000, "width") / c.rate)
+        band = signal.lfilter([1 - pole], [1, -pole], src * carrier.conj())
+        result += check(gain, 0, 10, "gain") * (band * carrier).real
+    return result
 
 
 def report(c, weight=1, space=0.52):
@@ -171,4 +205,6 @@ def rain(c, density=130, roof=0.3):
     return (bed + (0.13 + check(roof, 0, 1, "roof")) * drops) * (1 + 0.16 * c.drift(1.7))
 
 
-SOURCES = {f.__name__: f for f in (tone, noise, impact, hinge, engine, voice, report, rain)}
+SOURCES = {
+    f.__name__: f for f in (tone, noise, impact, hinge, engine, voice, report, rain, texture)
+}

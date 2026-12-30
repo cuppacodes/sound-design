@@ -20,6 +20,43 @@ python scripts/synth.py render rain -o out/roof.wav --duration 12 --set shower.r
 
 Every render saves a JSON patch of the effective settings alongside the WAV. Reuse it as the next input. Keep the same seed and layer names to compare edits. Use a new seed for another take. The seed affects stochastic elements only. For bit comparisons use the same code, dependencies and machine. Save the original master for exact reuse.
 
+## Listening and game mixes
+
+Use `--stereo` for a listening mix. The default for an unmarked recipe is mono. The saved recipe remembers the channel layout. Use `--mono` to render a stereo recipe again as a single source. The mono renderer skips interaural delays and head shadow so they cannot cancel high frequencies. A FiveM export requires mono.
+
+```sh
+python scripts/synth.py render motorbike -o out/pass.wav --stereo --stems
+python scripts/synth.py render out/pass.json -o out/bike.wav --mono --fivem build/vehicles
+python scripts/synth.py render duck -o out/quack.wav --stereo --set reed.character.bend=-1.5
+```
+
+In the patch's `space` object, set `wet_db` (−80 disables reflections), `decay` (0.04–2 seconds), `delay_ms` (1–160) and `pan` (−1 left to +1 right, scalar or curve). Layer `pan` overrides the shared position. The room stays fixed when a source moves. Give a one-shot enough time for the return. When the game provides its own reverb, remove `space`. For moving emitters also remove any pass-by timing or pitch movement you do not want baked in.
+
+## Measure an effect
+
+The V2 car, motorbike, hinge, duck, gunshot and siren use the corresponding [studio clips by cuppacodes](https://github.com/cuppacodes/audio-library/tree/04828b5/studio) as analysis sources under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The JSON profiles contain moving frequency peaks, residual noise band levels and attack envelopes. They contain no samples or original phases. Reuse credit should identify the source and describe the resynthesis and any further edits.
+
+Measure only an authorized local effect. The following commands create a private profile and apply it to a new render.
+
+```sh
+python scripts/synth.py analyze my_door.wav my_pivot --model hinge
+python scripts/synth.py render hinge -o out/pivot.wav --stereo --set 'pivot.character.profile="my_pivot"'
+```
+
+The input is a 0.05–30 second mono or stereo PCM16 WAV at 44.1 or 48 kHz. Choose an analysis window with `--model hinge`, `car`, `motorbike`, `duck`, `siren` or `gunshot`. The last uses short noise frames for attacks. The others also track partials. The file in `profiles/local/` is ignored by Git. Keep it with the project privately for replays on another machine. It can convey recognizable information. Do not publish it without permission. On shells that strip JSON quotes, edit the recipe in a text editor instead.
+
+For spectral synthesis alone, use a layer such as `{"source":"texture","profile":"duck","bend":-1}`. To combine with a physical layer, add a `character` object containing `profile` plus optional settings below. Use `--set motor.character.mix=0` to hear the physical engine alone.
+
+| Parameter | Effect |
+|---|---|
+| `mix` | Physical model at 0, measured component at 1. Only for `character`. |
+| `motion` | Fraction of profile time to read at each point. A hinge uses its angle and wear location instead. |
+| `bend` | Additional pitch in semitones, −12 to 12, scalar or curve. Duration changes preserve pitch. |
+| `anchor` | Original RPM, Hz or voice pitch curve. Changing the live curve transposes the measurement relative to this baseline. Leave the anchor fixed when tuning. |
+| `noise_db` | Stochastic component level from −36 to +18 dB relative to the partials. |
+| `drift` | Irregular pitch motion in cents, 0 to 150. |
+| `detail` | Strength of the measured short-time amplitude contour from 0 to 1. |
+
 ## Choose a model
 
 | Preset | Main controls and limits |
@@ -27,7 +64,7 @@ Every render saves a JSON patch of the effective settings alongside the WAV. Reu
 | [hinge](../presets/hinge.json) | Edit `pivot.angle` to pause or reverse. The catch follows `wear` in normalized travel. `width` controls its spread, `roughness` controls slip jitter and `scale` multiplies resonant frequencies. The separate `wood` layer is a timed panel contact. Remove or retime it when changing the start. |
 | [car](../presets/car.json), [motorbike](../presets/motorbike.json) | Supply independent `motor.rpm` and `motor.load` curves. Four-stroke pulse model, `cylinders` 1–16, `growl` 0–1, `exhaust` frequency multiplier 0.5–3. The bike includes a pass-by gesture. For a moving emitter remove the baked movement first. These are rendered cues, not GTA engine grains. |
 | [siren](../presets/siren.json) | Shape the sweep with `horn.hz`. `partials` controls harmonic amplitudes. Use `vibrato_hz`, `vibrato_cents`, `fm_hz` and `fm_depth` in Hz for additional motion. |
-| [duck](../presets/duck.json), [vowel](../presets/vowel.json) | `pitch` is the fundamental. Shape `formants` with [center Hz, bandwidth Hz, gain] triples. Set `breath` and `rasp` from 0 to 1. `vibrato` is fractional depth. For words or a specific performance use a suitable voice source. |
+| [duck](../presets/duck.json), [vowel](../presets/vowel.json) | `pitch` is the fundamental. Shape `formants` with [center Hz, bandwidth Hz, gain] triples. When `opening` controls the jaw, supply [closed Hz, open Hz, bandwidth Hz, gain] instead. Set `breath` and `rasp` from 0 to 1. `vibrato` is fractional depth. For words or a specific performance use a suitable voice source. |
 | [metal](../presets/metal.json) | Tune `plate.hits` as [time fraction, strength] pairs and `modes` as [Hz, seconds to decay 60 dB, gain]. `hardness` controls contact duration. |
 | [gunshot](../presets/gunshot.json) | Designed sound effect with a fast crack, body, reflections and action. Set `blast.weight` from 0.3 to 2 and `blast.space` from 0 to 1. Leave time for decay. |
 | [wind](../presets/wind.json), [rain](../presets/rain.json) | Filtered noise, gusts and droplets. `gust_hz` sets random motion rate and `depth` its magnitude. `density` is the average drops per second. `roof` adjusts the distinct taps. Both are WAV loops. |
@@ -50,8 +87,8 @@ Start with a saved recipe. JSON numbers are literal. Use arrays of [time fractio
 }
 ```
 
-- A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms and loop to false.
-- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report` or `rain`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
+- A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop`, `stereo`, `space` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms, loop and stereo to false, and reflections to off.
+- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
 - Use `--set layer.parameter=JSON` for small edits. For curves, editing the JSON file avoids shell escaping. With `--stems` the layer files use the mix gain, so their sum matches the mix within PCM rounding. The renderer rejects a stem that would clip.
 - `--loop` renders extra material and overlaps the ends at equal power. This preserves the requested frame count. Use it for noise textures and check several wraps. It does not phase-lock pitched oscillators. `--no-loop` gives a faded one-shot. MP3 may add padding. Use WAV for loops.
 - Check `python -m unittest discover -s tests -v`. Set `FIVEM_AUDIOBUILD` before this command to include the real binary round trip.

@@ -9,6 +9,8 @@ import numpy as np
 
 from .dsp import Clock, check, db
 from .models import SOURCES
+from .space import spatialize
+from .texture import combine
 
 
 def layer_audio(layer, name, n, rate, seed):
@@ -35,7 +37,12 @@ def layer_audio(layer, name, n, rate, seed):
     # Keep a layer's random sequence stable when other layers are added or moved.
     rng = np.random.default_rng([seed, zlib.crc32(name.encode())])
     c = Clock(rate, j - i, rng)
+    character = settings.pop("character", None)
     raw = SOURCES[source](c, **settings)
+    if character is not None:
+        if not isinstance(character, dict):
+            raise ValueError("character must be an object")
+        raw = combine(c, raw, source, settings, **character)
     if not np.isfinite(raw).all():
         raise ValueError("source returned non-finite samples")
     env = c.curve(amp, 0, 4, "amp")
@@ -56,20 +63,34 @@ def finish(x, overlap, rate, fade_ms):
         # the file continues there. Crossfade once, away from the wrap point.
         dst = x[overlap:].copy()
         a = np.linspace(0, np.pi / 2, overlap)
+        if x.ndim == 2:
+            a = a[:, None]
         dst[-overlap:] = x[-overlap:] * np.cos(a) + x[:overlap] * np.sin(a)
         return dst
     length = min(len(x) // 2, max(2, round(rate * fade_ms / 1000)))
     ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, length))
+    if x.ndim == 2:
+        ramp = ramp[:, None]
     x[:length] *= ramp
     x[-length:] *= ramp[::-1]
     return x
 
 
 def render(patch, stems=False):
-    """Return sample rate, mono mix and optionally the gain-matched layers."""
+    """Return sample rate, mono or stereo mix and optionally gain-matched layers."""
     if not isinstance(patch, dict):
         raise TypeError("a patch must be a JSON object")
-    extra = patch.keys() - {"duration", "rate", "seed", "peak_db", "loop", "layers", "fade_ms"}
+    extra = patch.keys() - {
+        "duration",
+        "rate",
+        "seed",
+        "peak_db",
+        "loop",
+        "layers",
+        "fade_ms",
+        "stereo",
+        "space",
+    }
     if extra:
         raise ValueError("unknown patch keys: " + ", ".join(sorted(extra)))
     rate = patch.get("rate", 48000)
@@ -87,7 +108,11 @@ def render(patch, stems=False):
     if type(patch.get("loop", False)) is not bool:
         raise ValueError("loop must be true or false")
     overlap = min(frames // 4, rate // 2) if patch.get("loop") else 0
-    bus = np.zeros(frames)
+    stereo = patch.get("stereo", False)
+    space = patch.get("space", {})
+    if type(stereo) is not bool or not isinstance(space, dict):
+        raise ValueError("stereo must be boolean and space an object")
+    bus = np.zeros((frames, 2) if stereo else frames)
     parts = {}
     for name, layer in layers.items():
         if not re.fullmatch("[a-z][a-z0-9_]{0,39}", name):
@@ -95,7 +120,13 @@ def render(patch, stems=False):
                 "layer names need lowercase letters, digits or underscores, letter first"
             )
         try:
+            placement = space
+            if isinstance(layer, dict) and "pan" in layer:
+                layer = layer.copy()
+                placement = dict(space, pan=layer.pop("pan"))
             raw = layer_audio(layer, name, frames + overlap, rate, seed)
+            if stereo or placement:
+                raw = spatialize(raw, rate, seed, stereo, overlap, **placement)
         except (ValueError, TypeError, OverflowError) as exc:
             raise ValueError(f"layer {name}: {exc}") from exc
         part = finish(raw, overlap, rate, fade)
@@ -114,9 +145,9 @@ def render(patch, stems=False):
 
 
 def write_wav(path, rate, y):
-    """Canonical PCM16 fmt/data layout accepted by the FiveM builder."""
+    """Canonical PCM16 fmt/data layout. Use mono for the FiveM builder."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as f, wave.open(f, "wb") as w:
-        w.setparams((1, 2, rate, len(y), "NONE", "not compressed"))
+        w.setparams((1 if y.ndim == 1 else y.shape[1], 2, rate, len(y), "NONE", "not compressed"))
         w.writeframes(np.rint(y * 32767).astype("<i2").tobytes())
