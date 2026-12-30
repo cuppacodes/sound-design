@@ -1,0 +1,13 @@
+# Generated audio, continuations and game files stay local.
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.dat
+*.awc
+*.rel
+*.rpf
+.env
+.env.*
+.DS_Store
+Thumbs.db
