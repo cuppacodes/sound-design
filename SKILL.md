@@ -43,6 +43,7 @@ For research or a brief, supply the reasoning, recipe and tests. Generate audio 
 | Measure a reference, choose synthesis, program modulation or diagnose artifacts | [Analysis and synthesis](references/synthesis.md) |
 | Impacts, latches, footsteps, rolling, scraping, fabric, breakage and UI | [Foley and materials](references/foley.md) |
 | Speech, effort, radio, creature and animal calls | [Voices and animals](references/voices-animals.md) |
+| Screams, yelps and panic across voices and ages | [Listening tests, vocal mechanics and the dry voice probe](references/screams.md) |
 | Engines, machinery, shots, bows and reload timing | [Vehicles and weapons](references/vehicles-weapons.md) |
 | Rain, wind, water, fire, crowds, space and loops | [Ambience and distance](references/ambience.md) |
 | Sync, playback, export, AWC/REL, FiveM mounts and live checks | [Delivery and FiveM](references/delivery.md) |

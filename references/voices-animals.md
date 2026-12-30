@@ -1,5 +1,7 @@
 # Speech, effort and animal calls
 
+For a startled yelp, escalating panic or a sustained alarm call, use [Designing a scream](screams.md). Separate the duration of the voice from the breaths and room tail. Audition different registers before choosing pitch or resonance for a character.
+
 ## Human speech
 
 Begin with intent, exact words, addressee, distance and available breath. Someone withholding a warning sounds different from someone calling across a road. Choose the important word, where the breath starts and ends, and what the listener must understand under other sounds. Keep each speaker dry and separate. Preserve approved voices and performances. For new speech through Sound use its speech and voices guide. Keep words in the transcript, performance in the direction and channel processing in the mix.

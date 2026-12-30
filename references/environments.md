@@ -45,7 +45,7 @@ python scripts/synth.py scene panic_v7 --library ../audio-library --stems -o out
 
 ### Directing a scream
 
-Play the dry cry quietly before adding the room. If one high note dominates from the attack to the cutoff, try a take with a change in vowel or a catch in the throat. For a surprise, audition a short performance first. Cutting a sustained note short often loses the release.
+Play the dry cry quietly before adding the room. A steady high pitch can work. If it sounds like a siren, try a change in vowel or an interruption in the airflow. For a surprise, audition a short performance first. Cutting a sustained note short often loses the release. See [Designing a scream](screams.md) for age, pitch, duration and a way to measure dry takes.
 
 In `fright_v7` and `panic_v7`, solo `cry`, then bring in `strain` until the peak starts to fray. If you can hear two people, back it down. Keep the intake and recovery near the same position as the mouth. When changing the duration, leave room for the first breath after the voice drops. Check the mix in mono and at the same loudness as the original.
 
