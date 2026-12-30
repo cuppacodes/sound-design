@@ -1,0 +1,33 @@
+{
+  "duration": 7,
+  "rate": 48000,
+  "seed": 17,
+  "peak_db": -9,
+  "loop": true,
+  "fade_ms": 6,
+  "layers": {
+    "gust": {
+      "source": "noise",
+      "low": 48,
+      "high": 390,
+      "gust_hz": 0.73,
+      "depth": 0.91
+    },
+    "leaves": {
+      "source": "noise",
+      "low": 810,
+      "high": 11200,
+      "gain_db": -14,
+      "gust_hz": 1.7,
+      "depth": 0.89
+    },
+    "gap": {
+      "source": "noise",
+      "low": 414,
+      "high": 480,
+      "gain_db": -13,
+      "gust_hz": 0.85,
+      "depth": 1
+    }
+  }
+}

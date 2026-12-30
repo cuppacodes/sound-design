@@ -1,0 +1,22 @@
+{
+  "duration": 1.06,
+  "rate": 48000,
+  "seed": 17,
+  "peak_db": -4,
+  "loop": false,
+  "fade_ms": 6,
+  "layers": {
+    "blast": {
+      "source": "report",
+      "weight": 1.04,
+      "space": 0.54
+    },
+    "action": {
+      "source": "impact",
+      "gain_db": -15,
+      "hits": [[0.021,1],[0.086,0.39]],
+      "modes": [[1210,0.037,0.82],[2890,0.023,0.8],[4730,0.017,0.57]],
+      "hardness": 0.92
+    }
+  }
+}

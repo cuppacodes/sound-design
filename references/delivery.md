@@ -22,6 +22,8 @@ If the start would be negative, use preroll when available, shorten the lead or 
 
 ## FiveM with fivem-audiobuild
 
+For ordinary mono one-shots use the [engine's verified export](engine.md#fivem-export). It creates the manifest, AWC and Dat54 in one resource. The manual steps below also cover custom definitions, Dat151 and fault finding.
+
 For vehicle grains and turbo upgrades, weapon records, collision materials or door occlusion, follow the [FiveM sound definitions](fivem.md). For new weapon Foley and animation timing use [the bow and reload example](vehicles-weapons.md#bow-release-and-reload).
 
 Use [fivem-audiobuild](https://github.com/cuppacodes/fivem-audiobuild) with its pinned CodeWalker revision. Check the installed commands with `--help`. Test on copies in a clean output directory. Commands may overwrite files.

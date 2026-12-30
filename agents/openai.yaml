@@ -1,4 +1,4 @@
 interface:
   display_name: "Sound Design"
-  short_description: "Design, synthesize and check Foley and game audio"
-  default_prompt: "Use $sound-design to plan a natural hinge creak timed to a door opening."
+  short_description: "Render editable effects locally and build FiveM audio"
+  default_prompt: "Use $sound-design to render a dry door hinge creak locally and give me its WAV and editable recipe."

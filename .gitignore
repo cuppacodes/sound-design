@@ -11,3 +11,8 @@
 .env.*
 .DS_Store
 Thumbs.db
+__pycache__/
+.venv/
+.ruff_cache/
+/out/
+/build/

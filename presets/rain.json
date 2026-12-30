@@ -1,0 +1,23 @@
+{
+  "duration": 6,
+  "rate": 48000,
+  "seed": 17,
+  "peak_db": -10,
+  "loop": true,
+  "fade_ms": 6,
+  "layers": {
+    "shower": {
+      "source": "rain",
+      "density": 136,
+      "roof": 0.29
+    },
+    "runoff": {
+      "source": "noise",
+      "low": 140,
+      "high": 770,
+      "gain_db": -14,
+      "depth": 0.6,
+      "gust_hz": 2.1
+    }
+  }
+}

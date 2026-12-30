@@ -6,6 +6,23 @@ A practical skill for creating and troubleshooting sound effects. Use it with a 
 
 The [worked hinge example](references/hinges.md) separates the quiet rub, the short slips and the panel resonance. It includes a timed cue sheet, a synthesis recipe and a way to make the stiff spot recur at the same angle in both directions.
 
+## Render a sound
+
+Listen to [the public audio library](https://github.com/cuppacodes/audio-library) or use its [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [procedural engine](references/engine.md) runs offline on Python 3.10+ with NumPy and SciPy. From the repository root in an environment of your choice, run
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/synth.py list
+python scripts/synth.py render hinge -o out/door.wav --seed 18 --set pivot.wear=0.36 --stems
+python scripts/synth.py render out/door.json -o out/slower.wav --duration 1.8
+```
+
+Each WAV has a matching JSON recipe. Edit its layers or start with [one of ten presets](presets). The renderer uses oscillators, noise, impulse trains, filters and resonances. It needs no model weights, API key, audio hardware or game installation.
+
+With [fivem-audiobuild](https://github.com/cuppacodes/fivem-audiobuild) installed, add `--fivem build/doors` to a one-shot render, or use `python scripts/synth.py pack build/doors out/door.wav out/slower.wav`. Both paths verify the packed audio and event links.
+
 ## Find a guide
 
 | Task | Guide |
@@ -29,7 +46,7 @@ git clone https://github.com/cuppacodes/sound-design.git "$HOME/.codex/skills/so
 
 For Claude Code, use `$HOME/.claude/skills/sound-design` as the destination. If the skill is already managed by a collection, update it there. Restart or reload the client to refresh discovery.
 
-This repository contains instructions and examples. Use your own recordings, synthesis tools or an available audio generator to render audio. The optional [FiveM audio builder](https://github.com/cuppacodes/fivem-audiobuild) is a separate tool. Use your own game installation for donor checks. No recordings, game assets, keys or generator state are distributed here.
+You can also run the engine without an agent. The optional FiveM builder remains a separate tool. Use your own game installation for donor checks. No recordings, game assets, keys or private generator state are distributed here.
 
 ## Sources and license
 

@@ -1,6 +1,6 @@
 ---
 name: sound-design
-description: Design, synthesize, time and troubleshoot Foley, voices, animals, engines, weapons and ambience. Use for hinges, one-shots, loops, reload and bow animation sync, or FiveM audio including silent engines, turbo upgrades, weapon sound sets, AWC banks and REL files. Excludes music composition and voice-chat server administration.
+description: Design, synthesize and check sound effects with the bundled offline engine. Use for Foley, hinges, vehicles, sirens, animals, nonverbal voices, weapons, ambience, loops, animation timing and FiveM AWC/REL packaging or troubleshooting. Excludes music composition and voice-chat server administration.
 ---
 
 # Sound design
@@ -16,12 +16,19 @@ Start by naming **what a listener should think just happened**. A rusty hinge, a
 5. **Lock the landmarks.** Position each sound by its audible contact inside the edited file. Let quieter material lead into it. If the motion can pause or reverse, split motion and contacts before rendering. Keep the same object character across variants.
 6. **Check the actual result.** Listen blind, watch in sync, then play in context at matched level. Check the exported version, mono, repeated triggers and the likely worst overlap. Fix the cue that misleads the ear before adding layers. Preserve the user's source and keep editable timing, parameters and take or seed with the project when useful.
 
-For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. When using the Sound plugin, follow its `audiogen:generate-audio` instructions. Put perceptible actions and perspective in a generation request. Keep sample-accurate timing, gain and filters in the edit. Do not send private recordings to an external service without authorization.
+## Render locally
+
+For reuse and direct links, check the [public audio library](https://github.com/cuppacodes/audio-library). Its catalog includes source, download, recipe and credit details. Keep final approved audio in a separate library checkout, outside this skill.
+
+For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. Adapt the closest preset or build a JSON patch. Write to a fresh path in the user's project. For example, `python scripts/synth.py render hinge -o /path/to/door.wav --stems` writes a WAV, its exact settings and separate layers. Listen and refine the cues. Use `--fivem` when a native resource is requested. The builder is optional for ordinary WAVs.
+
+For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. Respect requests for specific tools. For speech or material that needs a performance, use an authorized recording or an appropriate generator. The voice model makes vowel-like sounds. When using Sound, follow `audiogen:generate-audio`. Say which source produced the result. Do not send private recordings to an external service or publish audio without authorization.
 
 ## Choose a reference by the problem
 
 | Need | Read |
 |---|---|
+| Offline WAV, patches, stems, repeatable variations, library or one-command FiveM export | [Procedural engine](references/engine.md) |
 | Hinges, creaks, squeals, stiff joints, false door sounds | [Hinge worked example](references/hinges.md) |
 | Measure a reference, choose synthesis, program modulation or diagnose artifacts | [Analysis and synthesis](references/synthesis.md) |
 | Impacts, latches, footsteps, rolling, scraping, fabric, breakage and UI | [Foley and materials](references/foley.md) |
