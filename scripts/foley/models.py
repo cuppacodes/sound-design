@@ -6,6 +6,7 @@ import numpy as np
 from scipy import signal
 
 from .dsp import check
+from .expressive import discharge, drag_joint, hardware, mallard
 from .organic import bearing, cylinder_bank, field_report, waterfowl
 from .physical import blast, combustion, horn, pivot, reed
 
@@ -233,5 +234,9 @@ SOURCES = {
         waterfowl,
         cylinder_bank,
         field_report,
+        discharge,
+        drag_joint,
+        hardware,
+        mallard,
     )
 }

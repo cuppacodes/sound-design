@@ -1,4 +1,4 @@
-"""Make blind V3/V4 listening pairs with constant, loudness-matched gains."""
+"""Make blind listening pairs with constant, loudness-matched gains."""
 
 import argparse
 import json
@@ -13,6 +13,7 @@ from library import ffmpeg
 from synth import load_patch
 
 EFFECTS = ("hinge", "duck", "car", "motorbike", "siren", "gunshot")
+REVISED = ("hinge", "duck", "gunshot")
 RATE = 48000
 
 
@@ -50,9 +51,9 @@ def loudness(samples):
     return level
 
 
-def matched_pair(name):
+def matched_pair(name, versions=("v3", "v4")):
     pair = []
-    for version in ("v3", "v4"):
+    for version in versions:
         preset = f"{name}_{version}"
         patch = load_patch(preset)
         _, y, _ = render(dict(patch, scratch=True, stereo=True, rate=RATE))
@@ -61,7 +62,7 @@ def matched_pair(name):
     return [(preset, y * db(target - level)) for preset, y, level in pair]
 
 
-def compare(folder, seed=None):
+def compare(folder, seed=None, v5=False):
     if folder.exists():
         raise FileExistsError("choose a new comparison folder")
     rng = random.Random(seed)
@@ -69,9 +70,14 @@ def compare(folder, seed=None):
     key = []
     pause = np.zeros((int(0.36 * RATE), 2))
     # Counterbalance presentation order across effects.
-    newer_first = rng.sample(EFFECTS, len(EFFECTS) // 2)
-    for name in EFFECTS:
-        pair = matched_pair(name)
+    names = REVISED if v5 else EFFECTS
+    versions = ("v4", "v5") if v5 else ("v3", "v4")
+    count = len(names) // 2
+    if len(names) % 2:
+        count += rng.randrange(2)
+    newer_first = rng.sample(names, count)
+    for name in names:
+        pair = matched_pair(name, versions)
         if name in newer_first:
             pair.reverse()
         levels = []
@@ -93,8 +99,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--seed", type=int, help="repeat the order")
+    parser.add_argument("--v5", action="store_true", help="compare only the three V4/V5 pairs")
     args = parser.parse_args()
     try:
-        compare(args.folder, args.seed)
+        compare(args.folder, args.seed, args.v5)
     except (ValueError, OSError, subprocess.SubprocessError) as e:
         parser.error(str(e))

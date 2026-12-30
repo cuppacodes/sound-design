@@ -16,15 +16,15 @@ The [procedural engine](references/engine.md) runs offline on Python 3.10+ with 
 python -m pip install -r requirements.txt
 python scripts/synth.py list
 python scripts/synth.py render motorbike_v4 --scratch -o out/pass.wav --stereo
-python scripts/synth.py render hinge_v4 --scratch -o out/door.wav --seed 18 --set pin.wear=0.36 --stems
+python scripts/synth.py render hinge_v5 --scratch -o out/door.wav --set pin.roughness=0.28 --stems
 python scripts/synth.py render out/door.json -o out/slower.wav --duration 1.8
 ```
 
 Each WAV has a matching JSON recipe. Edit its layers or start with [a preset](presets). Choose `--stereo` for listening or `--mono` for spatial playback in a game. The renderer needs no model weights, API key, audio hardware or game installation.
 
-The [V4 presets](references/engine.md#v4-from-scratch) model two rubbing hinges, changing bird calls, engine cycles, a moving siren and outdoor reflections. Use `hinge_v4`, `duck_v4`, `car_v4`, `motorbike_v4`, `siren_v4` or `gunshot_v4`. V3 and V4 enforce `--scratch` on render and replay. No recordings, profiles or Sound plugin are needed.
+Start with [V5](references/engine.md#v5-from-scratch) for `hinge_v5`, `duck_v5` and `gunshot_v5`. For vehicles use [V4](references/engine.md#v4-from-scratch) with `car_v4`, `motorbike_v4` and `siren_v4`. V3 through V5 enforce `--scratch` on render and replay. No recordings, profiles or Sound plugin are needed.
 
-Read the [research and listening guide](references/realism.md). With FFmpeg or imageio-ffmpeg installed, run `python scripts/compare.py out/listen` for six blind V3/V4 pairs. Listen to `pairs.wav` before opening `key.txt`.
+Read the [research and listening guide](references/realism.md). With FFmpeg or imageio-ffmpeg installed, run `python scripts/compare.py out/listen --v5` for three blind V4/V5 pairs. Omit `--v5` for the six V3/V4 pairs. Listen to `pairs.wav` before opening `key.txt`.
 
 The V2 vehicle, hinge, duck, siren and gunshot presets combine physical models with [spectral measurements](profiles) from the earlier studio effects. The renderer follows measured pitches and noise levels with new oscillators and seeded noise. It reads no recorded samples. You can [analyze another effect](references/engine.md#measure-an-effect) or turn off this component with `--set pivot.character.mix=0` on a hinge.
 

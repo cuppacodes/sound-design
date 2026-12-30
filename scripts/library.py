@@ -148,7 +148,7 @@ def catalog(root, encode=False):
                 "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
                 "in the skill folder. For a moving FiveM emitter, remove each layer's `travel` "
                 "(V3 uses `speed`, set it to zero) and render with `--mono`. "
-                "V4 and V3 recipes enforce scratch mode and need no profiles. The V2 car, bike, duck, "
+                "V3 through V5 enforce scratch mode and need no profiles. The V2 car, bike, duck, "
                 "hinge, gunshot and siren use spectral measurements of the corresponding "
                 "[studio clips](studio) by cuppacodes. The engine synthesizes the tones and "
                 "noise locally, then adds a physical model and spatial processing. "
@@ -169,6 +169,7 @@ def catalog(root, encode=False):
         for slug, title in sorted(
             tracks[group].items(),
             key=lambda item: (
+                not item[0].endswith("_v5"),
                 not item[0].endswith("_v4"),
                 not item[0].endswith("_v3"),
                 not item[0].endswith("_v2"),

@@ -1,0 +1,70 @@
+{
+  "scratch": true,
+  "rate": 48000,
+  "loop": false,
+  "peak_db": -4,
+  "fade_ms": 12,
+  "duration": 2.48,
+  "seed": 147,
+  "space": {
+    "wet_db": -21,
+    "decay": 1.6,
+    "delay_ms": 44
+  },
+  "layers": {
+    "blast": {
+      "source": "discharge",
+      "weight": 1.1,
+      "echo": 0.88,
+      "distance": 1.1,
+      "start": 0.016,
+      "pan": 0
+    },
+    "mechanism": {
+      "source": "impact",
+      "hits": [
+        [
+          0.011,
+          0.2
+        ],
+        [
+          0.037,
+          1
+        ],
+        [
+          0.051,
+          0.52
+        ]
+      ],
+      "modes": [
+        [
+          555,
+          0.033,
+          0.24
+        ],
+        [
+          1313,
+          0.033,
+          0.59
+        ],
+        [
+          2256,
+          0.046,
+          0.33
+        ],
+        [
+          4303,
+          0.023,
+          0.24
+        ],
+        [
+          6950,
+          0.016,
+          0.28
+        ]
+      ],
+      "gain_db": -34,
+      "pan": 0.14
+    }
+  }
+}

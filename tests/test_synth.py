@@ -69,9 +69,10 @@ class SynthTests(unittest.TestCase):
         np.testing.assert_allclose((take(0.25) - dry)[lag:], dry[:-lag] * 0.25, atol=1e-10)
 
     def test_scratch_replay(self):
-        from compare import EFFECTS
+        from compare import EFFECTS, REVISED
 
-        for stem in [f"{effect}_v{version}" for effect in EFFECTS for version in (3, 4)]:
+        legacy = [f"{effect}_v{version}" for effect in EFFECTS for version in (3, 4)]
+        for stem in legacy + [f"{effect}_v5" for effect in REVISED]:
             p = load_patch(stem)
             self.assertTrue(p["scratch"])
             p.update(rate=44100, stereo=True)
@@ -79,6 +80,58 @@ class SynthTests(unittest.TestCase):
                 y = render(p)[1]
                 np.testing.assert_array_equal(y, render(p)[1])
                 self.assertFalse(np.array_equal(y, render(dict(p, seed=8))[1]))
+
+    def test_v5_pin_and_hardware(self):
+        from foley.expressive import drag_joint, hardware
+
+        c = Clock(48000, 96000, np.random.default_rng(42))
+        self.assertFalse(drag_joint(c, motion=0.4).any())
+        y = drag_joint(c, [[0, 0], [0.25, 0.78], [0.75, 0.78], [1, 0.02]])
+        self.assertLess(np.max(abs(y[42000:62000])), 1e-8)
+        self.assertGreater(np.std(y[:24000]), 0.01)
+        self.assertGreater(np.std(y[-24000:]), 0.01)
+        with self.assertRaises(ValueError):
+            hardware(c, closing=1)
+        p = load_patch("hinge_v5")
+        _, _, parts = render(p, stems=True)
+        self.assertEqual(parts.keys(), {"latch", "pin", "stop"})
+        self.assertLess(np.max(abs(parts["stop"][:48000])), 1e-10)
+
+    def test_v5_separate_gestures(self):
+        from foley.expressive import discharge, mallard
+
+        def clock():
+            return Clock(48000, 48000, np.random.default_rng(77))
+
+        base = mallard(clock())
+        for edit in ({"turn": 0.63}, {"closure": 0.52}, {"size": 1.2}):
+            self.assertGreater(np.std(base - mallard(clock(), **edit)), 0.01)
+        with self.assertRaises(ValueError):
+            mallard(clock(), turn=0.19)
+        shot = discharge(clock(), echo=0)
+        wet = discharge(clock(), echo=0.8)
+        np.testing.assert_allclose(shot[:400], wet[:400], atol=1e-10)
+        self.assertGreater(np.std(wet[12000:]), np.std(shot[12000:]) * 5)
+
+    def test_v5_contact_and_return_timing(self):
+        from foley.expressive import discharge, drag_joint
+
+        def clock():
+            return Clock(48000, 48000, np.random.default_rng(42))
+
+        def contact(bind):
+            x = drag_joint(clock(), [[0, 0], [1, 1]], bind=bind)
+            energy = x**2
+            return np.average(np.linspace(0, 1, len(x)), weights=energy)
+
+        self.assertGreater(contact(0.76) - contact(0.24), 0.25)
+        dry = discharge(clock(), echo=0)
+
+        def first_echo(distance):
+            delta = discharge(clock(), distance=distance) - dry
+            return np.flatnonzero(abs(delta) > 1e-6)[0]
+
+        self.assertAlmostEqual(first_echo(1.5) - first_echo(0.5), 0.0037 * 48000, delta=2)
 
     def test_physical_path(self):
         from foley.space import travel_path
@@ -177,6 +230,20 @@ class SynthTests(unittest.TestCase):
             self.assertEqual(audio.getparams()[:3], (2, 2, 48000))
         with self.assertRaises(FileExistsError):
             compare(dest)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") or find_spec("imageio_ffmpeg"), "needs FFmpeg")
+    def test_v5_pairs(self):
+        from compare import compare
+
+        dest = self.root / "short"
+        compare(dest, seed=89, v5=True)
+        rows = (dest / "key.txt").read_text().splitlines()
+        self.assertEqual(len(rows), 6)
+        self.assertIn(sum("_v5" in row for row in rows[::2]), (1, 2))
+        for i, name in enumerate(("hinge", "duck", "gunshot")):
+            a, b = (line.split() for line in rows[i * 2 : i * 2 + 2])
+            self.assertEqual({a[1], b[1]}, {name + "_v4", name + "_v5"})
+            self.assertLessEqual(abs(float(a[2]) - float(b[2])), 0.301)
 
     def test_all_presets(self):
         for file in sorted((ROOT / "presets").glob("*.json")):

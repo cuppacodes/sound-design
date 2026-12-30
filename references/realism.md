@@ -42,6 +42,8 @@ Listen quietly. First isolate the brief pressure change, noisy expansion and mec
 
 ## Listening protocol
 
+For the [three V5 revisions](engine.md#v5-from-scratch), run `python scripts/compare.py out/revisions --v5`. This compares the V4 and V5 hinge, duck and gunshot in that order. One version plays first in two pairs and the other in one. Listen for a pin binding and releasing between separate contacts, three progressively shorter calls and the delayed outdoor tail. The calls differ in count, so this is a preference check for the whole gesture. To isolate the timbre, compare the first call stems separately. The original six-pair check follows.
+
 1. Run `python scripts/compare.py out/listen` with FFmpeg or imageio-ffmpeg available. The comparison uses only V3 and V4 scratch presets. Save the seed with `--seed 548` for repeatable order. Open `pairs.wav` first and leave `key.txt` closed.
 2. Within each pair, the script attenuates both takes to a common integrated loudness with constant gains. FFmpeg measures the inputs and the quantised results. The script rejects a difference over 0.3 LU. See [ITU-R BS.1770](https://www.itu.int/rec/R-REC-BS.1770/en) for the programme loudness concept. Very brief impacts can still differ perceptually. Compare their attacks separately at low playback volume.
 3. Half the pairs start with each version. Listen once without labels. Write down what happened, where the source moved and what gave the illusion away. Mark first, second or tie for realism. Judge preference separately. Repeat with a fresh order and a second listener if available.

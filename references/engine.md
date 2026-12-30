@@ -2,6 +2,18 @@
 
 Run from the skill folder or use the absolute path to `scripts/synth.py`. Relative outputs follow the caller's working directory. Render into the project or a fresh folder. No files are overwritten. Inspect and audition before sharing.
 
+## V5 from scratch
+
+These three independent presets keep the scratch guard on. Use `--stems` for the named layers. All stems start at time zero with their original placement, gain and room returns. Trim leading silence for isolated playback. For a dry mono source set `space.wet_db` to -80 in a copy of the JSON and render with `--mono`. The report also has its own reflections.
+
+| Preset | What to listen for and how to edit |
+|---|---|
+| [hinge_v5](../presets/hinge_v5.json) | The `pin` stem is the isolated joint. A slow irregular click train excites the panel, and a faster one briefly locks into a metallic squeak near `bind` (0–1 of the travel). Edit `motion` (time and position pairs from 0 to 1), `tension` (rate multiplier 0.52–1.9) and `roughness` (slip jitter 0–1) on the `drag_joint` source. Tension and roughness shape the fast squeak. The slower clicks follow the speed of the door. Adjust `pin.amp` for the new timing. The `hardware` layers are `latch` and `stop`. The latter uses `closing: true` for the softer frame contact. Align those events separately. |
+| [duck_v5](../presets/duck_v5.json) | The `mallard` source makes one breath. Keep `size` (0.72–1.35) steady for the same animal. The larger the value, the lower the resonance centres. Vary `pitch` (nominal 90–430 Hz), `rasp` (0–1), `effort` (0.25–1.2), `turn` (pitch bend timing, 0.25–0.66) and `closure` (bill resonance change, 0.52–0.9) within each layer. Timing is relative to that layer. Closure shifts the resonances. Set the end of the layer to change the length of the call. Use `gain_db` to set the decrescendo since the renderer normalises each source. Choose `call`, `reply` or `last` for a single quack. |
+| [gunshot_v5](../presets/gunshot_v5.json) | `blast` uses the `discharge` source. Its `weight` (0.5–1.8) controls the low pressure component. `distance` (0.45–1.6) scales the delays of outdoor returns and `echo` (0–1.5) sets their level. Both are artistic multipliers. Keep the first transient clear. Give longer returns enough tail before trimming. For a dry report set `blast.echo=0` and turn off the room. Keep `mechanism` low or omit it. |
+
+Render the isolated layers with `python scripts/synth.py render hinge_v5 --scratch --mono --stems -o out/door.wav`. The joint is in `out/door_stems/pin.wav`. The [listening protocol](realism.md#listening-protocol) covers blind comparison.
+
 ## V4 from scratch
 
 Start with `python scripts/synth.py render hinge_v4 --scratch --stereo --stems -o out/door.wav`. These independent models use the same scratch guard as V3. See the [research notes and comparison procedure](realism.md) for what to listen for.
@@ -117,7 +129,7 @@ Start with a saved recipe. JSON numbers are literal. Use arrays of [time fractio
 ```
 
 - A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop`, `stereo`, `scratch` (boolean, default false), `space` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms, loop and stereo to false, and reflections to off.
-- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain`, `combustion`, `reed`, `pivot`, `horn`, `blast`, `bearing`, `waterfowl`, `cylinder_bank`, `field_report` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
+- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain`, `combustion`, `reed`, `pivot`, `horn`, `blast`, `bearing`, `waterfowl`, `cylinder_bank`, `field_report`, `mallard`, `drag_joint`, `hardware`, `discharge` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
 - Use `--set layer.parameter=JSON` for small edits. For curves, editing the JSON file avoids shell escaping. With `--stems` the layer files use the mix gain, so their sum matches the mix within PCM rounding. The renderer rejects a stem that would clip.
 - `--loop` renders extra material and overlaps the ends at equal power. This preserves the requested frame count. Use it for noise textures and check several wraps. It does not phase-lock pitched oscillators. `--no-loop` gives a faded one-shot. MP3 may add padding. Use WAV for loops.
 - Check `python -m unittest discover -s tests -v`. Set `FIVEM_AUDIOBUILD` before this command to include the real binary round trip.
