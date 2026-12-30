@@ -1,4 +1,4 @@
-"""Layered V7 scenes. Timeline times are heard times, not emission times."""
+"""Layered V7 and V8 scenes. Timeline times are heard times."""
 
 import hashlib
 import json
@@ -9,8 +9,10 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
+from . import events8, paths8
 from .ambience import GENERATORS
 from .dsp import Clock, check, db, unit
+from .field import validate_field
 from .render import finish, write_wav
 from .scene import RATE, read_source, validate
 from .space import response, spatialize, travel_path
@@ -41,9 +43,13 @@ def slug(name):
     return name
 
 
-def source_path(root, name):
+def source_path(root, name, version=7):
+    if version == 8 and slug(name).startswith("cc0_"):
+        return Path(root) / "field" / (name + ".source.wav")
     return (
-        Path(root) / ("neural" if slug(name).endswith("_v6") else "scenes") / (name + ".source.wav")
+        Path(root)
+        / ("neural" if slug(name).endswith("_v6") else "scenes")
+        / (name + ".source.wav")
     )
 
 
@@ -54,20 +60,26 @@ def sources(p, root):
     if any(not isinstance(layer, dict) for layer in p["layers"].values()):
         raise ValueError("use named layer objects")
     used = {slug(layer["source"]) for layer in p["layers"].values()} - GENERATORS.keys()
+    if p["version"] == 8:
+        used -= events8.GENERATORS.keys()
     if used != takes.keys():
         raise ValueError("list every used dry take exactly once")
     for name, spec in takes.items():
-        path = source_path(root, name)
-        validate(spec)
+        path = source_path(root, name, p["version"])
+        if p["version"] == 8 and name.startswith("cc0_"):
+            seconds = validate_field(name, spec)
+        else:
+            validate(spec)
+            seconds = spec["seconds"]
         if (
             path.is_symlink()
             or path.parent.is_symlink()
-            or path.stat().st_size != 44 + 2 * round(spec["seconds"] * RATE)
+            or path.stat().st_size != 44 + 2 * round(seconds * RATE)
         ):
             raise ValueError(f"expected plain source WAV: {path}")
         if hashlib.sha256(path.read_bytes()).hexdigest() != spec.get("source_sha256"):
             raise ValueError(f"source mismatch: {path}")
-        yield name, read_source(path, spec["seconds"])
+        yield name, read_source(path, seconds)
 
 
 def lowpass(x, hz, order=2):
@@ -91,7 +103,7 @@ def perspective(x, distance, wall):
     return x * falloff, x * falloff**0.48
 
 
-def reflections(send, place, seed):
+def reflections(send, place, seed, version=7):
     delay, decay, level, taps = PLACES[place]
     rng = np.random.default_rng([seed, 747])
     out = np.zeros((len(send), 2))
@@ -99,6 +111,13 @@ def reflections(send, place, seed):
     first = np.argmax(send != 0)
     for i in range(2):
         ir = response(RATE, decay, delay, rng)
+        if version == 8:
+            # A denser, wider return under the discrete paths. Keep the attack clear.
+            diffuse = np.random.default_rng([seed, 819, i])
+            t = np.arange(len(ir)) / RATE - delay * 0.001
+            envelope = np.clip(t / 0.036, 0, 1) * np.exp(-5.3 * np.maximum(t, 0) / decay)
+            scatter = diffuse.standard_normal(len(ir)) * envelope
+            ir += 2.05 * scatter / np.linalg.norm(scatter)
         out[:, i] = db(level) * signal.oaconvolve(dull, ir)[: len(send)]
         for ms, gain, pan in taps:
             n = round(ms * RATE / 1000)
@@ -108,17 +127,22 @@ def reflections(send, place, seed):
     return out
 
 
-def layer_audio(name, layer, dry, seed, total, overlap, envelopes):
+def layer_audio(name, layer, dry, seed, total, overlap, envelopes, version=7):
     fields = dict(layer)
     source = slug(fields.pop("source"))
     at = round(RATE * check(fields.pop("at", 0), 0, total / RATE, "at"))
     n = round(RATE * check(fields.pop("duration", (total - at) / RATE), 0.05, 60, "duration"))
     if n + at > total or (overlap and (source not in ("rumble", "air") or at or n != total)):
-        raise ValueError("fit layers inside the timeline, use full-length rumble or air for loops")
+        raise ValueError(
+            "fit layers inside the timeline, use full-length rumble or air for loops"
+        )
     rng = np.random.default_rng([seed, zlib.crc32(slug(name).encode())])
     c = Clock(RATE, n + overlap, rng)
-    if source in GENERATORS:
-        x = GENERATORS[source](c, **fields.pop("controls", {}))
+    generators = GENERATORS if version == 7 else GENERATORS | events8.GENERATORS
+    if source in generators:
+        if source in events8.GENERATORS and n > RATE * (12 if source == "pack" else 24):
+            raise ValueError("use up to 12 seconds per pack or 24 per new event")
+        x = generators[source](c, **fields.pop("controls", {}))
     else:
         take = dry[source]
         trim = round(RATE * check(fields.pop("trim", 0), 0, len(take) / RATE, "trim"))
@@ -133,8 +157,23 @@ def layer_audio(name, layer, dry, seed, total, overlap, envelopes):
     if not np.isfinite(x).all() or abs(x).max() < 1e-6:
         raise ValueError(f"silent or nonfinite layer: {name}")
     x = unit(x)
+    flight = None
+    screen = None
+    if version == 8 and "passby" in fields:
+        if (
+            source not in generators
+            or overlap
+            or not isinstance(fields["passby"], dict)
+            or {"pan", "distance_m", "travel", "wall", "barrier"} & fields.keys()
+        ):
+            raise ValueError("use passby alone on a stationary procedural emitter")
+        flight = fields.pop("passby")
+    if version == 8 and "barrier" in fields:
+        screen = fields.pop("barrier")
+        if not isinstance(screen, dict):
+            raise ValueError("use a barrier object")
     if "travel" in fields:
-        if source not in GENERATORS or overlap or "pan" in fields:
+        if source not in generators or overlap or "pan" in fields:
             raise ValueError("use travel only on stationary procedural sources, without pan")
         x, pan = travel_path(x, RATE, **fields.pop("travel"))
     else:
@@ -153,11 +192,20 @@ def layer_audio(name, layer, dry, seed, total, overlap, envelopes):
     send = db(check(fields.pop("send_db", 0), -60, 12, "send_db"))
     if not overlap:
         for edge, default, view in (("attack_ms", 3, x), ("release_ms", 90, x[::-1])):
-            f = min(len(x), round(RATE / 1000 * check(fields.pop(edge, default), 0.1, 3000, edge)))
+            f = min(
+                len(x), round(RATE / 1000 * check(fields.pop(edge, default), 0.1, 3000, edge))
+            )
             view[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2
     if fields or type(wall) is not bool:
-        raise ValueError(f"unknown layer fields or invalid wall setting in {name}: {list(fields)}")
-    direct, room = perspective(x, distance, wall)
+        raise ValueError(
+            f"unknown layer fields or invalid wall setting in {name}: {list(fields)}"
+        )
+    if flight is not None:
+        direct, room, pan = paths8.passby(c, x, **flight)
+    elif version == 8:
+        direct, room = paths8.stationary(c, x, distance, wall, screen)
+    else:
+        direct, room = perspective(x, distance, wall)
     return at, spatialize(direct, RATE, seed, True, 0, pan=pan), room * send
 
 
@@ -204,9 +252,10 @@ def render(p, root, mono=None, stems=False):
             "takes",
             "layers",
         }
-        or p["version"] != 7
+        or type(p.get("version")) is not int
+        or p["version"] not in (7, 8)
     ):
-        raise ValueError("expected a V7 recipe")
+        raise ValueError("expected a V7 or V8 recipe")
     if type(p.get("mono", False)) is not bool:
         raise ValueError("use a boolean for mono")
     if mono is None:
@@ -243,7 +292,9 @@ def render(p, root, mono=None, stems=False):
     for name, layer in p["layers"].items():
         if name == "room_return":
             raise ValueError("room_return is reserved for the shared reflections")
-        at, direct, wet = layer_audio(name, layer, dry, seed, total, overlap, envelopes)
+        at, direct, wet = layer_audio(
+            name, layer, dry, seed, total, overlap, envelopes, p["version"]
+        )
         if name in drivers:
             # Causal energy follower. Modulate only the added component.
             power = np.zeros(len(mix))
@@ -252,7 +303,7 @@ def render(p, root, mono=None, stems=False):
             envelopes[name] = unit(np.sqrt(signal.lfilter([1 - a], [1, -a], power)))
         add(name, at, direct)
         send[at : at + len(wet)] += wet
-    add("room_return", 0, reflections(send, p["place"], seed))
+    add("room_return", 0, reflections(send, p["place"], seed, p["version"]))
 
     def edit(x):
         return finish(x.mean(axis=1) if mono else x, overlap, RATE, 12)

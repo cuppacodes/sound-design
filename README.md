@@ -8,6 +8,8 @@ The [worked hinge example](references/hinges.md) separates the quiet rub, the sh
 
 ## Render a sound
 
+**V8** adds [17 scenes and a guide](references/v8.md) for breath, creatures, movement, occlusion and distance. [Read the acoustic research](references/v8-research.md) or try `python scripts/synth.py scene haunt_v8 -o out/encounter.wav --stems`. Thirteen scenes are fully procedural. Four mix in verified [CC0 field excerpts](https://github.com/cuppacodes/audio-library/tree/main/field). Compare [procedural bursts](https://raw.githubusercontent.com/cuppacodes/audio-library/main/scenes/beltfed_v8.mp3) with [field-layered bursts](https://raw.githubusercontent.com/cuppacodes/audio-library/main/scenes/beltfed_field_v8.mp3) at low volume.
+
 **V7 soundscapes.** Run `python scripts/synth.py scene rumble_v7 -o out/rumble.wav --stems` for a continuous stereo loop. [Mix the scenes](references/environments.md) for moving aircraft, a railway overhead, distant gunfire, raised voices through a wall, a scream and a creature. [Explore the research and listening tests](references/environment-research.md). The [audio library](https://github.com/cuppacodes/audio-library/tree/main/scenes) includes the finished WAVs, previews, source performances and editable recipes. The procedural scenes work without a model or downloads beyond the regular dependencies.
 
 **Wordless human reactions.** [Try eight V7 examples](references/voices-animals.md#start-with-a-v7-performance) covering effort, breath, murmurs and screams. Run `python scripts/synth.py scene heave_v7 --library ../audio-library --stems -o out/heave.wav` and solo the release. Use [lip closure](references/voice-controls.md#close-the-lips-during-a-take) to let a muffled grunt open into air.

@@ -1,0 +1,42 @@
+{
+  "version": 8,
+  "seconds": 9.5,
+  "seed": 8019,
+  "place": "garage",
+  "loop": true,
+  "target_lufs": -25,
+  "layers": {
+    "trunk": {
+      "source": "rumble",
+      "gain_db": -4,
+      "high": 251,
+      "send_db": -9,
+      "pan": -0.06
+    },
+    "mains": {
+      "source": "rumble",
+      "low": 74,
+      "high": 350,
+      "pan": 0.41,
+      "gain_db": -9
+    },
+    "duct": {
+      "source": "air",
+      "low": 29,
+      "high": 1900,
+      "gain_db": -17,
+      "pan": -0.61
+    },
+    "leak": {
+      "source": "air",
+      "low": 190,
+      "high": 5900,
+      "gain_db": -16,
+      "pan": 0.73,
+      "barrier": {
+        "material": "door",
+        "opening": 0.08
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "version": 8,
+  "seconds": 10.35,
+  "seed": 8025,
+  "place": "blocks",
+  "loop": false,
+  "target_lufs": -23,
+  "layers": {
+    "wind": {
+      "source": "air",
+      "gain_db": -37,
+      "pan": -0.3,
+      "send_db": -12
+    },
+    "block": {
+      "source": "rumble",
+      "gain_db": -31,
+      "high": 251,
+      "send_db": -9
+    },
+    "bike": {
+      "source": "cylinder_bank",
+      "duration": 7.7,
+      "controls": {
+        "bike": true,
+        "rpm": [
+          [0, 3010],
+          [0.25, 5710],
+          [0.36, 7750],
+          [0.39, 5980],
+          [0.48, 8200],
+          [0.55, 10500],
+          [0.576, 7810],
+          [0.84, 10110],
+          [1, 8830]
+        ],
+        "load": [
+          [0, 0.32],
+          [0.23, 0.87],
+          [0.35, 0.93],
+          [0.37, 0.19],
+          [0.405, 0.99],
+          [0.54, 0.91],
+          [0.56, 0.1],
+          [0.59, 0.94],
+          [0.8, 0.72],
+          [1, 0.21]
+        ],
+        "road": 0.26,
+        "pipe": 0.93
+      },
+      "passby": {
+        "speed": 31,
+        "height": 1.04,
+        "offset": 5,
+        "closest": 0.49,
+        "focus": -0.31,
+        "ground": 0.23
+      },
+      "amp": [
+        [0, 0.05],
+        [0.28, 0.84],
+        [0.56, 1],
+        [0.85, 0.61],
+        [1, 0.04]
+      ],
+      "send_db": -6,
+      "gain_db": -1
+    },
+    "rush": {
+      "source": "air",
+      "gain_db": -12,
+      "send_db": -12,
+      "duration": 7.7,
+      "passby": {
+        "speed": 31,
+        "height": 0.32,
+        "offset": 5,
+        "closest": 0.49,
+        "focus": -0.31,
+        "ground": 0.23
+      },
+      "amp": [
+        [0, 0.05],
+        [0.28, 0.84],
+        [0.56, 1],
+        [0.85, 0.61],
+        [1, 0.04]
+      ],
+      "low": 310,
+      "high": 5600
+    },
+    "siren": {
+      "source": "emergency",
+      "at": 1.35,
+      "duration": 8.86,
+      "gain_db": -9,
+      "send_db": -4,
+      "amp": [
+        [0, 0.05],
+        [0.28, 0.84],
+        [0.56, 1],
+        [0.85, 0.61],
+        [1, 0.04]
+      ],
+      "passby": {
+        "speed": 25,
+        "height": 1.91,
+        "offset": 7,
+        "closest": 0.634,
+        "focus": 0.31
+      },
+      "controls": {
+        "period": 2.26,
+        "span": 824
+      }
+    },
+    "tires": {
+      "source": "air",
+      "gain_db": -10,
+      "at": 1.35,
+      "duration": 8.86,
+      "passby": {
+        "speed": 25,
+        "height": 0.25,
+        "offset": 7,
+        "closest": 0.634
+      },
+      "amp": [
+        [0, 0.05],
+        [0.28, 0.84],
+        [0.56, 1],
+        [0.85, 0.61],
+        [1, 0.04]
+      ]
+    }
+  }
+}

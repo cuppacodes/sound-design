@@ -173,7 +173,8 @@ class EnvironmentTests(unittest.TestCase):
     def test_presets_and_dangerous_fields(self):
         for path in (ROOT / "scenes").glob("*.json"):
             p = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(p["version"], 7)
+            self.assertIn(p["version"], (7, 8))
+            self.assertTrue(path.stem.endswith(f"_v{p['version']}"))
             self.assertIn(p["place"], PLACES)
             if not p.get("takes"):
                 self.assertEqual(len(render(p, self.root)[0]), round(p["seconds"] * RATE))

@@ -1,0 +1,90 @@
+{
+  "version": 8,
+  "seconds": 5.45,
+  "seed": 8024,
+  "place": "forest",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "cc0_shotgun": {
+      "track": "Master Tracks/Mossberg/N_28.wav",
+      "start_frame": 74723,
+      "frames": 60000,
+      "source_sha256": "d3f58cb173dafc1190f4215a8fcee4b6fa440993a86c58a5f6f0fdca7d40ed02",
+      "original_sha256": "03625899ef92ee05d700f90a6a249d66ae60dc5b97e1f553834a57f337f400ee",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "cc0_rifle_a": {
+      "track": "Master Tracks/AK-47/C_25.wav",
+      "start_frame": 37721,
+      "frames": 32640,
+      "source_sha256": "ea1ab9cf34f6c5c555fdfb13f3720aeff563ad3c48ac1d86bb3203ff001d2a5e",
+      "original_sha256": "17cf3e4589b344c5dfa15ffd5e8ac4fc5cbd40afc191d1a70d17add384cb99f5",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "layers": {
+    "wind": {
+      "source": "air",
+      "gain_db": -42,
+      "pan": 0.54,
+      "send_db": -12
+    },
+    "leaves": {
+      "source": "air",
+      "gain_db": -43,
+      "pan": -0.65,
+      "send_db": -12
+    },
+    "wood": {
+      "source": "cc0_shotgun",
+      "at": 0.69,
+      "duration": 0.99,
+      "gain_db": -3.5,
+      "distance_m": 9,
+      "pan": 0.24,
+      "attack_ms": 1,
+      "send_db": 6
+    },
+    "weight": {
+      "source": "discharge",
+      "at": 0.69,
+      "duration": 0.47,
+      "gain_db": -2,
+      "distance_m": 9,
+      "pan": 0.24,
+      "attack_ms": 1,
+      "controls": {
+        "weight": 0.92,
+        "edge": 0.44,
+        "mechanism": 0.28
+      },
+      "send_db": 6
+    },
+    "next": {
+      "source": "cc0_rifle_a",
+      "at": 2.84,
+      "duration": 0.5,
+      "gain_db": 1,
+      "distance_m": 111,
+      "pan": -0.41,
+      "attack_ms": 1,
+      "send_db": 6
+    },
+    "reply": {
+      "source": "discharge",
+      "at": 2.84,
+      "duration": 0.47,
+      "gain_db": -1,
+      "distance_m": 111,
+      "pan": -0.41,
+      "attack_ms": 1,
+      "controls": {
+        "weight": 0.57,
+        "edge": 0.45,
+        "mechanism": 0.28
+      },
+      "send_db": 6
+    }
+  }
+}

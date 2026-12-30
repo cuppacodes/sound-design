@@ -57,6 +57,7 @@ def preview(wav, path):
 def check_files(root, tracks):
     if not {"procedural", "studio"} <= tracks.keys() <= SOURCE.keys():
         raise ValueError("unexpected track groups")
+    field_sources = set()
     for group in SOURCE:
         items = tracks.get(group, {})
         expected = set()
@@ -73,9 +74,11 @@ def check_files(root, tracks):
                     raise ValueError("linked scene recipe")
                 p = json.loads(path.read_text(encoding="utf-8-sig"))
                 for name in p.get("takes", {}):
-                    source = source_path(root, name)
+                    source = source_path(root, name, p["version"])
                     if source.parent == root / group:
                         expected.add(source.name)
+                    elif source.parent == root / "field":
+                        field_sources.add(source.name)
                     elif name not in tracks.get("neural", {}):
                         raise ValueError("unknown V6 source")
             elif group == "procedural":
@@ -89,6 +92,13 @@ def check_files(root, tracks):
             for f in folder.iterdir():
                 if f.name not in expected or f.is_symlink() or not f.is_file():
                     raise ValueError(f"unlisted or linked file: {group}/{f.name}")
+    folder = root / "field"
+    if folder.is_symlink():
+        raise ValueError("linked field folder")
+    if folder.exists():
+        for f in folder.iterdir():
+            if f.is_symlink() or not f.is_file() or f.name not in field_sources | {"README.md"}:
+                raise ValueError(f"unlisted or linked field source: {f.name}")
 
 
 def check_preview(mp3, pcm, channels, rate):
@@ -166,13 +176,17 @@ def catalog(root, encode=False):
     for group, source in SOURCE.items():
         if group not in tracks:
             continue
-        lines.extend(["", f"## {source}", ""])
+        header = "V8 and V7 environments and events" if group == "scenes" else source
+        lines.extend(["", f"## {header}", ""])
         if group == "scenes":
             lines.append(
                 "Includes sudden gunfire, raised voices, screams and creature sounds. "
                 "Start low. Download the library to [remix the scenes on CPU]"
                 "(https://github.com/cuppacodes/sound-design/blob/main/references/environments.md). "
                 "The recipes name each procedural layer and saved local MOSS source. "
+                "[V8](https://github.com/cuppacodes/sound-design/blob/main/references/v8.md) "
+                "also supports optional [CC0 recordings](field). Those sources remain CC0. "
+                "CC BY applies to our original contributions. "
                 "The catalog lists the source links and checksums. Loop the WAV, not the MP3."
             )
         elif group == "neural":
@@ -207,6 +221,7 @@ def catalog(root, encode=False):
         for slug, title in sorted(
             tracks[group].items(),
             key=lambda item: (
+                not item[0].endswith("_v8"),
                 not item[0].endswith("_v5"),
                 not item[0].endswith("_v4"),
                 not item[0].endswith("_v3"),
@@ -254,24 +269,39 @@ def catalog(root, encode=False):
             if group == "scenes":
                 from foley.environments import RATE, source_path
                 from foley.environments import render as scene
+                from foley.field import CREDIT, origin
 
                 p = json.loads(recipe.read_text(encoding="utf-8-sig"))
                 mix, _ = scene(p, root)
                 if rate != RATE or mix.shape != ((frames,) if channels == 1 else (frames, 2)):
-                    raise ValueError(f"V7 format mismatch: {recipe}")
+                    raise ValueError(f"scene format mismatch: {recipe}")
                 if np.max(np.abs(np.rint(mix.ravel() * 32767) - pcm)) > 1:
-                    raise ValueError(f"V7 recipe does not reproduce WAV: {recipe}")
+                    raise ValueError(f"scene recipe does not reproduce WAV: {recipe}")
                 row.update(
                     recipe=f"{BASE}/{base}.json",
                     loop=p.get("loop", False),
                     sources={
                         name: {
-                            "wav": f"{BASE}/{source_path(root, name).relative_to(root).as_posix()}",
+                            "wav": f"{BASE}/{source_path(root, name, p['version']).relative_to(root).as_posix()}",
                             "sha256": info["source_sha256"],
                         }
                         for name, info in p.get("takes", {}).items()
                     },
                 )
+                if p["version"] == 8:
+                    row["source"] = "V8 procedural scene"
+                    for name, info in p.get("takes", {}).items():
+                        if name.startswith("cc0_"):
+                            row["sources"][name].update(
+                                origin=origin(info["track"]),
+                                license=info["license"],
+                                credit=CREDIT,
+                                original_sha256=info["original_sha256"],
+                                start_frame=info["start_frame"],
+                                frames=info["frames"],
+                            )
+                    if p.get("takes"):
+                        row["source"] = "V8 layered scene with saved sources"
                 patch_link = f"[JSON]({base}.json)"
             elif group == "procedural":
                 p = json.loads(recipe.read_text(encoding="utf-8-sig"))
@@ -345,7 +375,9 @@ def catalog(root, encode=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--previews", action="store_true", help="encode missing MP3 files locally")
+    parser.add_argument(
+        "--previews", action="store_true", help="encode missing MP3 files locally"
+    )
     args = parser.parse_args()
     try:
         catalog(args.folder, args.previews)

@@ -1,0 +1,117 @@
+{
+  "version": 8,
+  "seconds": 5.8,
+  "seed": 8014,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -23,
+  "layers": {
+    "air": {
+      "source": "air",
+      "gain_db": -43,
+      "pan": 0,
+      "send_db": -12
+    },
+    "low": {
+      "source": "murmur",
+      "at": 0.1,
+      "duration": 5.25,
+      "gain_db": -4,
+      "controls": {
+        "phrases": [
+          [0.09, 0.75],
+          [0.79, 1.11],
+          [1.27, 1.64],
+          [2.46, 2.88],
+          [3.07, 3.98]
+        ],
+        "pitch": 112,
+        "pace": 6.9,
+        "size": 1.04
+      },
+      "release_ms": 37,
+      "pan": -0.24,
+      "barrier": {
+        "material": "partition",
+        "opening": [
+          [0, 0],
+          [0.42, 0],
+          [0.53, 0.075],
+          [0.78, 0.057],
+          [0.85, 0],
+          [1, 0]
+        ]
+      }
+    },
+    "answer": {
+      "source": "murmur",
+      "at": 0.1,
+      "duration": 5.25,
+      "gain_db": -5,
+      "controls": {
+        "phrases": [
+          [1.27, 1.75],
+          [1.88, 2.43],
+          [2.56, 2.89],
+          [3.77, 4.38],
+          [4.42, 5.08]
+        ],
+        "pitch": 192,
+        "pace": 6.25,
+        "size": 0.91
+      },
+      "release_ms": 37,
+      "pan": 0.3,
+      "barrier": {
+        "material": "partition",
+        "opening": [
+          [0, 0],
+          [0.42, 0],
+          [0.53, 0.075],
+          [0.78, 0.057],
+          [0.85, 0],
+          [1, 0]
+        ]
+      }
+    },
+    "latch": {
+      "source": "contact",
+      "controls": {
+        "material": "wood",
+        "hits": [
+          [0.386, 0.32],
+          [0.392, 0.23],
+          [0.793, 0.76],
+          [0.798, 0.21]
+        ]
+      },
+      "gain_db": -19,
+      "pan": 0.24,
+      "send_db": -6
+    },
+    "hinge": {
+      "source": "drag_joint",
+      "at": 0.1,
+      "duration": 5.25,
+      "gain_db": -26,
+      "pan": 0.18,
+      "controls": {
+        "motion": [
+          [0, 0],
+          [0.42, 0],
+          [0.45, 0.16],
+          [0.475, 0.36],
+          [0.49, 0.4],
+          [0.53, 0.57],
+          [0.78, 0.57],
+          [0.81, 0.38],
+          [0.85, 0],
+          [1, 0]
+        ],
+        "bind": 0.33,
+        "roughness": 0.71,
+        "tension": 0.79
+      }
+    }
+  }
+}

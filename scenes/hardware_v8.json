@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "seconds": 5.2,
+  "seed": 8023,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -22,
+  "takes": {
+    "cc0_slide": {
+      "track": "Master Tracks/1911/A_26.wav",
+      "start_frame": 9128,
+      "frames": 27308,
+      "source_sha256": "2a9c6600d051d39578cdb54ea2fc65fd72134bc7dd0f498485225fd6587321a3",
+      "original_sha256": "5726134b15d3241977396018ab87cdc38628be4363ec7b1265d9755df6f6dcdc",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "cc0_bolt": {
+      "track": "Master Tracks/Mossberg/N_15.wav",
+      "start_frame": 23040,
+      "frames": 91200,
+      "source_sha256": "1004d5c4938d2ac218441bbb888e13cf9a0404efd2713569b05479bd330dc02a",
+      "original_sha256": "10c23f278649a38e397f1c284da506923500ce3766e1c7f2d23438cf2741aa8f",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "cc0_rack": {
+      "track": "Master Tracks/AR-15/D_14.wav",
+      "start_frame": 25871,
+      "frames": 38646,
+      "source_sha256": "eb03e474fb90e3591e029aad6d3bcf37ef34e06d45f44a8ac3ffa13fbe2efc8b",
+      "original_sha256": "ba74449533da8672c57ef5166e682fdc87e049f12293683290112e3c5c8ed8b4",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "layers": {
+    "wind": {
+      "source": "air",
+      "gain_db": -41,
+      "pan": 0.5,
+      "send_db": -12
+    },
+    "earth": {
+      "source": "rumble",
+      "gain_db": -37,
+      "high": 251,
+      "send_db": -9
+    },
+    "slide": {
+      "source": "cc0_slide",
+      "at": 0.34,
+      "duration": 0.53,
+      "gain_db": -4,
+      "distance_m": 2,
+      "pan": -0.12,
+      "attack_ms": 1
+    },
+    "box": {
+      "source": "cc0_bolt",
+      "at": 1.45,
+      "duration": 1.66,
+      "gain_db": -1,
+      "distance_m": 2,
+      "pan": 0.19,
+      "attack_ms": 1
+    },
+    "rack": {
+      "source": "cc0_rack",
+      "at": 3.88,
+      "duration": 0.75,
+      "gain_db": -2,
+      "distance_m": 2,
+      "pan": -0.12,
+      "attack_ms": 1
+    },
+    "cloth": {
+      "source": "debris",
+      "controls": {
+        "steps": [
+          [0.16, 0.52],
+          [1.24, 0.64],
+          [1.63, 0.32],
+          [2.04, 0.45],
+          [3.62, 0.39],
+          [4.32, 0.19]
+        ],
+        "softness": 0.91
+      },
+      "gain_db": -24,
+      "pan": 0.15
+    }
+  }
+}

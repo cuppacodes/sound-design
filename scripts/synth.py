@@ -93,14 +93,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="show built-in presets")
-    scene = commands.add_parser("scene", help="mix a V7 soundscape locally")
-    scene.add_argument("recipe", help="preset or V7 JSON")
+    scene = commands.add_parser("scene", help="mix a V7 or V8 soundscape locally")
+    scene.add_argument("recipe", help="preset or scene JSON")
     scene.add_argument("--library", type=Path, default=Path.home() / "audio-library")
     scene.add_argument("-o", "--output", type=Path, required=True)
     scene.add_argument("--seed", type=int)
     scene.add_argument("--target-lufs", type=float)
     scene.add_argument("--mono", action="store_true")
     scene.add_argument("--stems", action="store_true")
+    probe = commands.add_parser("probe", help="measure WAV onsets, tails and activity as JSON")
+    probe.add_argument("wavs", nargs="+", type=Path)
     rank = commands.add_parser("shortlist", help="screen dry takes for technical issues")
     rank.add_argument("takes", nargs="+", type=Path)
     rank.add_argument("--like", type=Path, help="favourite dry WAV of the same kind")
@@ -131,7 +133,9 @@ def main():
     show = commands.add_parser("show", help="print a preset or patch as JSON")
     show.add_argument("patch")
     render = commands.add_parser("render", help="write a WAV and replayable JSON recipe")
-    render.add_argument("--scratch", action="store_true", help="reject reference-dependent layers")
+    render.add_argument(
+        "--scratch", action="store_true", help="reject reference-dependent layers"
+    )
     render.add_argument("patch", help="preset or .json file")
     render.add_argument("-o", "--output", required=True, type=Path)
     render.add_argument("--seed", type=int)
@@ -170,11 +174,16 @@ def main():
             for path in sorted((PRESETS.parent / "neural").glob("*.json")):
                 print(f"{path.stem:12} V6    neural --recipe {path.stem}")
             for path in sorted((PRESETS.parent / "scenes").glob("*.json")):
-                print(f"{path.stem:20} V7    scene {path.stem}")
+                version = json.loads(path.read_text(encoding="utf-8-sig"))["version"]
+                print(f"{path.stem:20} V{version}    scene {path.stem}")
         elif args.action == "scene":
             from foley.environments import export as export_scene
 
             export_scene(args)
+        elif args.action == "probe":
+            from foley.probe import read
+
+            print(json.dumps({str(path): read(path) for path in args.wavs}, indent=2))
         elif args.action == "shortlist":
             from foley.audition import shortlist
 

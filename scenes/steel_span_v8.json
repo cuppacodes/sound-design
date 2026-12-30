@@ -1,0 +1,85 @@
+{
+  "version": 8,
+  "seconds": 9.6,
+  "seed": 8015,
+  "place": "underpass",
+  "loop": false,
+  "target_lufs": -22,
+  "layers": {
+    "wind": {
+      "source": "air",
+      "gain_db": -35,
+      "pan": -0.26,
+      "send_db": -12
+    },
+    "pier": {
+      "source": "rumble",
+      "gain_db": -9,
+      "high": 251,
+      "send_db": -9,
+      "amp": [
+        [0, 0.09],
+        [0.2, 0.37],
+        [0.54, 1],
+        [0.78, 0.5],
+        [1, 0.09]
+      ]
+    },
+    "trucks": {
+      "source": "wheelsets",
+      "at": 0.45,
+      "duration": 8.4,
+      "controls": {
+        "speed": 21.7,
+        "spacing": 19,
+        "axle": 2.44,
+        "deck": 0.87
+      },
+      "pan": [
+        [0, -0.52],
+        [0.34, -0.16],
+        [0.73, 0.12],
+        [1, 0.56]
+      ],
+      "gain_db": -2,
+      "send_db": -1,
+      "amp": [
+        [0, 0.03],
+        [0.13, 0.33],
+        [0.22, 0.85],
+        [0.67, 1],
+        [0.8, 0.66],
+        [0.94, 0.26],
+        [1, 0.01]
+      ]
+    },
+    "slip": {
+      "source": "air",
+      "high": 4900,
+      "low": 221,
+      "gain_db": -15,
+      "passby": {
+        "speed": 21.7,
+        "height": 7,
+        "offset": 2,
+        "closest": 0.33,
+        "ground": 0.23
+      }
+    },
+    "ballast": {
+      "source": "debris",
+      "gain_db": -21,
+      "pan": 0.5,
+      "controls": {
+        "steps": [
+          [1.63, 0.32],
+          [2.5, 0.51],
+          [4.29, 0.43],
+          [5.16, 0.65],
+          [6.02, 0.52],
+          [7.8, 0.2]
+        ]
+      }
+    }
+  }
+}

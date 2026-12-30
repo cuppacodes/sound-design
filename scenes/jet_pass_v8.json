@@ -1,0 +1,66 @@
+{
+  "version": 8,
+  "seconds": 9,
+  "seed": 8017,
+  "place": "open",
+  "loop": false,
+  "target_lufs": -22,
+  "layers": {
+    "air": {
+      "source": "air",
+      "gain_db": -43,
+      "pan": -0.44,
+      "send_db": -12
+    },
+    "horizon": {
+      "source": "air",
+      "gain_db": -45,
+      "pan": 0.3,
+      "send_db": -12
+    },
+    "flyby": {
+      "source": "flight",
+      "controls": {
+        "kind": "jet",
+        "load": [
+          [0, 0.51],
+          [0.3, 0.81],
+          [0.52, 1],
+          [0.89, 0.8],
+          [1, 0.56]
+        ]
+      },
+      "passby": {
+        "speed": -174,
+        "height": 93,
+        "offset": 24,
+        "closest": 0.421,
+        "focus": -0.76,
+        "ground": 0.41
+      },
+      "gain_db": 7,
+      "send_db": -6,
+      "amp": [
+        [0, 0.13],
+        [0.19, 0.85],
+        [0.41, 1],
+        [0.8, 0.84],
+        [1, 0]
+      ]
+    },
+    "roll": {
+      "source": "rumble",
+      "gain_db": -26,
+      "high": 251,
+      "send_db": -9,
+      "amp": [
+        [0, 0.01],
+        [0.38, 0.05],
+        [0.45, 0.64],
+        [0.58, 1],
+        [0.82, 0.47],
+        [1, 0.05]
+      ]
+    }
+  }
+}
