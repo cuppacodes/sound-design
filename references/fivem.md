@@ -1,5 +1,7 @@
 # FiveM sound definitions
 
+For frontend, spatial playback, voices, dispatch, interiors, ambient zones, scenes, emitters, streams, stations, live voice and replication, start with the [playback guide](fivem-routing.md) and [native index](fivem-natives.md).
+
 Use this with [bank, manifest and playback checks](delivery.md). The values below come from measured game examples and working packs. Confirm the current donor and game build from your own files. Keep game dumps and private source material out of public packages.
 
 ## Vehicles

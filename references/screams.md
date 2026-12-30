@@ -1,5 +1,7 @@
 # Designing a scream
 
+For editable pitch, throat resonance, airflow and interruptions, see [voice controls and examples](voice-controls.md).
+
 Start with the event. A jump scare needs a fast interruption. Prolonged fear needs a reason to keep making sound. For the first, start with [fright_v7](../scenes/fright_v7.json). For the second, try [panic_v7](../scenes/panic_v7.json). The [environment guide](environments.md) explains how to replay the performances and solo the stems. Start low, especially with the raw sources.
 
 ## Direct the voice in time

@@ -7,6 +7,7 @@ from .dsp import check, unit
 from .expressive import drag_joint, moving_band
 from .models import impact, rain, voice
 from .organic import cylinder_bank
+from .vocal import larynx
 
 
 def rumble(c):
@@ -128,5 +129,6 @@ GENERATORS = {
         drag_joint,
         throat,
         voice,
+        larynx,
     )
 }

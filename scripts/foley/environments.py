@@ -14,6 +14,7 @@ from .dsp import Clock, check, db, unit
 from .render import finish, write_wav
 from .scene import RATE, read_source, validate
 from .space import response, spatialize, travel_path
+from .vocal import perform
 
 PRESETS = Path(__file__).resolve().parents[2] / "scenes"
 # First return (ms), approximate decay (s), diffuse send (dB), discrete
@@ -127,6 +128,8 @@ def layer_audio(name, layer, dry, seed, total, overlap, envelopes):
         if speed > 1:
             take = lowpass(take, 20700 / speed, 6)
         x = np.interp(trim + np.arange(n) * speed, np.arange(len(take)), take)
+        if "vocal" in fields:
+            x = perform(c, x, fields.pop("vocal"))
     if not np.isfinite(x).all() or abs(x).max() < 1e-6:
         raise ValueError(f"silent or nonfinite layer: {name}")
     x = unit(x)

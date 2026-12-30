@@ -1,6 +1,6 @@
 ---
 name: sound-design
-description: Design, synthesize and check sound effects with the bundled offline engine. Use for Foley, hinges, vehicles, sirens, animals, nonverbal voices, weapons, ambience, loops, animation timing and FiveM AWC/REL packaging or troubleshooting. Excludes music composition and voice-chat server administration.
+description: Design and check sound effects with the offline engine. Use for Foley, vehicles, sirens, animals, nonverbal voices, weapons, ambience, timing and FiveM audio including AWC/REL, native playback, interiors, speech, NUI, radio, Mumble and submix routing. Excludes music composition.
 ---
 
 # Sound design
@@ -44,10 +44,12 @@ For research or a brief, supply the reasoning, recipe and tests. Generate audio 
 | Impacts, latches, footsteps, rolling, scraping, fabric, breakage and UI | [Foley and materials](references/foley.md) |
 | Speech, effort, radio, creature and animal calls | [Voices and animals](references/voices-animals.md) |
 | Screams, yelps and panic across voices and ages | [Listening tests, vocal mechanics and the dry voice probe](references/screams.md) |
+| Change pitch without retiming, reshape the throat, interrupt a cry or synthesize a whole voice | [Voice controls and examples](references/voice-controls.md) |
 | Engines, machinery, shots, bows and reload timing | [Vehicles and weapons](references/vehicles-weapons.md) |
 | Rain, wind, water, fire, crowds, space and loops | [Ambience and distance](references/ambience.md) |
 | Sync, playback, export, AWC/REL, FiveM mounts and live checks | [Delivery and FiveM](references/delivery.md) |
 | FiveM engine grains, turbo, weapon routing, surfaces and portal sound | [FiveM sound definitions](references/fivem.md) |
+| FiveM UI, world, ped, interior, radio, stream, vehicle and multiplayer audio | [Choose the route and test playback](references/fivem-routing.md) · [Native lookup](references/fivem-natives.md) |
 
 ## A useful brief in one pass
 
