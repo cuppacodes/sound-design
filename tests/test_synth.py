@@ -131,6 +131,17 @@ class SynthTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "metadata"):
             catalog(self.root)
 
+    def test_library_cli_error(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT.with_name("library.py")), str(self.root)],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("tracks.json", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_no_overwrites(self):
         out = self.root / "keep.wav"
         out.write_bytes(b"existing")

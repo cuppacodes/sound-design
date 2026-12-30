@@ -10,9 +10,6 @@ import tempfile
 import wave
 from pathlib import Path
 
-import numpy as np
-from foley.render import render
-
 REPO = "cuppacodes/audio-library"
 BASE = f"https://raw.githubusercontent.com/{REPO}/main"
 CC = "https://creativecommons.org/licenses/by/4.0/"
@@ -73,6 +70,8 @@ def check_files(root, tracks):
 
 
 def check_preview(mp3, pcm, channels, rate):
+    import numpy as np
+
     result = subprocess.run(
         [
             ffmpeg(),
@@ -106,6 +105,9 @@ def check_preview(mp3, pcm, channels, rate):
 
 
 def catalog(root, encode=False):
+    import numpy as np
+    from foley.render import render
+
     tracks = json.loads((root / "tracks.json").read_text(encoding="utf-8-sig"))
     check_files(root, tracks)
     entries = []
@@ -239,4 +241,17 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--previews", action="store_true", help="encode missing MP3 files locally")
     args = parser.parse_args()
-    catalog(args.folder, args.previews)
+    try:
+        catalog(args.folder, args.previews)
+    except ModuleNotFoundError as e:
+        parser.error(f"missing {e.name}. Install requirements.txt in this Python environment")
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OSError,
+        EOFError,
+        wave.Error,
+        subprocess.SubprocessError,
+    ) as e:
+        parser.error(str(e))

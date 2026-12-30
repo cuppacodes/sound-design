@@ -20,7 +20,9 @@ Start by naming **what a listener should think just happened**. A rusty hinge, a
 
 For reuse and direct links, check the [public audio library](https://github.com/cuppacodes/audio-library). Its catalog includes source, download, recipe and credit details. Keep final approved audio in a separate library checkout, outside this skill.
 
-For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. Adapt the closest preset or build a JSON patch. Write to a fresh path in the user's project. For example, `python scripts/synth.py render hinge -o /path/to/door.wav --stems` writes a WAV, its exact settings and separate layers. Listen and refine the cues. Use `--fivem` when a native resource is requested. The builder is optional for ordinary WAVs.
+For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. If the skill already has a virtual environment, use `.venv/bin/python` on macOS and Linux or `.venv/Scripts/python.exe` on Windows for all commands.
+
+Adapt the closest preset or build a JSON patch. Write to a fresh path in the user's project. For example, `python scripts/synth.py render hinge -o /path/to/door.wav --stems` writes a WAV, its exact settings and separate layers. Listen and refine the cues. Use `--fivem` when a native resource is requested. The builder is optional for ordinary WAVs.
 
 For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. Respect requests for specific tools. For speech or material that needs a performance, use an authorized recording or an appropriate generator. The voice model makes vowel-like sounds. When using Sound, follow `audiogen:generate-audio`. Say which source produced the result. Do not send private recordings to an external service or publish audio without authorization.
 
