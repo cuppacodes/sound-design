@@ -12,11 +12,13 @@ Start by naming **what a listener should think just happened**. A rusty hinge, a
 1. **Read the action.** Check the request, existing audio, animation at playback speed, and how the sound will be triggered. If given a recording, listen before changing it. Mark the first audible movement, contacts, pauses and release. A request for a single play and a request for a usable first attempt can both matter.
 2. **Choose the viewpoint.** Name the object, moving part, contacting material, resistance, direction, effort, listener distance and space. Infer ordinary details from the scene. State assumptions that change the result. Ask only when the missing choice changes the identity or delivery materially.
 3. **Choose the tell.** Identify the one cue that sells the action, its nearest wrong interpretation, and the feature that separates them. Build that cue first. For a hinge it might be a short run of rough slips at one angle. For a clean hinge the right choice may be near silence.
-4. **Choose the method.** Preserve approved takes. Prefer performance for words, breath and irregular hand interactions. Use controlled synthesis for changing speed, resonances, repeated impacts or unrecordable objects. Combine them when an authentic texture needs exact timing. Leave room and distance adjustable if a game supplies them.
+4. **Choose the method.** Preserve approved takes. Prefer performance for human reactions, breath and irregular hand interactions. Use controlled synthesis for changing speed, resonances, repeated impacts or unrecordable objects. Combine them when an authentic texture needs exact timing. Leave room and distance adjustable if a game supplies them.
 5. **Lock the landmarks.** Position each sound by its audible contact inside the edited file. Let quieter material lead into it. If the motion can pause or reverse, split motion and contacts before rendering. Keep the same object character across variants.
 6. **Check the actual result.** Listen blind, watch in sync, then play in context at matched level. Check the exported version, mono, repeated triggers and the likely worst overlap. Fix the cue that misleads the ear before adding layers. Preserve the user's source and keep editable timing, parameters and take or seed with the project when useful.
 
 ## Render locally
+
+For **human sounds**, make wordless reactions. Start with a close [grunt, breath, scream or murmur](references/voices-animals.md). Describe the action and what interrupts the breath. Skip scripts and dialogue. Reject takes with recognizable words, including when making muffled background voices. For realism, use a local performance and [edit its timing and mouth movement](references/voice-controls.md). Reserve the procedural larynx for stylized calls or explicit synthesis from scratch.
 
 For ambience, moving traffic, multiple events or sounds through walls, use [V7 layered environments](references/environments.md). Choose the listening position and start with the matching scene. Keep a continuous bed separate from individual events. Use one changing delay per moving sound and one shared set of reflections. Run `python scripts/synth.py scene rumble_v7 -o out/bed.wav --stems` for a procedural loop. Use `--library` with the public audio checkout for saved performances. Check the [research and listening tests](references/environment-research.md) for rail, aircraft, distance, voice, creature and material cues. For repeated takes use `shortlist` with a similar favourite when available, then listen at matched level before choosing.
 
@@ -32,7 +34,7 @@ For original synthesis use [V5](references/engine.md#v5-from-scratch) for hinges
 
 When references are requested, the [measured presets](references/engine.md#measure-an-effect) synthesize new audio from studio measurements. Keep the source credit. A successful export alone says nothing about realism.
 
-For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. Respect requests for specific tools. For speech or material that needs a performance, use an authorized recording or an appropriate generator. The voice model makes vowel-like sounds. When using Sound, follow `audiogen:generate-audio`. Say which source produced the result. Do not send private recordings to an external service or publish audio without authorization.
+For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. Respect requests for specific tools. Use an authorized take or the local effect generator for performances. When using Sound, follow `audiogen:generate-audio`. Say which source produced the result. Do not send private recordings to an external service or publish audio without authorization.
 
 ## Choose a reference by the problem
 
@@ -42,7 +44,7 @@ For research or a brief, supply the reasoning, recipe and tests. Generate audio 
 | Hinges, creaks, squeals, stiff joints, false door sounds | [Hinge worked example](references/hinges.md) |
 | Measure a reference, choose synthesis, program modulation or diagnose artifacts | [Analysis and synthesis](references/synthesis.md) |
 | Impacts, latches, footsteps, rolling, scraping, fabric, breakage and UI | [Foley and materials](references/foley.md) |
-| Speech, effort, radio, creature and animal calls | [Voices and animals](references/voices-animals.md) |
+| Grunts, gasps, exertion, mumbling, radio, creature and animal calls | [Voices and animals](references/voices-animals.md) |
 | Screams, yelps and panic across voices and ages | [Listening tests, vocal mechanics and the dry voice probe](references/screams.md) |
 | Change pitch without retiming, reshape the throat, interrupt a cry or synthesize a whole voice | [Voice controls and examples](references/voice-controls.md) |
 | Engines, machinery, shots, bows and reload timing | [Vehicles and weapons](references/vehicles-weapons.md) |

@@ -130,21 +130,40 @@ def _envelope(x, ratio, scale):
     return (result / np.maximum(weight, 1e-8))[size // 2 : size // 2 + len(x)]
 
 
+def _close_lips(x, amount, rate):
+    """Blend into a nasal murmur without delaying the onset or adding a pitch."""
+    if not np.any(amount):
+        return x
+
+    def filtered(kind, hz):
+        sos = signal.butter(2, hz, btype=kind, fs=rate, output="sos")
+        return signal.sosfiltfilt(sos, x)
+
+    # Keep a little upper texture and a broad low hum. Parallel, zero-phase
+    # filters keep the low end in phase as the mouth opens during an effort.
+    closed = 0.84 * filtered("lowpass", 445) + 0.16 * filtered("lowpass", 1850)
+    closed += 0.46 * filtered("bandpass", (185, 390))
+    return (1 - amount) * x + amount * closed
+
+
 def perform(c, x, settings):
-    """Keep the saved performance. Replace no words, breaths or event timing."""
-    allowed = {"pitch_st", "resonance", "airflow", "breaks"}
+    """Shape a saved nonverbal performance on its original timeline."""
+    allowed = {"pitch_st", "resonance", "airflow", "breaks", "lips_closed"}
     if not isinstance(settings, dict) or settings.keys() - allowed:
-        raise ValueError("vocal accepts pitch_st, resonance, airflow and breaks")
+        raise ValueError("vocal accepts pitch_st, resonance, airflow, breaks and lips_closed")
     pitch = _curve(c, settings.get("pitch_st", 0), -7, 7, "pitch_st")
     scale = _curve(c, settings.get("resonance", 1), 0.7, 1.4, "resonance")
     air = _curve(c, settings.get("airflow", 0), 0, 1, "airflow")
     gap = _curve(c, settings.get("breaks", 0), 0, 1, "breaks")
+    lips = _curve(c, settings.get("lips_closed", 0), 0, 1, "lips_closed")
     ratio = 2 ** (pitch / 12)
     voice = _envelope(_shift(x, ratio, c.rate), ratio, scale)
+    voice = _close_lips(voice, lips, c.rate)
     if np.any(air):
         rms = np.sqrt(np.maximum(0, ndimage.uniform_filter1d(x * x, round(0.022 * c.rate))))
         noise = c.band(c.rng.standard_normal(c.n), 320, 9100)
         breath = _tract(c, noise, scale, 0.65)
         breath /= np.sqrt(np.mean(breath**2)) + 1e-12
+        breath = _close_lips(breath, lips, c.rate)
         return voice * (1 - gap) + air * breath * rms * (0.62 + 0.38 * gap)
     return voice * (1 - gap)

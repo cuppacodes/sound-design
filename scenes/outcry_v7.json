@@ -1,0 +1,204 @@
+{
+  "version": 7,
+  "seconds": 2.92,
+  "seed": 885,
+  "place": "garage",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "fear": {
+      "prompt": "An adult woman suddenly screams in surprise and terror and gasps for breath, a close-up recording of an expressive natural human voice.",
+      "seconds": 3.4,
+      "seed": 7729,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "624e3bf575db4bc9298713dcb97bc6ab14b0da740a2b7a0ad2d820aee4475233"
+    },
+    "breaking_cry": {
+      "prompt": "A woman with a rough, low voice lets out a short involuntary scream of pure fright, then exhales sharply. Close microphone.",
+      "seconds": 2.1,
+      "seed": 5273,
+      "guidance": 3.6,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "15d4f61cab1bff1a890f0a776ada41b513d2d1b8bdfe64b986f7cf2026ee5790"
+    },
+    "catch_breath": {
+      "prompt": "A terrified woman suddenly gasps for air, a short sharp intake of breath, then quick panicked breathing. Close isolated breath sound effect.",
+      "seconds": 3.5,
+      "seed": 1413,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "c097fe78995c54a3bff69b72bf6d3c74132a1bd1a704248c29907b23288b350e"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -49,
+      "low": 95,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -52,
+      "high": 285
+    },
+    "intake": {
+      "source": "fear",
+      "trim": 0.026,
+      "at": 0.061,
+      "duration": 0.529,
+      "gain_db": -9.1,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 56,
+      "release_ms": 116,
+      "semitones": -1.64
+    },
+    "scream": {
+      "source": "breaking_cry",
+      "trim": 0.067,
+      "at": 0.554,
+      "duration": 1.753,
+      "gain_db": 0,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 2.82,
+      "send_db": -0.8,
+      "attack_ms": 28,
+      "release_ms": 117,
+      "amp": [
+        [
+          0,
+          0.72
+        ],
+        [
+          0.28,
+          0.93
+        ],
+        [
+          0.62,
+          1.26
+        ],
+        [
+          0.86,
+          0.99
+        ],
+        [
+          1,
+          0.63
+        ]
+      ],
+      "semitones": -0.82,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            -0.89
+          ],
+          [
+            0.172,
+            -0.12
+          ],
+          [
+            0.28,
+            0.42
+          ],
+          [
+            0.424,
+            0.71
+          ],
+          [
+            0.55,
+            0.53
+          ],
+          [
+            0.69,
+            0.12
+          ],
+          [
+            0.77,
+            -0.32
+          ],
+          [
+            0.84,
+            -1.05
+          ],
+          [
+            1,
+            -1.8
+          ]
+        ],
+        "airflow": [
+          [
+            0,
+            0.067
+          ],
+          [
+            0.29,
+            0.08
+          ],
+          [
+            0.554,
+            0.045
+          ],
+          [
+            0.69,
+            0.13
+          ],
+          [
+            1,
+            0.19
+          ]
+        ],
+        "lips_closed": [
+          [
+            0,
+            0.17
+          ],
+          [
+            0.25,
+            0.04
+          ],
+          [
+            0.65,
+            0.03
+          ],
+          [
+            0.87,
+            0.14
+          ],
+          [
+            1,
+            0.42
+          ]
+        ]
+      }
+    },
+    "air_release": {
+      "source": "catch_breath",
+      "trim": 1.584,
+      "at": 2.178,
+      "duration": 0.512,
+      "gain_db": -10.7,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 71,
+      "release_ms": 159,
+      "semitones": -1.33
+    }
+  }
+}

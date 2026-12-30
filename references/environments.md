@@ -37,6 +37,10 @@ python scripts/synth.py scene panic_v7 --library ../audio-library --stems -o out
 | `distant_shot_v7` | A single recognisable onset with delayed returns | Change `blocks` to `open` at the same master gain |
 | `shootout_v7` | Two distinct report sources and a lull | Rearrange `at` times in groups. Leave headroom for overlapping tails |
 | `argument_v7` | Two adult voices and a shared barrier | Compare the voices with `wall` on and off at equal perceived level |
+| `effort_v7`, `heave_v7` | Two [wordless grunts](voices-animals.md#start-with-a-v7-performance) with different effort and release | Line up the squeeze with the load |
+| `winded_v7`, `panting_v7` | Air knocked out versus a series of short breaths | Adjust the recovery independently of the first attack |
+| `mutter_v7`, `murmurs_v7` | A closed-mouth reaction and a muffled exchange | Try the lip control up close before adding the barrier |
+| `yelp_v7`, `outcry_v7` | A startled cry versus a longer scream | Preserve the break and leave space for the next breath |
 | `fright_v7` | A quick gasp, startled yelp and two recovery breaths | Move the cry and strain together to meet the action |
 | `panic_v7` | A longer scream that catches, opens up and runs out of breath | Lower the strain layer first if it sounds too harsh |
 | `scream_v7` | The original high, sustained stairwell shriek | Lower the room send to bring the voice forward |
@@ -45,7 +49,7 @@ python scripts/synth.py scene panic_v7 --library ../audio-library --stems -o out
 
 ### Directing a scream
 
-Use the [voice controls](voice-controls.md) for a fully synthesized `larynx` layer or a `vocal` edit on a saved take. Try `larynx_v7` or `hoarse_v7` without any library. For matched comparisons, pair `fright_v7` with `startle_high_v7` and `panic_v7` with `panic_break_v7`.
+Start with a wordless performance and use the [voice controls](voice-controls.md) to edit the saved layer. For matched comparisons, pair `fright_v7` with `startle_high_v7` and `panic_v7` with `panic_break_v7`. The library-free `larynx_v7` and `hoarse_v7` illustrate stylized synthesis.
 
 Play the dry cry quietly before adding the room. A steady high pitch can work. If it sounds like a siren, try a change in vowel or an interruption in the airflow. For a surprise, audition a short performance first. Cutting a sustained note short often loses the release. See [Designing a scream](screams.md) for age, pitch, duration and a way to measure dry takes.
 

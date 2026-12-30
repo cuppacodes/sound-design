@@ -54,6 +54,28 @@ class VocalTests(unittest.TestCase):
         y = perform(c, x, {"pitch_st": [[0, -6], [0.51, 2], [1, 5]], "resonance": 0.91})
         self.assertAlmostEqual(np.average(c.t, weights=y * y), 0.28, delta=0.014)
 
+    def test_lips_close_and_reopen(self):
+        c = clock()
+        hum = np.sin(2 * np.pi * 270 * c.t)
+        upper = np.sin(2 * np.pi * 3700 * c.t)
+        x = hum + upper
+        np.testing.assert_array_equal(x, perform(c, x, {"lips_closed": 0}))
+        lips = [[0, 0], [0.2, 0], [0.3, 1], [0.7, 1], [0.8, 0]]
+        y = perform(c, x, {"lips_closed": lips})
+        np.testing.assert_array_equal(y[:4500], x[:4500])
+        np.testing.assert_array_equal(y[-4500:], x[-4500:])
+        middle = slice(9600, 14400)
+        self.assertAlmostEqual(dominant(y[middle]), 270, delta=1)
+        self.assertGreater(y[middle].std(), hum[middle].std())
+        self.assertLess(abs(perform(c, upper, {"lips_closed": 1})[middle]).max(), 0.025)
+        muted = perform(c, x, {"lips_closed": lips, "breaks": 1})
+        np.testing.assert_array_equal(muted, np.zeros_like(x))
+        breath = {"airflow": 0.3, "breaks": 1}
+        open_air = perform(clock(), x, breath)
+        closed_air = perform(clock(), x, {**breath, "lips_closed": 1})
+        self.assertGreater(closed_air.std(), 0)
+        self.assertLess(closed_air.std(), open_air.std())
+
     def test_source_controls(self):
         clean = larynx(clock(), airflow=0)
         for settings in (
@@ -93,6 +115,8 @@ class VocalTests(unittest.TestCase):
             {"resonance": 0},
             {"airflow": [[0, 0], [1]]},
             {"breaks": True},
+            {"lips_closed": 1.01},
+            {"lips_closed": [[0.4, 0], [0.4, 1]]},
             {"unknown": 1},
             None,
         ):

@@ -1,0 +1,295 @@
+{
+  "version": 7,
+  "seconds": 1.071,
+  "seed": 1019,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "catch_breath": {
+      "prompt": "A terrified woman suddenly gasps for air, a short sharp intake of breath, then quick panicked breathing. Close isolated breath sound effect.",
+      "seconds": 3.5,
+      "seed": 1413,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "c097fe78995c54a3bff69b72bf6d3c74132a1bd1a704248c29907b23288b350e"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -49,
+      "low": 95,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -52,
+      "high": 285
+    },
+    "start": {
+      "source": "catch_breath",
+      "trim": 0.403,
+      "at": 0.037,
+      "duration": 0.196,
+      "gain_db": -19,
+      "pan": 0,
+      "low": 75,
+      "high": 6900,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 30,
+      "release_ms": 68,
+      "semitones": -6.93
+    },
+    "push": {
+      "source": "voice",
+      "controls": {
+        "pitch": [
+          [
+            0,
+            131
+          ],
+          [
+            0.162,
+            137
+          ],
+          [
+            0.32,
+            152
+          ],
+          [
+            0.46,
+            163
+          ],
+          [
+            0.527,
+            168
+          ],
+          [
+            0.612,
+            149
+          ],
+          [
+            0.728,
+            108
+          ],
+          [
+            0.87,
+            88
+          ],
+          [
+            1,
+            84
+          ]
+        ],
+        "breath": 0.069,
+        "rasp": 0.78,
+        "opening": [
+          [
+            0,
+            0.16
+          ],
+          [
+            0.27,
+            0.28
+          ],
+          [
+            0.48,
+            0.5
+          ],
+          [
+            0.68,
+            0.74
+          ],
+          [
+            0.723,
+            0.66
+          ],
+          [
+            1,
+            0.53
+          ]
+        ],
+        "formants": [
+          [
+            286,
+            631,
+            119,
+            1
+          ],
+          [
+            522,
+            876,
+            174,
+            0.27
+          ],
+          [
+            1031,
+            1355,
+            185,
+            0.19
+          ],
+          [
+            1613,
+            1479,
+            160,
+            0.12
+          ],
+          [
+            2402,
+            2215,
+            257,
+            0.12
+          ],
+          [
+            3620,
+            3160,
+            326,
+            0.047
+          ]
+        ]
+      },
+      "at": 0.158,
+      "duration": 0.384,
+      "attack_ms": 27,
+      "release_ms": 75,
+      "distance_m": 2,
+      "send_db": -3,
+      "pan": 0.03,
+      "low": 88,
+      "high": 4080,
+      "gain_db": -5.2,
+      "amp": [
+        [
+          0,
+          0
+        ],
+        [
+          0.17,
+          0.69
+        ],
+        [
+          0.36,
+          1.1
+        ],
+        [
+          0.48,
+          1.2
+        ],
+        [
+          0.62,
+          1
+        ],
+        [
+          0.776,
+          0.68
+        ],
+        [
+          0.94,
+          0.09
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "wall": false
+    },
+    "throat": {
+      "source": "catch_breath",
+      "trim": 0.098,
+      "at": 0.131,
+      "duration": 0.423,
+      "gain_db": -1,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 65,
+      "release_ms": 112,
+      "semitones": -6.3,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            -3.14
+          ],
+          [
+            0.29,
+            -3.12
+          ],
+          [
+            0.44,
+            -3.6
+          ],
+          [
+            0.59,
+            -4.7
+          ],
+          [
+            0.8,
+            -5.8
+          ],
+          [
+            1,
+            -6
+          ]
+        ],
+        "resonance": 1.15,
+        "airflow": 0.26,
+        "lips_closed": [
+          [
+            0,
+            0.9
+          ],
+          [
+            0.32,
+            0.73
+          ],
+          [
+            0.65,
+            0.21
+          ],
+          [
+            1,
+            0.12
+          ]
+        ]
+      }
+    },
+    "release": {
+      "source": "catch_breath",
+      "trim": 2.093,
+      "at": 0.326,
+      "duration": 0.421,
+      "gain_db": -8.7,
+      "pan": 0,
+      "low": 153,
+      "high": 7600,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 83,
+      "release_ms": 102,
+      "semitones": -5.32
+    },
+    "wheeze": {
+      "source": "catch_breath",
+      "trim": 2.391,
+      "at": 0.672,
+      "duration": 0.242,
+      "gain_db": -14,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 68,
+      "release_ms": 93,
+      "semitones": -4.7
+    }
+  }
+}

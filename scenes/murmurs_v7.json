@@ -1,0 +1,172 @@
+{
+  "version": 7,
+  "seconds": 5.375,
+  "seed": 995,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "neighbours": {
+      "prompt": "Muffled background voices in the next room, an argument in progress. Indistinct agitated conversation, a man talking loudly then a woman talking loudly. Realistic sound effect.",
+      "seconds": 7.8,
+      "seed": 4703,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "af7a054198ab83ba7da626696108f21e198a44125f2fa4f3b80454f22780ce99"
+    },
+    "other_room": {
+      "prompt": "Sound of neighbors arguing loudly through the wall of an apartment at night. Distant muffled angry conversation with male and female voices. Recorded from the next room.",
+      "seconds": 9.3,
+      "seed": 942,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "7b81ee8ccb2132860b45478771ee108d05a81d58788b5ea3435e680435bdb728"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -38,
+      "low": 95,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -41,
+      "high": 285
+    },
+    "low": {
+      "source": "neighbours",
+      "trim": 0.81,
+      "at": 0.111,
+      "duration": 2.103,
+      "gain_db": -0.6,
+      "pan": -0.27,
+      "low": 96,
+      "high": 3830,
+      "distance_m": 5,
+      "send_db": 3.8,
+      "attack_ms": 173,
+      "release_ms": 201,
+      "wall": true,
+      "semitones": -0.98,
+      "vocal": {
+        "lips_closed": [
+          [
+            0,
+            0.29
+          ],
+          [
+            0.21,
+            0.65
+          ],
+          [
+            0.63,
+            0.43
+          ],
+          [
+            1,
+            0.54
+          ]
+        ]
+      }
+    },
+    "passing": {
+      "source": "other_room",
+      "trim": 2.241,
+      "at": 1.676,
+      "duration": 0.55,
+      "gain_db": -2.5,
+      "pan": 0.203,
+      "low": 172,
+      "high": 2800,
+      "distance_m": 4,
+      "send_db": 2,
+      "attack_ms": 114,
+      "release_ms": 142,
+      "wall": true,
+      "semitones": 0.33,
+      "vocal": {
+        "lips_closed": 0.2
+      }
+    },
+    "other": {
+      "source": "other_room",
+      "trim": 0.024,
+      "at": 2.174,
+      "duration": 0.614,
+      "gain_db": -1.7,
+      "pan": 0.219,
+      "low": 154,
+      "high": 2800,
+      "distance_m": 4,
+      "send_db": 2,
+      "attack_ms": 135,
+      "release_ms": 191,
+      "wall": true,
+      "semitones": -0.86,
+      "vocal": {
+        "lips_closed": 0.55
+      }
+    },
+    "reply": {
+      "source": "neighbours",
+      "trim": 3.203,
+      "at": 3.041,
+      "duration": 1.027,
+      "gain_db": -2.8,
+      "pan": 0.208,
+      "low": 130,
+      "high": 3500,
+      "distance_m": 4,
+      "send_db": 2,
+      "attack_ms": 104,
+      "release_ms": 219,
+      "wall": true,
+      "semitones": -0.62,
+      "vocal": {
+        "lips_closed": 0.49
+      }
+    },
+    "turn": {
+      "source": "other_room",
+      "trim": 6.418,
+      "at": 2.77,
+      "duration": 0.67,
+      "gain_db": -5.7,
+      "pan": -0.27,
+      "low": 174,
+      "high": 3280,
+      "distance_m": 5,
+      "send_db": 3.8,
+      "attack_ms": 130,
+      "release_ms": 195,
+      "wall": true,
+      "vocal": {
+        "lips_closed": 0.28
+      }
+    },
+    "after": {
+      "source": "other_room",
+      "trim": 7.126,
+      "at": 4.104,
+      "duration": 0.713,
+      "gain_db": -4.3,
+      "pan": 0.214,
+      "low": 182,
+      "high": 2380,
+      "distance_m": 5,
+      "send_db": 2.9,
+      "attack_ms": 136,
+      "release_ms": 208,
+      "wall": true,
+      "vocal": {
+        "lips_closed": 0.65
+      }
+    }
+  }
+}

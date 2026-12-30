@@ -1,6 +1,6 @@
 # Voice controls for the V7 scene mixer
 
-Choose one starting point. Use a saved take for a particular performance. Use the procedural larynx for a new nonverbal call, including the breaths, from a seed. Both run locally on CPU. Keep the gain low for the first listen.
+For a believable [human reaction](voices-animals.md), start with a saved performance. Listen for the catch of breath, the pitch turning and the instant the throat lets go. Keep those landmarks while editing. Use the procedural larynx for stylized calls or an explicit request to work entirely from a seed. Both run locally on CPU. Keep the gain low for the first listen.
 
 ## Hear the difference
 
@@ -19,6 +19,21 @@ python scripts/synth.py scene panic_break_v7 --library ../audio-library -o out/b
 ```
 
 Use the [audio library](https://github.com/cuppacodes/audio-library) checkout as the library root for saved takes. The [environment guide](environments.md) explains the scene file and stem timing. Edit a copy of the JSON, then pass that path in place of the scene name. The original source checksums stay valid.
+
+## Close the lips during a take
+
+Use `vocal.lips_closed` on a saved performance. At 0 it leaves the take alone. At 1 it softens the upper harmonics and emphasizes a broad low hum. The same change applies to added airflow. It preserves the timing and pitch of the input. It cannot supply a missing low register or reliably hide words. Choose a naturally low, wordless source for a mutter.
+
+```json
+{
+  "vocal": {
+    "lips_closed": [[0, 0.88], [0.24, 0.72], [0.36, 0.08], [0.69, 0.13], [1, 0.5]],
+    "airflow": [[0, 0.01], [0.52, 0.03], [0.82, 0.14], [1, 0.04]]
+  }
+}
+```
+
+In this example the mouth opens a third of the way into a push and lets the breath out. Times are fractions of the trimmed layer. For a murmur, try 0.7–0.95 across two uneven pulses, leaving a short opening on the stronger one. Solo the dry layer first. A room or wall can be added later with the mixer. Keep the mouth control separate from the procedural larynx's `opening` and vocal fold `closure`.
 
 ## Build a call without samples
 
@@ -65,7 +80,7 @@ Put a `vocal` object on the saved layer next to `source`, `trim` and `duration`.
 
 `pitch_st` ranges from −7 to +7 semitones. It shifts a performance with overlapping, waveform-aligned grains. Output duration stays fixed. Individual transients can move slightly. `resonance` adjusts a smoothed spectral envelope independently of the grain shift. This is approximate, particularly on very high calls with sparse harmonics. The same ranges for `resonance`, `airflow` and `breaks` apply. Added air follows the dry energy. A break attenuates the entire saved signal including any noise already in it. Airflow cannot fill a long silent region. Use a separate breath layer there.
 
-To hear one control, keep all others neutral. The defaults are 0 semitones, 1 resonance, 0 added air and 0 interruption. An empty object leaves the take unchanged. The older `semitones` setting still changes playback speed and available source length. Use `gain_db` for constant level changes because the mixer normalizes the source before applying gain.
+To hear one control, keep all others neutral. The defaults are 0 semitones, 1 resonance, 0 added air, 0 interruption and 0 lip closure. An empty object leaves the take unchanged. The older `semitones` setting still changes playback speed and available source length. Use `gain_db` for constant level changes because the mixer normalizes the source before applying gain.
 
 ## Listen before choosing
 

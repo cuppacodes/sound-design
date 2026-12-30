@@ -1,0 +1,127 @@
+{
+  "version": 7,
+  "seconds": 3.31,
+  "seed": 565,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "catch_breath": {
+      "prompt": "A terrified woman suddenly gasps for air, a short sharp intake of breath, then quick panicked breathing. Close isolated breath sound effect.",
+      "seconds": 3.5,
+      "seed": 1413,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "c097fe78995c54a3bff69b72bf6d3c74132a1bd1a704248c29907b23288b350e"
+    },
+    "fear": {
+      "prompt": "An adult woman suddenly screams in surprise and terror and gasps for breath, a close-up recording of an expressive natural human voice.",
+      "seconds": 3.4,
+      "seed": 7729,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "624e3bf575db4bc9298713dcb97bc6ab14b0da740a2b7a0ad2d820aee4475233"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -49,
+      "low": 95,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -52,
+      "high": 285
+    },
+    "short": {
+      "source": "catch_breath",
+      "trim": 0.082,
+      "at": 0.031,
+      "duration": 0.529,
+      "gain_db": -0.3,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 12,
+      "release_ms": 62,
+      "vocal": {
+        "pitch_st": -0.7,
+        "airflow": 0.06,
+        "lips_closed": [
+          [
+            0,
+            0.45
+          ],
+          [
+            0.25,
+            0.25
+          ],
+          [
+            0.6,
+            0
+          ],
+          [
+            1,
+            0.12
+          ]
+        ]
+      }
+    },
+    "again": {
+      "source": "catch_breath",
+      "trim": 0.855,
+      "at": 0.58,
+      "duration": 0.571,
+      "gain_db": -3,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 12,
+      "release_ms": 62,
+      "vocal": {
+        "pitch_st": -1.22,
+        "airflow": 0.046
+      }
+    },
+    "inhale": {
+      "source": "fear",
+      "trim": 0.043,
+      "at": 1.116,
+      "duration": 0.545,
+      "gain_db": -4,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 27,
+      "release_ms": 102,
+      "semitones": -2.17
+    },
+    "pant": {
+      "source": "catch_breath",
+      "trim": 2.045,
+      "at": 1.705,
+      "duration": 1.379,
+      "gain_db": -5.7,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 12,
+      "release_ms": 178,
+      "semitones": -2.14
+    }
+  }
+}

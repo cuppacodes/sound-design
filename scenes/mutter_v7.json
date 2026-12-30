@@ -1,0 +1,319 @@
+{
+  "version": 7,
+  "seconds": 2.103,
+  "seed": 1144,
+  "place": "room",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "catch_breath": {
+      "prompt": "A terrified woman suddenly gasps for air, a short sharp intake of breath, then quick panicked breathing. Close isolated breath sound effect.",
+      "seconds": 3.5,
+      "seed": 1413,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "c097fe78995c54a3bff69b72bf6d3c74132a1bd1a704248c29907b23288b350e"
+    },
+    "other_room": {
+      "prompt": "Sound of neighbors arguing loudly through the wall of an apartment at night. Distant muffled angry conversation with male and female voices. Recorded from the next room.",
+      "seconds": 9.3,
+      "seed": 942,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "7b81ee8ccb2132860b45478771ee108d05a81d58788b5ea3435e680435bdb728"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -39,
+      "low": 95,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -42,
+      "high": 285
+    },
+    "breath": {
+      "source": "catch_breath",
+      "trim": 0.353,
+      "at": 0.016,
+      "duration": 0.238,
+      "gain_db": -24,
+      "pan": 0,
+      "low": 75,
+      "high": 7800,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 78,
+      "release_ms": 79,
+      "semitones": -2.6
+    },
+    "lead": {
+      "source": "other_room",
+      "trim": 2.338,
+      "at": 0.193,
+      "duration": 0.342,
+      "gain_db": -1.7,
+      "pan": 0,
+      "low": 172,
+      "high": 1910,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 81,
+      "release_ms": 110,
+      "semitones": -1.98,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            0.1
+          ],
+          [
+            0.31,
+            1.42
+          ],
+          [
+            0.61,
+            -0.77
+          ],
+          [
+            1,
+            -0.28
+          ]
+        ],
+        "lips_closed": 0.62
+      }
+    },
+    "turn": {
+      "source": "other_room",
+      "trim": 7.261,
+      "at": 0.48,
+      "duration": 0.229,
+      "gain_db": 0.1,
+      "pan": 0,
+      "low": 162,
+      "high": 1950,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 51,
+      "release_ms": 78,
+      "semitones": 1.88,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            0.02
+          ],
+          [
+            0.47,
+            -1.06
+          ],
+          [
+            1,
+            -2.16
+          ]
+        ],
+        "lips_closed": 0.61
+      }
+    },
+    "end": {
+      "source": "catch_breath",
+      "trim": 0.128,
+      "at": 0.655,
+      "duration": 0.253,
+      "gain_db": -5.7,
+      "pan": 0,
+      "low": 161,
+      "high": 1880,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 48,
+      "release_ms": 99,
+      "semitones": -3.6,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            -0.8
+          ],
+          [
+            0.44,
+            -1.24
+          ],
+          [
+            1,
+            -2.01
+          ]
+        ],
+        "lips_closed": [
+          [
+            0,
+            0.89
+          ],
+          [
+            0.24,
+            0.78
+          ],
+          [
+            0.45,
+            0.75
+          ],
+          [
+            0.69,
+            0.86
+          ],
+          [
+            1,
+            0.97
+          ]
+        ]
+      }
+    },
+    "hiss": {
+      "source": "catch_breath",
+      "trim": 1.598,
+      "at": 0.768,
+      "duration": 0.29,
+      "gain_db": -25,
+      "pan": 0,
+      "low": 75,
+      "high": 5900,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 96,
+      "release_ms": 152,
+      "semitones": -2.36
+    },
+    "aside": {
+      "source": "other_room",
+      "trim": 8.553,
+      "at": 1.062,
+      "duration": 0.305,
+      "gain_db": -4,
+      "pan": 0,
+      "low": 161,
+      "high": 2450,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 71,
+      "release_ms": 119,
+      "semitones": -1.38,
+      "vocal": {
+        "lips_closed": 0.41
+      }
+    },
+    "last": {
+      "source": "other_room",
+      "trim": 2.289,
+      "at": 1.236,
+      "duration": 0.391,
+      "gain_db": -3.15,
+      "pan": 0,
+      "low": 149,
+      "high": 2270,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 112,
+      "release_ms": 151,
+      "semitones": -2.184,
+      "vocal": {
+        "pitch_st": [
+          [
+            0,
+            -2.14
+          ],
+          [
+            0.31,
+            -0.27
+          ],
+          [
+            0.56,
+            -0.41
+          ],
+          [
+            0.82,
+            -1.87
+          ],
+          [
+            1,
+            -3.6
+          ]
+        ],
+        "lips_closed": 0.78
+      }
+    },
+    "tail": {
+      "source": "catch_breath",
+      "trim": 1.278,
+      "at": 1.525,
+      "duration": 0.319,
+      "gain_db": -24,
+      "pan": 0,
+      "low": 390,
+      "high": 6550,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 86,
+      "release_ms": 137,
+      "semitones": -3.8
+    },
+    "soft": {
+      "source": "other_room",
+      "trim": 6.667,
+      "at": 0.4,
+      "duration": 0.297,
+      "gain_db": -6.7,
+      "pan": 0,
+      "low": 154,
+      "high": 2220,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 89,
+      "release_ms": 115,
+      "semitones": -1.7,
+      "vocal": {
+        "lips_closed": 0.55
+      }
+    },
+    "dry": {
+      "source": "catch_breath",
+      "trim": 0.275,
+      "at": 0.378,
+      "duration": 0.251,
+      "gain_db": -19.7,
+      "pan": 0,
+      "low": 701,
+      "high": 4200,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 38,
+      "release_ms": 111,
+      "semitones": -3.3
+    },
+    "stop": {
+      "source": "catch_breath",
+      "trim": 0.164,
+      "at": 1.173,
+      "duration": 0.257,
+      "gain_db": -12.9,
+      "pan": 0,
+      "low": 75,
+      "high": 16000,
+      "distance_m": 1.3,
+      "send_db": -4,
+      "attack_ms": 52,
+      "release_ms": 121,
+      "semitones": -4.6,
+      "vocal": {
+        "airflow": 0.05,
+        "lips_closed": 0.89
+      }
+    }
+  }
+}

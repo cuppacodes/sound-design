@@ -10,6 +10,8 @@ The [worked hinge example](references/hinges.md) separates the quiet rub, the sh
 
 **V7 soundscapes.** Run `python scripts/synth.py scene rumble_v7 -o out/rumble.wav --stems` for a continuous stereo loop. [Mix the scenes](references/environments.md) for moving aircraft, a railway overhead, distant gunfire, raised voices through a wall, a scream and a creature. [Explore the research and listening tests](references/environment-research.md). The [audio library](https://github.com/cuppacodes/audio-library/tree/main/scenes) includes the finished WAVs, previews, source performances and editable recipes. The procedural scenes work without a model or downloads beyond the regular dependencies.
 
+**Wordless human reactions.** [Try eight V7 examples](references/voices-animals.md#start-with-a-v7-performance) covering effort, breath, murmurs and screams. Run `python scripts/synth.py scene heave_v7 --library ../audio-library --stems -o out/heave.wav` and solo the release. Use [lip closure](references/voice-controls.md#close-the-lips-during-a-take) to let a muffled grunt open into air.
+
 For natural one-shots, try [V6 local neural synthesis](references/neural.md). Hear a [door hinge](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/hinge_v6.mp3), [mallard](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/duck_v6.mp3) or [outdoor report](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/gunshot_v6.mp3). The optional pretrained generator runs on a CUDA GPU. Replay and remix the saved takes with the regular CPU dependencies.
 
 Hear the V6 [car](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/car_v6.mp3), [motorbike](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/motorbike_v6.mp3) and [siren](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/siren_v6.mp3). The [public audio library](https://github.com/cuppacodes/audio-library) includes alternate takes and a [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -41,7 +43,7 @@ With [fivem-audiobuild](https://github.com/cuppacodes/fivem-audiobuild) installe
 | Measure a recording or control pitch, roughness and texture | [Analysis and synthesis](references/synthesis.md) |
 | Design hinges, squeaks and pivots | [Hinges](references/hinges.md) |
 | Match materials, footsteps, switches, cloth and impacts | [Foley](references/foley.md) |
-| Shape speech, effort, animal calls and creatures | [Voices and animals](references/voices-animals.md) |
+| Shape grunts, wordless murmurs, breath, animal calls and creatures | [Voices and animals](references/voices-animals.md) |
 | Build engine layers or time weapon handling and reloads | [Vehicles and weapons](references/vehicles-weapons.md) |
 | Make evolving weather, rooms and seamless loops | [Ambience](references/ambience.md) |
 | Trace FiveM engine grains, turbo upgrades, weapon records and portals | [FiveM sound definitions](references/fivem.md) |
