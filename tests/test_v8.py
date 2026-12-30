@@ -4,9 +4,11 @@ import copy
 import hashlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
 
@@ -18,10 +20,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from field_import import fetch
 from foley.dsp import Clock
 from foley.environments import RATE, peak, render
-from foley.field import LICENSE, origin, prepare
+from foley.field import CREDIT, LICENSE, origin, prepare
 from foley.paths8 import barrier, passby, stationary
 from foley.probe import measure
-from library import check_files
+from foley.render import write_wav
+from library import catalog, check_files
 
 
 def clock(seconds=1):
@@ -171,6 +174,38 @@ class V8Tests(unittest.TestCase):
                 origin(track)
         with self.assertRaises(ValueError):
             prepare(raw, 1.9, 0.1)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") or find_spec("imageio_ffmpeg"), "needs FFmpeg")
+    def test_hybrid_credit(self):
+        buf = io.BytesIO()
+        wavfile.write(
+            buf, RATE, np.random.default_rng(16).integers(-3200, 3200, RATE, dtype=np.int16)
+        )
+        with patch("field_import.urlopen", return_value=io.BytesIO(buf.getvalue())):
+            info = fetch("Master Tracks/1911/A_41.wav", self.root, "cc0_example")
+        p = recipe("cc0_example", duration=0.7)
+        p["takes"] = {"cc0_example": info}
+        y, _ = render(p, self.root)
+        file = self.root / "scenes" / "example.wav"
+        write_wav(file, RATE, y)
+        file.with_suffix(".json").write_text(json.dumps(p))
+        tracks = {"procedural": {}, "studio": {}, "scenes": {"example": "Example"}}
+        (self.root / "tracks.json").write_text(json.dumps(tracks))
+        catalog(self.root, encode=True)
+        record = json.loads((self.root / "catalog.json").read_text())[0]
+        self.assertIn("hybrid", record["source"])
+        self.assertIn(CREDIT, record["credit"])
+        self.assertIn(LICENSE, record["credit"])
+        self.assertEqual(LICENSE, record["sources"]["cc0_example"]["license"])
+        self.assertIn("by/4.0", record["license"])
+
+    def test_fixed_joint_and_moving_air(self):
+        p = json.loads((ROOT / "scenes" / "steel_span_v8.json").read_text())
+        self.assertIsInstance(p["layers"]["trucks"]["pan"], (float, int))
+        self.assertIsInstance(p["layers"]["roll"]["pan"], list)
+        p = json.loads((ROOT / "scenes" / "through_door_v8.json").read_text())
+        self.assertEqual(p["layers"]["answer"]["barrier"], p["layers"]["low"]["barrier"])
+        self.assertEqual(p["layers"]["low"]["barrier"]["material"], "door")
 
     def test_every_example_has_the_right_source_class(self):
         from foley.field import validate_field

@@ -269,7 +269,7 @@ def catalog(root, encode=False):
             if group == "scenes":
                 from foley.environments import RATE, source_path
                 from foley.environments import render as scene
-                from foley.field import CREDIT, origin
+                from foley.field import CREDIT, LICENSE, origin
 
                 p = json.loads(recipe.read_text(encoding="utf-8-sig"))
                 mix, _ = scene(p, root)
@@ -300,7 +300,14 @@ def catalog(root, encode=False):
                                 start_frame=info["start_frame"],
                                 frames=info["frames"],
                             )
-                    if p.get("takes"):
+                    if any(name.startswith("cc0_") for name in row["sources"]):
+                        row["source"] = "V8 hybrid with CC0 field recordings"
+                        row["credit"] = (
+                            f"{title}. Original mix by cuppacodes, CC BY 4.0 ({CC}) "
+                            f"https://github.com/{REPO}/blob/main/{base}.wav "
+                            f"Field recordings from {CREDIT}, CC0 1.0 ({LICENSE})."
+                        )
+                    elif p.get("takes"):
                         row["source"] = "V8 layered scene with saved sources"
                 patch_link = f"[JSON]({base}.json)"
             elif group == "procedural":

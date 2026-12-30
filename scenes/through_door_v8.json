@@ -16,7 +16,7 @@
       "source": "murmur",
       "at": 0.1,
       "duration": 5.25,
-      "gain_db": -4,
+      "gain_db": -7,
       "controls": {
         "phrases": [
           [0.09, 0.75],
@@ -32,12 +32,12 @@
       "release_ms": 37,
       "pan": -0.24,
       "barrier": {
-        "material": "partition",
+        "material": "door",
         "opening": [
           [0, 0],
           [0.42, 0],
-          [0.53, 0.075],
-          [0.78, 0.057],
+          [0.53, 0.145],
+          [0.78, 0.11],
           [0.85, 0],
           [1, 0]
         ]
@@ -47,7 +47,7 @@
       "source": "murmur",
       "at": 0.1,
       "duration": 5.25,
-      "gain_db": -5,
+      "gain_db": -8,
       "controls": {
         "phrases": [
           [1.27, 1.75],
@@ -63,12 +63,12 @@
       "release_ms": 37,
       "pan": 0.3,
       "barrier": {
-        "material": "partition",
+        "material": "door",
         "opening": [
           [0, 0],
           [0.42, 0],
-          [0.53, 0.075],
-          [0.78, 0.057],
+          [0.53, 0.145],
+          [0.78, 0.11],
           [0.85, 0],
           [1, 0]
         ]
