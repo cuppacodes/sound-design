@@ -10,7 +10,7 @@ The [worked hinge example](references/hinges.md) separates the quiet rub, the sh
 
 For natural one-shots, try [V6 local neural synthesis](references/neural.md). Hear a [door hinge](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/hinge_v6.mp3), [mallard](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/duck_v6.mp3) or [outdoor report](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/gunshot_v6.mp3). The optional pretrained generator runs on a CUDA GPU. Replay and remix the saved takes with the regular CPU dependencies.
 
-Listen to [the public audio library](https://github.com/cuppacodes/audio-library) or use its [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Hear the V6 [car](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/car_v6.mp3), [motorbike](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/motorbike_v6.mp3) and [siren](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/siren_v6.mp3). The [public audio library](https://github.com/cuppacodes/audio-library) includes alternate takes and a [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [procedural engine](references/engine.md) runs offline on Python 3.10+ with NumPy and SciPy. From the repository root in an environment of your choice, run
 

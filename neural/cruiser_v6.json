@@ -1,0 +1,44 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "A single motorcycle accelerates down a country road, shifting up through the gears, getting quieter as it goes away.",
+  "seconds": 6,
+  "seed": 9576,
+  "steps": 100,
+  "guidance": 3.6,
+  "stereo": true,
+  "peak_db": -8.22,
+  "source_sha256": "dcff8d0dba04f700b51d4cb3d2e683a916c3d206a4ea8dec4d060a4fe966d412",
+  "start": 0,
+  "end": 6,
+  "fade_in_ms": 160,
+  "fade_ms": 325,
+  "highpass": 42,
+  "air": 0.011,
+  "pass_by": {
+    "closest_s": 3.43,
+    "speed_mps": -23,
+    "offset_m": 10,
+    "width": 0.79
+  },
+  "paths": [
+    [
+      5.2,
+      -19,
+      4100,
+      -0.64
+    ],
+    [
+      16,
+      -20,
+      3700,
+      0.79
+    ],
+    [
+      24,
+      -25,
+      2680,
+      -0.82
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "On a city sidewalk, one police cruiser races by with a loud electronic siren in yelp mode. A whooshing pass at speed, then the siren fades into the distance.",
+  "seconds": 7.1,
+  "seed": 2561,
+  "steps": 100,
+  "guidance": 4.3,
+  "stereo": true,
+  "peak_db": -12.69,
+  "source_sha256": "63e346b96b5247d0f60a222a18453cd2905f2a7824ae9dbfacfe7ba332616923",
+  "start": 0.12,
+  "end": 7.1,
+  "fade_in_ms": 450,
+  "fade_ms": 400,
+  "highpass": 84,
+  "pass_by": {
+    "closest_s": 3.03,
+    "speed_mps": -25,
+    "offset_m": 9.3,
+    "width": 0.73
+  },
+  "paths": [
+    [
+      5.2,
+      -22,
+      5130,
+      0.66
+    ],
+    [
+      12.5,
+      -19,
+      3720,
+      -0.84
+    ],
+    [
+      24,
+      -22,
+      2970,
+      0.8
+    ],
+    [
+      48,
+      -27,
+      2380,
+      -0.67
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "A roaring V8 sports car accelerates fast down a quiet street, shifting up a gear and disappearing into the distance. Strong low growling engine and tire rush, natural roadside recording.",
+  "seconds": 6.4,
+  "seed": 976,
+  "steps": 100,
+  "guidance": 4,
+  "stereo": true,
+  "peak_db": -9.92,
+  "source_sha256": "79cb396a4096055e62a03e862bc9cc24088722d304fdd3a397c7d60fdc52072c",
+  "start": 0,
+  "end": 5.72,
+  "fade_in_ms": 220,
+  "fade_ms": 390,
+  "highpass": 39,
+  "air": 0.008,
+  "pass_by": {
+    "closest_s": 2.49,
+    "speed_mps": 22,
+    "offset_m": 10,
+    "width": 0.75
+  },
+  "paths": [
+    [
+      6.5,
+      -21,
+      4000,
+      0.68
+    ],
+    [
+      11.3,
+      -19,
+      3200,
+      -0.8
+    ],
+    [
+      34,
+      -24,
+      2250,
+      0.37
+    ]
+  ]
+}

@@ -141,6 +141,28 @@ class NeuralTests(unittest.TestCase):
             self.assertAlmostEqual(abs(y).max(), 10 ** (-4 / 20))
         self.assertFalse(np.allclose(y, neural.replay(base, self.source)))
 
+    def test_roadside_pass(self):
+        motion = {"closest_s": 0.22, "speed_mps": 28, "offset_m": 4, "width": 0.8}
+        base = dict(self.p, start=0.1, end=0.55, fade_in_ms=75)
+        p = dict(base, stereo=True, pass_by=motion)
+        stereo = neural.replay(p, self.source)
+        left, right = stereo.T
+        self.assertGreater(np.linalg.norm(left[:8000]), np.linalg.norm(right[:8000]))
+        self.assertGreater(np.linalg.norm(right[-8000:]), np.linalg.norm(left[-8000:]))
+        backward = dict(motion, speed_mps=-28)
+        np.testing.assert_array_equal(
+            neural.replay(dict(p, pass_by=backward), self.source), stereo[:, ::-1]
+        )
+        mono = neural.replay(base, self.source)
+        np.testing.assert_array_equal(neural.replay(dict(p, stereo=False), self.source), mono)
+        # No second Doppler shift or change to the direct signal envelope.
+        power = left**2 + right**2
+        np.testing.assert_allclose(power / power.max(), (mono / abs(mono).max()) ** 2, atol=1e-12)
+        self.assertLess(abs(mono[:240]).max(), abs(mono).max() * 0.03)
+        for edit in [{"speed_mps": 0}, {"offset_m": -1}, {"closest_s": 0.5}, {"width": 1.1}]:
+            with self.assertRaises(ValueError):
+                validate(dict(p, pass_by={**motion, **edit}))
+
     def test_invalid_inputs(self):
         for edit in (
             {"model": "other"},
@@ -149,6 +171,8 @@ class NeuralTests(unittest.TestCase):
             {"guidance": float("nan")},
             {"paths": [[0.02, -4, 600, 0]]},
             {"paths": [None]},
+            {"pass_by": {}},
+            {"fade_in_ms": -1},
             {"air": 2},
             {"source_sha256": "bad"},
             {"start": 0.7},
@@ -169,7 +193,20 @@ class NeuralTests(unittest.TestCase):
             neural.replay(dict(self.p, source_sha256=hashlib.sha256(data).hexdigest()), self.source)
 
     def test_bundled_presets(self):
-        for slug in ("hinge", "duck", "gunshot", "door", "mallard", "rifle"):
+        for slug in (
+            "hinge",
+            "duck",
+            "gunshot",
+            "door",
+            "mallard",
+            "rifle",
+            "car",
+            "motorbike",
+            "siren",
+            "car_pass",
+            "cruiser",
+            "police_pass",
+        ):
             p = json.loads((ROOT / "neural" / f"{slug}_v6.json").read_text())
             validate(p)
             self.assertIn("source_sha256", p)

@@ -52,6 +52,8 @@ def validate(p):
         "material",
         "body_db",
         "paths",
+        "pass_by",
+        "fade_in_ms",
         "fade_ms",
         "source_sha256",
     }
@@ -85,7 +87,22 @@ def validate(p):
     check(p.get("air", 0), 0, 1, "air")
     check(p.get("highpass", 25), 10, 800, "highpass")
     check(p.get("peak_db", -4), -60, -0.5, "peak_db")
+    check(p.get("fade_in_ms", 1), 0.2, 1000, "fade_in_ms")
     check(p.get("fade_ms", 15), 0.2, 400, "fade_ms")
+    if "pass_by" in p:
+        motion = p["pass_by"]
+        if not isinstance(motion, dict) or set(motion) != {
+            "closest_s",
+            "speed_mps",
+            "offset_m",
+            "width",
+        }:
+            raise ValueError("pass_by needs closest_s, speed_mps, offset_m and width")
+        check(motion["closest_s"], 0, end - start, "closest point in trimmed audio")
+        if not check(motion["speed_mps"], -120, 120, "pass speed"):
+            raise ValueError("pass speed must be nonzero")
+        check(motion["offset_m"], 0.5, 200, "roadside offset")
+        check(motion["width"], 0, 1, "stereo width")
     paths = p.get("paths", [])
     if not isinstance(paths, list) or len(paths) > 12:
         raise ValueError("supply up to 12 echo paths")
@@ -170,13 +187,22 @@ def finish_scene(p, source):
     if p.get("air"):
         direct += p["air"] * spray(c, x)
     stereo = p.get("stereo", True)
-    result = np.column_stack([direct, direct]) if stereo else direct.copy()
+    if stereo and "pass_by" in p:
+        # A generated pass already has Doppler and distance cues. Pan the
+        # direct arrival at constant power without shifting its pitch again.
+        motion = p["pass_by"]
+        along = (c.t - motion["closest_s"]) * motion["speed_mps"]
+        pan = motion["width"] * along / np.hypot(along, motion["offset_m"])
+        result = np.column_stack([direct * np.sqrt(1 - pan), direct * np.sqrt(1 + pan)])
+    else:
+        result = np.column_stack([direct, direct]) if stereo else direct.copy()
     for metres, level, cutoff, pan in p.get("paths", []):
         damped = signal.sosfilt(signal.butter(2, cutoff, fs=RATE, output="sos"), direct)
         reflected = np.interp(c.t - metres / 343, c.t, damped, left=0)
         result += db(level) * spatialize(reflected, RATE, p["seed"], stereo, 0, pan=pan)
     # Preserve the attack, including shots with only a few milliseconds of lead.
-    for view, ms in [(result, min(1, p.get("fade_ms", 15))), (result[::-1], p.get("fade_ms", 15))]:
+    tail = p.get("fade_ms", 15)
+    for view, ms in [(result, p.get("fade_in_ms", min(1, tail))), (result[::-1], tail)]:
         n = min(len(view) // 2, round(RATE * ms / 1000))
         ramp = np.sin(np.linspace(0, np.pi / 2, n)) ** 2
         view[:n] *= ramp[:, None] if stereo else ramp

@@ -19,9 +19,14 @@ The first two renders work on a CPU, including a Mac. The last command needs the
 | --- | --- | --- |
 | `hinge_v6` | `door_v6` | A slow groaning hinge versus a complete movement with a latch and stop. Trigger the creak at the start of motion and the stop on contact. |
 | `duck_v6` | `mallard_v6` | A fast uneven run versus a pair with a gap. Check the changing shape of each vowel. |
+| `car_v6` | `car_pass_v6` | A close V8 rev and a sports car accelerating past. The rev stays centred. In the pass the exhaust carries on after the rush of tyres. |
+| `motorbike_v6` | `cruiser_v6` | A fast sportbike and a heavier bike crossing in the opposite direction. Listen for the quick change in note near the microphone. |
+| `siren_v6` | `police_pass_v6` | A long emergency wail and a passing police car with more tyre and road sound. Start at low monitor volume. |
 | `gunshot_v6` | `rifle_v6` | A sharp report and receding echoes versus a deeper, more distant report. Start at low monitor volume. |
 
-With FFmpeg or imageio-ffmpeg available, `python scripts/compare.py out/pairs --v6 ../audio-library` prints no answer key to the console. Play `pairs.wav` before reading `key.txt`. The pairs compare V5 and V6 at integrated loudness matched within 0.3 LU. Loudness alone cannot tell whether the event is convincing.
+These vehicle takes are one-shots. The moving takes already contain changes in pitch, engine load or distance. For a live vehicle that follows driver input, use the [engine layer guide](vehicles-weapons.md) and record or synthesize separate RPM and load states.
+
+With FFmpeg or imageio-ffmpeg available, `python scripts/compare.py out/pairs --v6 ../audio-library` compares the hinge, duck and gunshot against V5. Play `pairs.wav` before reading `key.txt`. The pairs match integrated loudness within 0.3 LU. Loudness alone cannot tell whether the event is convincing.
 
 ## Install the optional generator once
 
@@ -53,6 +58,9 @@ Each output has a plain 48 kHz PCM16 master, a full length mono `.source.wav` pe
 | `material`, `body_db` | Try `timber`, `steel` or `shell` at −24 dB for a resonant body, or `none`. A bounded hardening spring handles the lowest mode. Damped modes add upper resonance. Turn this down if the event acquires an unrelated note. |
 | `air`, `highpass` | Try 0.01–0.04 for a little broadband motion. The noise follows the source energy with seeded chaotic amplitude variation. Start the high-pass near 25 Hz and raise it only to remove unwanted rumble. |
 | `paths` | Each return is `[extra metres, level dB, low-pass Hz, pan]`. A 3.43 m detour adds 10 ms at 343 m/s. Try `[[2.1,-19,6500,-0.7],[4.3,-17,4400,0.8]]` for nearby walls. Use fewer and darker returns when the source already has a tail. |
-| `stereo`, `peak_db`, `fade_ms` | Stereo gives the returns direction. A centred dry source alone plays equally in both channels. Peak defaults to −4 dBFS. The tail fade defaults to 15 ms and the onset fade is capped at 1 ms. |
+| `pass_by` | For a moving sound with pitch and distance already in the take, pan the direct sound across the stereo field. The reflections stay at their wall positions. Mono ignores this control. |
+| `stereo`, `peak_db`, `fade_in_ms`, `fade_ms` | A centred dry source alone plays equally in both channels. Peak defaults to −4 dBFS. The tail fade defaults to 15 ms. The onset fade defaults to 1 ms or the tail fade if shorter. Try a 150–300 ms onset for a distant approach. |
+
+For example, set `"pass_by": {"closest_s": 2.5, "speed_mps": 24, "offset_m": 9, "width": 0.75}` to cross the centre 2.5 seconds after the start of the trimmed clip. Place the crossing at the audible pass, which may fall between the peak of the engine sound and the tyre rush. A negative speed reverses direction. Increasing the roadside offset slows the transition. Width controls the maximum lateral spread from 0 to 1. Treat speed and distance here as staging controls. The engine preserves the timing and Doppler shift of the source.
 
 These are approximate resonances and explicit reflection paths. There is no scene geometry solver. Listen first with processing off. Check the result in mono, at low level and on repeated triggers. Match loudness before judging a change and leave headroom for overlapping events.

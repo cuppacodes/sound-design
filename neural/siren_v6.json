@@ -1,0 +1,49 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "A fast police siren yelping rhythmically as it drives past the listener, leaving a fading tail. Isolated siren sound effect.",
+  "seconds": 6.5,
+  "seed": 581,
+  "steps": 100,
+  "guidance": 3.6,
+  "stereo": true,
+  "peak_db": -12.72,
+  "source_sha256": "da3774c5d771e4dee02ac37cc4261d00fc9c26d343045bffd8805b27fc2454bb",
+  "start": 0.08,
+  "end": 6.5,
+  "highpass": 94,
+  "fade_in_ms": 865,
+  "fade_ms": 395,
+  "pass_by": {
+    "closest_s": 2.84,
+    "speed_mps": 20,
+    "offset_m": 10.5,
+    "width": 0.75
+  },
+  "paths": [
+    [
+      7.2,
+      -19,
+      4850,
+      -0.88
+    ],
+    [
+      14.5,
+      -21,
+      3750,
+      0.73
+    ],
+    [
+      31.3,
+      -20,
+      2460,
+      -0.6
+    ],
+    [
+      58,
+      -28,
+      2030,
+      0.76
+    ]
+  ]
+}

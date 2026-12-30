@@ -20,7 +20,7 @@ Start by naming **what a listener should think just happened**. A rusty hinge, a
 
 For reuse and direct links, check the [public audio library](https://github.com/cuppacodes/audio-library). Its catalog includes source, download, recipe and credit details. Keep final approved audio in a separate library checkout, outside this skill.
 
-For realism in an irregular one-shot, consider [V6 local neural generation and CPU replay](references/neural.md) when pretrained models are acceptable. Audition several takes and keep the source WAV and JSON together. Start with `hinge_v6`, `duck_v6` or `gunshot_v6` for the public takes. Use `--source` to reproduce a take. Describe model use explicitly. Respect requests for purely procedural generation with the scratch renderer below.
+For realism in an irregular one-shot, consider [V6 local neural generation and CPU replay](references/neural.md) when pretrained models are acceptable. Audition several takes and keep the source WAV and JSON together. Start with `hinge_v6`, `duck_v6`, `car_v6`, `motorbike_v6`, `siren_v6` or `gunshot_v6` for the public takes. Use `--source` to reproduce a take. For roadside recordings align the stereo crossing with the audible pass. Avoid applying a second Doppler shift. Describe model use explicitly. Respect requests for purely procedural generation with the scratch renderer below.
 
 For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. If the skill already has a virtual environment, use `.venv/bin/python` on macOS and Linux or `.venv/Scripts/python.exe` on Windows for all commands.
 

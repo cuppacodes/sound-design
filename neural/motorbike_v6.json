@@ -1,0 +1,44 @@
+{
+  "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+  "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+  "prompt": "Motorcycle zooming past at very high speed. Clear doppler shift. Outdoors.",
+  "seconds": 5.5,
+  "seed": 238,
+  "steps": 100,
+  "guidance": 3.6,
+  "stereo": true,
+  "peak_db": -7.92,
+  "source_sha256": "78f69cc25df4de667da429026bb307cca4200ebca2c0d9d2f6d1e54f4e0d0ba6",
+  "start": 1.425,
+  "end": 4.974,
+  "highpass": 63,
+  "fade_in_ms": 347,
+  "fade_ms": 382,
+  "air": 0.005,
+  "pass_by": {
+    "closest_s": 1.935,
+    "speed_mps": 40,
+    "offset_m": 8.5,
+    "width": 0.78
+  },
+  "paths": [
+    [
+      6,
+      -18,
+      4700,
+      0.78
+    ],
+    [
+      19,
+      -22,
+      2900,
+      -0.7
+    ],
+    [
+      34,
+      -24,
+      2130,
+      0.81
+    ]
+  ]
+}
