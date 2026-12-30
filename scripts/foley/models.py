@@ -6,7 +6,13 @@ import numpy as np
 from scipy import signal
 
 from .dsp import check
-from .texture import texture
+from .physical import blast, combustion, horn, pivot, reed
+
+
+def texture(c, **settings):
+    from .texture import texture as synthesize
+
+    return synthesize(c, **settings)
 
 
 def tone(c, hz, partials=(1,), vibrato_hz=0, vibrato_cents=0, fm_hz=0, fm_depth=0):
@@ -206,5 +212,21 @@ def rain(c, density=130, roof=0.3):
 
 
 SOURCES = {
-    f.__name__: f for f in (tone, noise, impact, hinge, engine, voice, report, rain, texture)
+    f.__name__: f
+    for f in (
+        tone,
+        noise,
+        impact,
+        hinge,
+        engine,
+        voice,
+        report,
+        rain,
+        texture,
+        combustion,
+        reed,
+        pivot,
+        horn,
+        blast,
+    )
 }

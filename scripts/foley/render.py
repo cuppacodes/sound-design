@@ -10,7 +10,6 @@ import numpy as np
 from .dsp import Clock, check, db
 from .models import SOURCES
 from .space import spatialize
-from .texture import combine
 
 
 def layer_audio(layer, name, n, rate, seed):
@@ -40,6 +39,8 @@ def layer_audio(layer, name, n, rate, seed):
     character = settings.pop("character", None)
     raw = SOURCES[source](c, **settings)
     if character is not None:
+        from .texture import combine
+
         if not isinstance(character, dict):
             raise ValueError("character must be an object")
         raw = combine(c, raw, source, settings, **character)
@@ -81,6 +82,7 @@ def render(patch, stems=False):
     if not isinstance(patch, dict):
         raise TypeError("a patch must be a JSON object")
     extra = patch.keys() - {
+        "scratch",
         "duration",
         "rate",
         "seed",
@@ -105,6 +107,14 @@ def render(patch, stems=False):
     layers = patch.get("layers")
     if not isinstance(layers, dict) or not 1 <= len(layers) <= 32:
         raise ValueError("layers must contain 1 to 32 named sources")
+    if type(patch.get("scratch", False)) is not bool:
+        raise ValueError("scratch must be boolean")
+    if patch.get("scratch"):
+        for layer in layers.values():
+            if isinstance(layer, dict) and (
+                layer.get("source") == "texture" or "character" in layer or "profile" in layer
+            ):
+                raise ValueError("scratch mode forbids reference profiles and textures")
     if type(patch.get("loop", False)) is not bool:
         raise ValueError("loop must be true or false")
     overlap = min(frames // 4, rate // 2) if patch.get("loop") else 0

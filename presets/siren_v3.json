@@ -1,0 +1,44 @@
+{
+  "scratch": true,
+  "duration": 5.6,
+  "seed": 236,
+  "rate": 48000,
+  "loop": false,
+  "peak_db": -4,
+  "fade_ms": 410,
+  "space": {
+    "wet_db": -16,
+    "decay": 0.69,
+    "delay_ms": 26
+  },
+  "layers": {
+    "wail": {
+      "source": "horn",
+      "speed": 25,
+      "offset": 14,
+      "closest": 0.52,
+      "pan": [
+        [
+          0,
+          -0.84
+        ],
+        [
+          0.39,
+          -0.6
+        ],
+        [
+          0.51,
+          0
+        ],
+        [
+          0.63,
+          0.65
+        ],
+        [
+          1,
+          0.9
+        ]
+      ]
+    }
+  }
+}

@@ -2,6 +2,21 @@
 
 Run from the skill folder or use the absolute path to `scripts/synth.py`. Relative outputs follow the caller's working directory. Render into the project or a fresh folder. No files are overwritten. Inspect and audition before sharing.
 
+## V3 from scratch
+
+Use the six `_v3` presets for independent synthesis. Each recipe saves `"scratch": true`. Add `--scratch` to apply the same restriction to other patches. The renderer checks every layer before synthesis and rejects `texture`, `profile` and `character`, even at zero mix. This controls the engine's inputs. It cannot establish how someone authored arbitrary JSON control points.
+
+| Preset | What to change first |
+|---|---|
+| `car_v3` | Edit `motor.rpm` (450–16000) and `motor.load` (0–1) together. Close the throttle just before RPM peaks to leave a short irregular overrun. Each bank feeds its own resonator and delayed return. |
+| `motorbike_v3` | The four-cylinder firing order and shorter exhaust give a brighter climb. Shift by dipping load, stepping RPM down and restoring load. Keep the peak closest to the listener free of a shift for a clean pass. |
+| `hinge_v3` | Shape `pin.motion` with normalized time and position pairs. A plateau lets the bearing ring down. Reverse through the same patch of roughness. Reduce `pin.wear` (0–1) to soften the squeal. Move the separate door impacts to match. |
+| `duck_v3` | Each reed layer is one breath. Shape `call.pressure` (0–1) and `call.hz` (95–850) for a fast onset and falling release. Shorten the reply and vary roughness to avoid mechanical repeats. |
+| `siren_v3` | Set `wail.period` in seconds and `wail.base` and `wail.span` in Hz. Listen for the continuous pitch change through the pass. |
+| `gunshot_v3` | Adjust `pressure.scale` (0.55–2) for the front and expansion. Reduce `pressure.reflections` (0–1) for open ground. The action is a separate stem. Allow time for the last returns. |
+
+Set combustion `bike` true for an inline four or false for the V8. Vehicle and siren travel uses `speed` (-100 to 100 m/s), `offset` (1 to 100 metres) and `closest` (0 to 1 in emission time). The horn has a delayed reflection (0 to 1). Set `wail.reflection=0` to remove it. For a game that supplies Doppler and positioning, set the moving layer's `speed` and `pan` to 0, use `--mono` and reduce room returns. Keep slash-free output names for FiveM. Replaying a seed preserves the performance at the same rate and duration.
+
 ## Setup
 
 Python 3.10+ with NumPy and SciPy is enough. Prefer an existing environment with both packages. Otherwise create a virtual environment and use its Python for subsequent commands. On Windows the interpreter is `.venv/Scripts/python.exe`. On macOS or Linux it is `.venv/bin/python`.
@@ -87,8 +102,8 @@ Start with a saved recipe. JSON numbers are literal. Use arrays of [time fractio
 }
 ```
 
-- A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop`, `stereo`, `space` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms, loop and stereo to false, and reflections to off.
-- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
+- A patch has `duration` in seconds (0.05–60), `rate` (44100 or 48000), `seed` (unsigned 32-bit), `peak_db` (sample peak, −60 to −0.5), `fade_ms`, `loop`, `stereo`, `scratch` (boolean, default false), `space` and up to 32 named `layers`. Only duration and layers are required. Rate defaults to 48000, seed to 1, peak to −4, fade to 6 ms, loop and stereo to false, and reflections to off.
+- A layer takes a `source` of `tone`, `noise`, `impact`, `hinge`, `engine`, `voice`, `report`, `rain`, `combustion`, `reed`, `pivot`, `horn`, `blast` or `texture`. Name layers with lowercase letters, then lowercase letters, digits or underscores. Use `start` and `end` for their region of the full render, `amp` for a level or curve, `gain_db` for balance, `low` and `high` for band edges in Hz, `am_hz` and `am_depth` for tremolo. Pitch, RPM, load, angle, FM depth and amplitude accept curves. Adjust `peak_db` for overall output level.
 - Use `--set layer.parameter=JSON` for small edits. For curves, editing the JSON file avoids shell escaping. With `--stems` the layer files use the mix gain, so their sum matches the mix within PCM rounding. The renderer rejects a stem that would clip.
 - `--loop` renders extra material and overlaps the ends at equal power. This preserves the requested frame count. Use it for noise textures and check several wraps. It does not phase-lock pitched oscillators. `--no-loop` gives a faded one-shot. MP3 may add padding. Use WAV for loops.
 - Check `python -m unittest discover -s tests -v`. Set `FIVEM_AUDIOBUILD` before this command to include the real binary round trip.

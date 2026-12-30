@@ -25,6 +25,8 @@ def load_patch(source):
 
 def configure(args):
     patch = load_patch(args.patch)
+    if args.scratch:
+        patch["scratch"] = True
     for key in ("seed", "duration", "rate", "peak_db", "loop", "stereo"):
         value = getattr(args, key)
         if value is not None:
@@ -104,6 +106,7 @@ def main():
     show = commands.add_parser("show", help="print a preset or patch as JSON")
     show.add_argument("patch")
     render = commands.add_parser("render", help="write a WAV and replayable JSON recipe")
+    render.add_argument("--scratch", action="store_true", help="reject reference-dependent layers")
     render.add_argument("patch", help="preset or .json file")
     render.add_argument("-o", "--output", required=True, type=Path)
     render.add_argument("--seed", type=int)

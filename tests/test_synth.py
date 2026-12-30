@@ -44,6 +44,40 @@ class SynthTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
         return result
 
+    def test_scratch_guard(self):
+        forbidden = self.cli("render", "hinge", "--scratch", "-o", "bad.wav", success=False)
+        self.assertIn("scratch mode", forbidden.stderr)
+        self.assertFalse((self.root / "bad.wav").exists())
+        for layer in (
+            {"source": "texture", "profile": "absent"},
+            {"source": "tone", "character": {"mix": 0}},
+        ):
+            with self.assertRaisesRegex(ValueError, "scratch mode"):
+                render({"duration": 1, "scratch": True, "layers": {"illegal": layer}})
+        self.cli("render", "rain", "--scratch", "-o", "rain.wav")
+        self.assertTrue(load_patch(str(self.root / "rain.json"))["scratch"])
+
+    def test_moving_echo(self):
+        from foley.physical import horn
+
+        def take(amount):
+            c = Clock(48000, 48000, np.random.default_rng(44))
+            return horn(c, speed=37, reflection=amount)
+
+        dry = take(0)
+        lag = round(0.074 * 48000)
+        np.testing.assert_allclose((take(0.25) - dry)[lag:], dry[:-lag] * 0.25, atol=1e-10)
+
+    def test_scratch_replay(self):
+        for name in ("hinge", "duck", "gunshot", "siren", "car", "motorbike"):
+            p = load_patch(name + "_v3")
+            self.assertTrue(p["scratch"])
+            p.update(rate=44100, stereo=True)
+            with patch("foley.texture.load_profile", side_effect=AssertionError):
+                y = render(p)[1]
+                np.testing.assert_array_equal(y, render(p)[1])
+                self.assertFalse(np.array_equal(y, render(dict(p, seed=8))[1]))
+
     def test_all_presets(self):
         for file in sorted((ROOT / "presets").glob("*.json")):
             with self.subTest(preset=file.stem):

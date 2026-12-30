@@ -116,7 +116,7 @@ def catalog(root, encode=False):
         "# Audio library",
         "",
         (
-            "Start with the **V2 stereo** mixes below. Download the WAV for editing or play the MP3. "
+            "Download the WAV for editing or play the MP3. "
             "Use WAV for loops. "
             "Use the [JSON catalog](catalog.json) for direct URLs, format, duration and credit."
         ),
@@ -146,7 +146,8 @@ def catalog(root, encode=False):
         if group == "procedural":
             lines.append(
                 "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
-                "in the skill folder. Add `--mono` for a FiveM master. The V2 car, bike, duck, "
+                "in the skill folder. Add `--mono` for a FiveM master. "
+                "V3 recipes enforce scratch mode and need no profiles. The V2 car, bike, duck, "
                 "hinge, gunshot and siren use spectral measurements of the corresponding "
                 "[studio clips](studio) by cuppacodes. The engine synthesizes the tones and "
                 "noise locally, then adds a physical model and spatial processing. "
@@ -165,7 +166,8 @@ def catalog(root, encode=False):
             ]
         )
         for slug, title in sorted(
-            tracks[group].items(), key=lambda item: (not item[0].endswith("_v2"), item[0])
+            tracks[group].items(),
+            key=lambda item: (not item[0].endswith("_v3"), not item[0].endswith("_v2"), item[0]),
         ):
             base = f"{group}/{slug}"
             wav, mp3, recipe = [root / (base + ext) for ext in (".wav", ".mp3", ".json")]
@@ -217,6 +219,8 @@ def catalog(root, encode=False):
                 if np.max(np.abs(np.rint(mix.ravel() * 32767) - pcm)) > 1:
                     raise ValueError(f"recipe does not reproduce WAV: {recipe}")
                 row.update(recipe=f"{BASE}/{base}.json", loop=p.get("loop", False))
+                if p.get("scratch"):
+                    row["scratch"] = True
                 references = set()
                 for layer in p["layers"].values():
                     if "character" in layer:

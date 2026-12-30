@@ -22,9 +22,11 @@ For reuse and direct links, check the [public audio library](https://github.com/
 
 For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. If the skill already has a virtual environment, use `.venv/bin/python` on macOS and Linux or `.venv/Scripts/python.exe` on Windows for all commands.
 
-Adapt the closest preset or build a JSON patch. For a listening sample, render stereo, e.g. `python scripts/synth.py render hinge -o /path/to/door.wav --stereo --stems`. Write to a fresh path in the user's project. Use `--mono` for game emitters and `--fivem` for a native one-shot resource. The builder is optional for ordinary WAVs.
+Adapt the closest preset or build a JSON patch. For a listening sample, render stereo, e.g. `python scripts/synth.py render hinge_v3 --scratch -o /path/to/door.wav --stereo --stems`. Write to a fresh path in the user's project. Use `--mono` for game emitters and `--fivem` for a native one-shot resource. The builder is optional for ordinary WAVs.
 
-Use the closest approved sound as the listening reference. Compare the source and new takes at matched levels and choose by ear. A preset is a starting point. For a mismatch, fix the gesture, pitched components, noise and space separately. The [measured presets](references/engine.md#measure-an-effect) synthesize new sound from studio measurements. Keep the source credit. For a fully independent model remove `character` or set its `mix` to zero. A successful export alone says nothing about realism.
+For original synthesis prefer [V3 from scratch](references/engine.md#v3-from-scratch). Try `python scripts/synth.py render hinge_v3 --scratch --stereo -o out/pin.wav`. When the request excludes references, design by event and ear without consulting recordings, profiles, measured curves or external generators. Keep `scratch` true. Compare independent variants at matched levels. Fix gesture, pitch, noise and space separately.
+
+When references are requested, the [measured presets](references/engine.md#measure-an-effect) synthesize new audio from studio measurements. Keep the source credit. A successful export alone says nothing about realism.
 
 For research or a brief, supply the reasoning, recipe and tests. Generate audio only for audio requests. Respect requests for specific tools. For speech or material that needs a performance, use an authorized recording or an appropriate generator. The voice model makes vowel-like sounds. When using Sound, follow `audiogen:generate-audio`. Say which source produced the result. Do not send private recordings to an external service or publish audio without authorization.
 
