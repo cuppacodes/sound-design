@@ -8,6 +8,8 @@ The [worked hinge example](references/hinges.md) separates the quiet rub, the sh
 
 ## Render a sound
 
+**V7 soundscapes.** Run `python scripts/synth.py scene rumble_v7 -o out/rumble.wav --stems` for a continuous stereo loop. [Mix the scenes](references/environments.md) for moving aircraft, a railway overhead, distant gunfire, raised voices through a wall, a scream and a creature. [Explore the research and listening tests](references/environment-research.md). The [audio library](https://github.com/cuppacodes/audio-library/tree/main/scenes) includes the finished WAVs, previews, source performances and editable recipes. The procedural scenes work without a model or downloads beyond the regular dependencies.
+
 For natural one-shots, try [V6 local neural synthesis](references/neural.md). Hear a [door hinge](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/hinge_v6.mp3), [mallard](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/duck_v6.mp3) or [outdoor report](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/gunshot_v6.mp3). The optional pretrained generator runs on a CUDA GPU. Replay and remix the saved takes with the regular CPU dependencies.
 
 Hear the V6 [car](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/car_v6.mp3), [motorbike](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/motorbike_v6.mp3) and [siren](https://raw.githubusercontent.com/cuppacodes/audio-library/main/neural/siren_v6.mp3). The [public audio library](https://github.com/cuppacodes/audio-library) includes alternate takes and a [direct file catalog](https://raw.githubusercontent.com/cuppacodes/audio-library/main/catalog.json). The library credits **cuppacodes** under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -26,7 +28,7 @@ Each WAV has a matching JSON recipe. Edit its layers or start with [a preset](pr
 
 For purely procedural sound start with [V5](references/engine.md#v5-from-scratch) for `hinge_v5`, `duck_v5` and `gunshot_v5`. For vehicles use [V4](references/engine.md#v4-from-scratch) with `car_v4`, `motorbike_v4` and `siren_v4`. V3 through V5 enforce `--scratch` on render and replay. No recordings, profiles or Sound plugin are needed.
 
-Read the [research and listening guide](references/realism.md). With FFmpeg or imageio-ffmpeg installed, run `python scripts/compare.py out/listen --v5` for three blind V4/V5 pairs. Omit `--v5` for the six V3/V4 pairs. Listen to `pairs.wav` before opening `key.txt`.
+Read the [research and listening guide](references/realism.md). Run `python scripts/compare.py out/listen --v5` for three blind V4/V5 pairs. Omit `--v5` for the six V3/V4 pairs. Listen to `pairs.wav` before opening `key.txt`.
 
 The V2 vehicle, hinge, duck, siren and gunshot presets combine physical models with [spectral measurements](profiles) from the earlier studio effects. The renderer follows measured pitches and noise levels with new oscillators and seeded noise. It reads no recorded samples. You can [analyze another effect](references/engine.md#measure-an-effect) or turn off this component with `--set pivot.character.mix=0` on a hinge.
 

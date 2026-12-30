@@ -18,6 +18,8 @@ Start by naming **what a listener should think just happened**. A rusty hinge, a
 
 ## Render locally
 
+For ambience, moving traffic, multiple events or sounds through walls, use [V7 layered environments](references/environments.md). Choose the listening position and start with the matching scene. Keep a continuous bed separate from individual events. Use one changing delay per moving sound and one shared set of reflections. Run `python scripts/synth.py scene rumble_v7 -o out/bed.wav --stems` for a procedural loop. Use `--library` with the public audio checkout for saved performances. Check the [research and listening tests](references/environment-research.md) for rail, aircraft, distance, voice, creature and material cues. For repeated takes use `shortlist` with a similar favourite when available, then listen at matched level before choosing.
+
 For reuse and direct links, check the [public audio library](https://github.com/cuppacodes/audio-library). Its catalog includes source, download, recipe and credit details. Keep final approved audio in a separate library checkout, outside this skill.
 
 For realism in an irregular one-shot, consider [V6 local neural generation and CPU replay](references/neural.md) when pretrained models are acceptable. Audition several takes and keep the source WAV and JSON together. Start with `hinge_v6`, `duck_v6`, `car_v6`, `motorbike_v6`, `siren_v6` or `gunshot_v6` for the public takes. Use `--source` to reproduce a take. For roadside recordings align the stereo crossing with the audible pass. Avoid applying a second Doppler shift. Describe model use explicitly. Respect requests for purely procedural generation with the scratch renderer below.

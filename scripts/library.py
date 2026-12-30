@@ -15,6 +15,7 @@ BASE = f"https://raw.githubusercontent.com/{REPO}/main"
 CC = "https://creativecommons.org/licenses/by/4.0/"
 HEADER = "<!-- Generated from tracks.json by sound-design/scripts/library.py -->"
 SOURCE = {
+    "scenes": "V7 environments and events",
     "neural": "Local neural synthesis and scene processing",
     "procedural": "Procedural engine",
     "studio": "Sound plugin and editing",
@@ -54,7 +55,7 @@ def preview(wav, path):
 
 
 def check_files(root, tracks):
-    if set(tracks) not in (set(SOURCE), set(SOURCE) - {"neural"}):
+    if not {"procedural", "studio"} <= tracks.keys() <= SOURCE.keys():
         raise ValueError("unexpected track groups")
     for group in SOURCE:
         items = tracks.get(group, {})
@@ -63,7 +64,21 @@ def check_files(root, tracks):
             if not re.fullmatch("[a-z][a-z0-9_]{0,31}", slug):
                 raise ValueError(f"invalid library name: {slug}")
             expected.update([slug + ".wav", slug + ".mp3"])
-            if group == "procedural":
+            if group == "scenes":
+                from foley.environments import source_path
+
+                expected.add(slug + ".json")
+                path = root / group / (slug + ".json")
+                if path.is_symlink() or path.parent.is_symlink():
+                    raise ValueError("linked scene recipe")
+                p = json.loads(path.read_text(encoding="utf-8-sig"))
+                for name in p.get("takes", {}):
+                    source = source_path(root, name)
+                    if source.parent == root / group:
+                        expected.add(source.name)
+                    elif name not in tracks.get("neural", {}):
+                        raise ValueError("unknown V6 source")
+            elif group == "procedural":
                 expected.add(slug + ".json")
             elif group == "neural":
                 expected.update((slug + ".json", slug + ".source.wav"))
@@ -152,7 +167,15 @@ def catalog(root, encode=False):
         if group not in tracks:
             continue
         lines.extend(["", f"## {source}", ""])
-        if group == "neural":
+        if group == "scenes":
+            lines.append(
+                "Includes sudden gunfire, raised voices, screams and creature sounds. "
+                "Start low. Download the library to [remix the scenes on CPU]"
+                "(https://github.com/cuppacodes/sound-design/blob/main/references/environments.md). "
+                "The recipes name each procedural layer and saved local MOSS source. "
+                "The catalog lists the source links and checksums. Loop the WAV, not the MP3."
+            )
+        elif group == "neural":
             lines.append(
                 "V6 starts with a local [MOSS-SoundEffect v2](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) "
                 "generation from text. Download the JSON and its source WAV together. "
@@ -228,7 +251,29 @@ def catalog(root, encode=False):
                 f"https://github.com/{REPO}/blob/main/{base}.wav",
             }
             patch_link = "—"
-            if group == "procedural":
+            if group == "scenes":
+                from foley.environments import RATE, source_path
+                from foley.environments import render as scene
+
+                p = json.loads(recipe.read_text(encoding="utf-8-sig"))
+                mix, _ = scene(p, root)
+                if rate != RATE or mix.shape != ((frames,) if channels == 1 else (frames, 2)):
+                    raise ValueError(f"V7 format mismatch: {recipe}")
+                if np.max(np.abs(np.rint(mix.ravel() * 32767) - pcm)) > 1:
+                    raise ValueError(f"V7 recipe does not reproduce WAV: {recipe}")
+                row.update(
+                    recipe=f"{BASE}/{base}.json",
+                    loop=p.get("loop", False),
+                    sources={
+                        name: {
+                            "wav": f"{BASE}/{source_path(root, name).relative_to(root).as_posix()}",
+                            "sha256": info["source_sha256"],
+                        }
+                        for name, info in p.get("takes", {}).items()
+                    },
+                )
+                patch_link = f"[JSON]({base}.json)"
+            elif group == "procedural":
                 p = json.loads(recipe.read_text(encoding="utf-8-sig"))
                 if (
                     p.get("rate", 48000) != rate

@@ -1,0 +1,51 @@
+{
+  "version": 7,
+  "seconds": 5.5,
+  "seed": 121,
+  "place": "blocks",
+  "loop": false,
+  "master_db": 6.1,
+  "takes": {
+    "rifle_v6": {
+      "source_sha256": "82e2443d5379e0045954f6ed61740c1defcb7d2125da67afedc7e0573da50870",
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "seed": 522,
+      "prompt": "A single very loud rifle shot, explosive boom echoes over a wide open valley, distant echoes roll away into silence. Field recording.",
+      "steps": 100,
+      "seconds": 4.5,
+      "guidance": 4
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -39,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -46,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -46,
+      "pan": 0.72
+    },
+    "report": {
+      "source": "rifle_v6",
+      "gain_db": 0,
+      "pan": -0.56,
+      "at": 0.89,
+      "duration": 2.85,
+      "semitones": -0.8,
+      "distance_m": 380,
+      "attack_ms": 0.6,
+      "low": 73,
+      "high": 2724,
+      "send_db": 3.5,
+      "release_ms": 370
+    }
+  }
+}

@@ -3,52 +3,17 @@
 import argparse
 import json
 import random
-import subprocess
 from pathlib import Path
 
 import numpy as np
 from foley.dsp import db
+from foley.environments import integrated as loudness
 from foley.render import render, write_wav
-from library import ffmpeg
 from synth import load_patch
 
 EFFECTS = ("hinge", "duck", "car", "motorbike", "siren", "gunshot")
 REVISED = ("hinge", "duck", "gunshot")
 RATE = 48000
-
-
-def loudness(samples):
-    """Measure the input only. Never route the processed audio into the comparison."""
-    result = subprocess.run(
-        [
-            ffmpeg(),
-            "-hide_banner",
-            "-nostats",
-            "-f",
-            "f32le",
-            "-ar",
-            str(RATE),
-            "-ac",
-            "2",
-            "-i",
-            "pipe:0",
-            "-af",
-            "loudnorm=print_format=json",
-            "-f",
-            "null",
-            "-",
-        ],
-        input=samples.astype("<f4").tobytes(),
-        capture_output=True,
-        check=True,
-        timeout=30,
-    )
-    log = result.stderr.decode(errors="replace")
-    stats = json.loads(log[log.rindex("{") : log.rindex("}") + 1])
-    level = float(stats["input_i"])
-    if not np.isfinite(level):
-        raise ValueError("unmeasurable audio")
-    return level
 
 
 def matched_pair(name, versions=("v3", "v4"), library=None):
@@ -117,5 +82,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         compare(args.folder, args.seed, args.v5, args.v6)
-    except (ValueError, OSError, subprocess.SubprocessError) as e:
+    except (ValueError, OSError) as e:
         parser.error(str(e))

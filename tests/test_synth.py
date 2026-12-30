@@ -213,7 +213,6 @@ class SynthTests(unittest.TestCase):
         self.assertLess(np.max(abs(delta[:4900])), 1e-10)
         self.assertGreater(np.std(delta[5200:9400]), 0.001)
 
-    @unittest.skipUnless(shutil.which("ffmpeg") or find_spec("imageio_ffmpeg"), "needs FFmpeg")
     def test_blind_pairs(self):
         from compare import EFFECTS, compare
 
@@ -231,7 +230,6 @@ class SynthTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             compare(dest)
 
-    @unittest.skipUnless(shutil.which("ffmpeg") or find_spec("imageio_ffmpeg"), "needs FFmpeg")
     def test_v5_pairs(self):
         from compare import compare
 

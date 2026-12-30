@@ -1,0 +1,175 @@
+{
+  "version": 7,
+  "seconds": 12.3,
+  "seed": 210,
+  "place": "underpass",
+  "loop": false,
+  "master_db": -5.8,
+  "takes": {
+    "viaduct": {
+      "prompt": "A heavy train passing directly overhead on a steel railway bridge, rhythmic metal wheel clacks and a deep rattling rumble. Recorded below the tracks, the train rushes away.",
+      "seconds": 10.2,
+      "seed": 9138,
+      "steps": 100,
+      "guidance": 4,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "bd6c20159fa4141dde9a24d9017f3f5493c23b0929b3c961eded50655eaf2ea0"
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -32,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -39,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -39,
+      "pan": 0.72
+    },
+    "wheels": {
+      "source": "viaduct",
+      "gain_db": 0,
+      "pan": [
+        [
+          0,
+          -0.8
+        ],
+        [
+          0.27,
+          -0.55
+        ],
+        [
+          0.52,
+          0.04
+        ],
+        [
+          0.7,
+          0.42
+        ],
+        [
+          1,
+          0.78
+        ]
+      ],
+      "at": 0.28,
+      "duration": 10.2,
+      "low": 51,
+      "distance_m": 8,
+      "attack_ms": 190,
+      "release_ms": 640,
+      "send_db": -5
+    },
+    "structure": {
+      "source": "bridge",
+      "gain_db": -3.8,
+      "pan": -0.12,
+      "high": 171,
+      "low": 38,
+      "follow": "wheels",
+      "send_db": -2
+    },
+    "rush": {
+      "source": "air",
+      "gain_db": -14,
+      "pan": [
+        [
+          0,
+          -0.8
+        ],
+        [
+          0.27,
+          -0.63
+        ],
+        [
+          0.47,
+          -0.15
+        ],
+        [
+          0.65,
+          0.18
+        ],
+        [
+          0.8,
+          0.59
+        ],
+        [
+          1,
+          0.8
+        ]
+      ],
+      "amp": [
+        [
+          0,
+          0
+        ],
+        [
+          0.09,
+          0.037
+        ],
+        [
+          0.19,
+          0.16
+        ],
+        [
+          0.27,
+          0.85
+        ],
+        [
+          0.42,
+          0.96
+        ],
+        [
+          0.64,
+          1
+        ],
+        [
+          0.72,
+          0.87
+        ],
+        [
+          0.8,
+          0.22
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "vibration": {
+      "source": "rumble",
+      "gain_db": -11,
+      "pan": 0.15,
+      "amp": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.28,
+          0.6
+        ],
+        [
+          0.51,
+          1
+        ],
+        [
+          0.75,
+          0.65
+        ],
+        [
+          1,
+          0.015
+        ]
+      ],
+      "high": 151
+    }
+  }
+}

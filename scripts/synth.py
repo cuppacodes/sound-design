@@ -93,6 +93,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("list", help="show built-in presets")
+    scene = commands.add_parser("scene", help="mix a V7 soundscape locally")
+    scene.add_argument("recipe", help="preset or V7 JSON")
+    scene.add_argument("--library", type=Path, default=Path.home() / "audio-library")
+    scene.add_argument("-o", "--output", type=Path, required=True)
+    scene.add_argument("--seed", type=int)
+    scene.add_argument("--target-lufs", type=float)
+    scene.add_argument("--mono", action="store_true")
+    scene.add_argument("--stems", action="store_true")
+    rank = commands.add_parser("shortlist", help="screen dry takes for technical issues")
+    rank.add_argument("takes", nargs="+", type=Path)
+    rank.add_argument("--like", type=Path, help="favourite dry WAV of the same kind")
     neural = commands.add_parser(
         "neural", help="V6 local text-to-effect or replay of a saved dry take"
     )
@@ -158,6 +169,16 @@ def main():
                 )
             for path in sorted((PRESETS.parent / "neural").glob("*.json")):
                 print(f"{path.stem:12} V6    neural --recipe {path.stem}")
+            for path in sorted((PRESETS.parent / "scenes").glob("*.json")):
+                print(f"{path.stem:20} V7    scene {path.stem}")
+        elif args.action == "scene":
+            from foley.environments import export as export_scene
+
+            export_scene(args)
+        elif args.action == "shortlist":
+            from foley.audition import shortlist
+
+            print(json.dumps(shortlist(args.takes, args.like), indent=2))
         elif args.action == "neural":
             from foley.neural import export as export_neural
 

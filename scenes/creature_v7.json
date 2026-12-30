@@ -1,0 +1,126 @@
+{
+  "version": 7,
+  "seconds": 8.4,
+  "seed": 184,
+  "place": "tunnel",
+  "loop": false,
+  "master_db": -14.8,
+  "takes": {
+    "guttural": {
+      "prompt": "A huge predatory creature lets out a guttural snarl, slow wet breathing building to a savage deep roaring growl and a rasping exhale. Isolated monster sound effect.",
+      "seconds": 5.5,
+      "seed": 1221,
+      "steps": 100,
+      "guidance": 4,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "75d4036a0472e1ae9e3fe2c30be1bfae5ffa14dc9b58bce9f3b08a1cff3c0d2d"
+    },
+    "snarl": {
+      "prompt": "A monstrous creature breathing menacingly through clenched teeth, then a short throaty roar, snarling and hissing. Detailed animalistic horror sound effect.",
+      "seconds": 5.6,
+      "seed": 7460,
+      "steps": 100,
+      "guidance": 3.8,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "a2358b5e07fe8dce3cc8698127a884ea8a8faeb4f188a418871f474a5a032298"
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -35,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -42,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -42,
+      "pan": 0.72
+    },
+    "warning": {
+      "source": "guttural",
+      "gain_db": -5,
+      "pan": 0.24,
+      "at": 0.25,
+      "duration": 0.86,
+      "low": 69,
+      "high": 12300,
+      "attack_ms": 25,
+      "release_ms": 125,
+      "send_db": -5
+    },
+    "snarl": {
+      "source": "snarl",
+      "gain_db": 0,
+      "pan": [
+        [
+          0,
+          0.24
+        ],
+        [
+          0.14,
+          0.11
+        ],
+        [
+          0.31,
+          0.16
+        ],
+        [
+          0.52,
+          -0.04
+        ],
+        [
+          0.7,
+          -0.14
+        ],
+        [
+          1,
+          -0.04
+        ]
+      ],
+      "at": 1.37,
+      "duration": 5.6,
+      "low": 49,
+      "high": 15200,
+      "send_db": -6,
+      "release_ms": 141
+    },
+    "breath": {
+      "source": "air",
+      "gain_db": -20,
+      "pan": 0.23,
+      "at": 0.76,
+      "duration": 1.13,
+      "amp": [
+        [
+          0,
+          0
+        ],
+        [
+          0.4,
+          1
+        ],
+        [
+          0.57,
+          0.82
+        ],
+        [
+          0.72,
+          0.35
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "low": 490,
+      "high": 3770
+    }
+  }
+}

@@ -4,6 +4,28 @@ import json
 import os
 import sys
 from pathlib import Path
+from unittest.mock import patch
+
+
+def load_pipeline(weights, torch, pipeline):
+    """Keep the pinned model's large temporary FP32 transformer off host RAM."""
+    from contextlib import nullcontext
+
+    allocation = nullcontext()
+    if torch.cuda.mem_get_info()[0] >= 24 * 1024**3:
+        from moss_soundeffect_v2.diffsynth.pipelines import wan_audio
+
+        model = wan_audio.WanAudioModel
+
+        def gpu_model(*args, **kwargs):
+            with torch.device("cuda"):
+                return model(*args, **kwargs)
+
+        # Scope the change to construction inside this isolated worker. The
+        # upstream loader still reads and applies the same verified weights.
+        allocation = patch.object(wan_audio, "WanAudioModel", gpu_model)
+    with allocation:
+        return pipeline.from_pretrained(str(weights), torch_dtype=torch.bfloat16, device="cuda")
 
 
 def generate(weights, requests, out):
@@ -25,9 +47,7 @@ def generate(weights, requests, out):
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError("The V6 neural backend needs a BF16-capable CUDA GPU")
     torch.set_num_threads(4)
-    pipe = MossSoundEffectPipeline.from_pretrained(
-        str(weights), torch_dtype=torch.bfloat16, device="cuda"
-    )
+    pipe = load_pipeline(weights, torch, MossSoundEffectPipeline)
     if pipe.sample_rate != 48000:
         raise ValueError("Expected 48 kHz model")
     with torch.inference_mode():

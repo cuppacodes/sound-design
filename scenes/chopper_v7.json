@@ -1,0 +1,61 @@
+{
+  "version": 7,
+  "seconds": 11,
+  "seed": 2948,
+  "place": "open",
+  "loop": false,
+  "master_db": -3.6,
+  "takes": {},
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -33,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": 0.72
+    },
+    "blades": {
+      "source": "rotor",
+      "gain_db": 0,
+      "travel": {
+        "speed": 31,
+        "offset": 35,
+        "closest": 0.48,
+        "focus": 0.24
+      },
+      "attack_ms": 1500,
+      "release_ms": 2200
+    },
+    "pressure": {
+      "source": "rumble",
+      "gain_db": -5,
+      "travel": {
+        "speed": 31,
+        "offset": 35,
+        "closest": 0.48,
+        "focus": 0.1
+      },
+      "attack_ms": 1700,
+      "release_ms": 2100
+    },
+    "wash": {
+      "source": "air",
+      "gain_db": -11,
+      "travel": {
+        "speed": 31,
+        "offset": 35,
+        "closest": 0.48
+      },
+      "attack_ms": 1100,
+      "release_ms": 2600
+    }
+  }
+}

@@ -26,11 +26,13 @@ The first two renders work on a CPU, including a Mac. The last command needs the
 
 These vehicle takes are one-shots. The moving takes already contain changes in pitch, engine load or distance. For a live vehicle that follows driver input, use the [engine layer guide](vehicles-weapons.md) and record or synthesize separate RPM and load states.
 
-With FFmpeg or imageio-ffmpeg available, `python scripts/compare.py out/pairs --v6 ../audio-library` compares the hinge, duck and gunshot against V5. Play `pairs.wav` before reading `key.txt`. The pairs match integrated loudness within 0.3 LU. Loudness alone cannot tell whether the event is convincing.
+Run `python scripts/compare.py out/pairs --v6 ../audio-library` to compare the hinge, duck and gunshot against V5. Play `pairs.wav` before reading `key.txt`. The pairs match integrated loudness within 0.3 LU. Loudness alone cannot tell whether the event is convincing.
 
 ## Install the optional generator once
 
 New text generation needs Git, [uv](https://docs.astral.sh/uv/), NVIDIA drivers and a CUDA GPU with BF16 support. The Windows build was exercised on an RTX 5090 with 32 GB. Allow room for about 11.2 GB of model files plus the Python environment and installer cache. No model is downloaded when rendering or replaying. Run the first command only to install, and the second for a local verification.
+
+The isolated worker checks available GPU memory before loading. With at least 24 GiB free it constructs the large diffusion transformer directly on the GPU, avoiding an extra temporary copy in system RAM. Smaller configurations use the original loader. The 24 GiB threshold only selects this optimization. All paths use the pinned, verified weights. Keep the saved waveform for reproducible replay across hardware and loader changes.
 
 ```sh
 python scripts/moss_setup.py --install

@@ -1,0 +1,50 @@
+{
+  "version": 7,
+  "seconds": 5.45,
+  "seed": 93,
+  "place": "garage",
+  "loop": false,
+  "master_db": -21.3,
+  "takes": {
+    "shriek": {
+      "prompt": "A single terrified adult woman lets out a piercing wordless scream and catches her breath. Very clear raw isolated human voice, quiet background.",
+      "seconds": 3.1,
+      "seed": 6081,
+      "steps": 100,
+      "guidance": 4,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "870410f2d488fb5a5cc70c8ca800f5583918103d154597bdde519810c32d2bcd"
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -33,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": 0.72
+    },
+    "cry": {
+      "source": "shriek",
+      "gain_db": 0,
+      "pan": 0.23,
+      "at": 0.48,
+      "duration": 3.1,
+      "low": 124,
+      "high": 11200,
+      "distance_m": 8,
+      "attack_ms": 15,
+      "release_ms": 97,
+      "send_db": 3
+    }
+  }
+}

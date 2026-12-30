@@ -1,0 +1,62 @@
+{
+  "version": 7,
+  "seconds": 10,
+  "seed": 998,
+  "place": "open",
+  "loop": false,
+  "master_db": -12.4,
+  "takes": {},
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -32,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -39,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -39,
+      "pan": 0.72
+    },
+    "engine": {
+      "source": "turbine",
+      "gain_db": 0,
+      "travel": {
+        "speed": -95,
+        "offset": 89,
+        "closest": 0.51,
+        "focus": -0.26
+      },
+      "attack_ms": 1800,
+      "release_ms": 2800
+    },
+    "wash": {
+      "source": "air",
+      "gain_db": -4,
+      "travel": {
+        "speed": -95,
+        "offset": 89,
+        "closest": 0.51,
+        "focus": -0.24
+      },
+      "attack_ms": 1500,
+      "release_ms": 2700
+    },
+    "pressure": {
+      "source": "rumble",
+      "gain_db": 2,
+      "travel": {
+        "speed": -95,
+        "offset": 89,
+        "closest": 0.51,
+        "focus": -0.48
+      },
+      "attack_ms": 2000,
+      "release_ms": 2200
+    }
+  }
+}

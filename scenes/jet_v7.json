@@ -1,0 +1,175 @@
+{
+  "version": 7,
+  "seconds": 10.3,
+  "seed": 273,
+  "place": "open",
+  "loop": false,
+  "master_db": -12.9,
+  "takes": {
+    "fastjet": {
+      "prompt": "One fighter jet screaming past at very high speed, powerful Doppler change and roaring engines receding far away over an open field.",
+      "seconds": 8,
+      "seed": 9251,
+      "steps": 100,
+      "guidance": 3.8,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "d72c7e7ef281d1ceff998799bc714d34894502b0dbbbca30794097a04131734f"
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -33,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -40,
+      "pan": 0.72
+    },
+    "plane": {
+      "source": "fastjet",
+      "gain_db": 0,
+      "pan": [
+        [
+          0,
+          0.84
+        ],
+        [
+          0.28,
+          0.58
+        ],
+        [
+          0.43,
+          0.22
+        ],
+        [
+          0.55,
+          -0.24
+        ],
+        [
+          0.79,
+          -0.67
+        ],
+        [
+          1,
+          -0.8
+        ]
+      ],
+      "at": 0.41,
+      "duration": 8,
+      "low": 36,
+      "high": 14900,
+      "distance_m": 17,
+      "attack_ms": 478,
+      "release_ms": 640
+    },
+    "roar": {
+      "source": "rumble",
+      "gain_db": -1,
+      "pan": -0.2,
+      "low": 39,
+      "high": 309,
+      "follow": "plane",
+      "send_db": 2
+    },
+    "wash": {
+      "source": "air",
+      "gain_db": -14,
+      "pan": [
+        [
+          0,
+          0.84
+        ],
+        [
+          0.28,
+          0.58
+        ],
+        [
+          0.43,
+          0.22
+        ],
+        [
+          0.55,
+          -0.24
+        ],
+        [
+          0.79,
+          -0.67
+        ],
+        [
+          1,
+          -0.8
+        ]
+      ],
+      "at": 1.09,
+      "duration": 8.97,
+      "amp": [
+        [
+          0,
+          0.025
+        ],
+        [
+          0.3,
+          0.22
+        ],
+        [
+          0.39,
+          0.6
+        ],
+        [
+          0.51,
+          0.91
+        ],
+        [
+          0.67,
+          0.42
+        ],
+        [
+          0.83,
+          0.11
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "roll": {
+      "source": "rumble",
+      "gain_db": -10,
+      "pan": -0.48,
+      "at": 2.2,
+      "duration": 7.79,
+      "amp": [
+        [
+          0,
+          0
+        ],
+        [
+          0.35,
+          0.72
+        ],
+        [
+          0.58,
+          0.53
+        ],
+        [
+          0.86,
+          0.19
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "send_db": 3
+    }
+  }
+}

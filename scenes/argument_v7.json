@@ -1,0 +1,131 @@
+{
+  "version": 7,
+  "seconds": 10.2,
+  "seed": 187,
+  "place": "room",
+  "loop": false,
+  "master_db": -4.0,
+  "takes": {
+    "neighbours": {
+      "prompt": "Muffled background voices in the next room, an argument in progress. Indistinct agitated conversation, a man talking loudly then a woman talking loudly. Realistic sound effect.",
+      "seconds": 7.8,
+      "seed": 4703,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "af7a054198ab83ba7da626696108f21e198a44125f2fa4f3b80454f22780ce99"
+    },
+    "other_room": {
+      "prompt": "Sound of neighbors arguing loudly through the wall of an apartment at night. Distant muffled angry conversation with male and female voices. Recorded from the next room.",
+      "seconds": 9.3,
+      "seed": 942,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "7b81ee8ccb2132860b45478771ee108d05a81d58788b5ea3435e680435bdb728"
+    },
+    "raised_voices": {
+      "prompt": "Angry man talking loudly on the other side of a closed door. Deep adult masculine voice, several short sentences and pauses. Muffled dialogue, candid recording.",
+      "seconds": 6,
+      "seed": 870,
+      "guidance": 3.9,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "1a889dd81b9e7cbfcb4c591c358c88345071d0578941e2c78e9a8f1bc745dbc4"
+    }
+  },
+  "layers": {
+    "floor": {
+      "source": "rumble",
+      "gain_db": -35,
+      "high": 350
+    },
+    "left_air": {
+      "source": "air",
+      "gain_db": -42,
+      "pan": -0.72
+    },
+    "right_air": {
+      "source": "air",
+      "gain_db": -42,
+      "pan": 0.72
+    },
+    "neighbours": {
+      "source": "neighbours",
+      "gain_db": -3,
+      "pan": -0.29,
+      "at": 0.34,
+      "duration": 7.8,
+      "wall": true,
+      "low": 97,
+      "high": 1310,
+      "attack_ms": 265,
+      "release_ms": 239,
+      "distance_m": 4,
+      "send_db": 3
+    },
+    "reply": {
+      "source": "raised_voices",
+      "gain_db": 0,
+      "pan": -0.17,
+      "at": 2.35,
+      "trim": 0.16,
+      "duration": 5.71,
+      "wall": true,
+      "low": 95,
+      "high": 672,
+      "attack_ms": 105,
+      "release_ms": 295,
+      "distance_m": 5,
+      "send_db": 4
+    },
+    "protest": {
+      "source": "other_room",
+      "gain_db": -2,
+      "pan": -0.37,
+      "at": 0.52,
+      "duration": 1.93,
+      "wall": true,
+      "low": 118,
+      "high": 1410,
+      "attack_ms": 120,
+      "release_ms": 312,
+      "distance_m": 5,
+      "send_db": 3
+    },
+    "movement": {
+      "source": "contact",
+      "gain_db": -13,
+      "pan": -0.37,
+      "at": 0.66,
+      "duration": 8.9,
+      "controls": {
+        "material": "wood",
+        "hits": [
+          [
+            0.07,
+            0.59
+          ],
+          [
+            0.151,
+            0.39
+          ],
+          [
+            0.872,
+            1
+          ],
+          [
+            0.89,
+            0.36
+          ]
+        ],
+        "scuff": 0.55
+      },
+      "wall": true,
+      "send_db": 5
+    }
+  }
+}

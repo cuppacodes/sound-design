@@ -174,6 +174,13 @@ def write_wav(path, rate, y):
     """Canonical PCM16 fmt/data layout. Use mono for the FiveM builder."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("xb") as f, wave.open(f, "wb") as w:
-        w.setparams((1 if y.ndim == 1 else y.shape[1], 2, rate, len(y), "NONE", "not compressed"))
-        w.writeframes(np.rint(y * 32767).astype("<i2").tobytes())
+    handle = path.open("xb")
+    try:
+        with handle as f, wave.open(f, "wb") as w:
+            w.setparams(
+                (1 if y.ndim == 1 else y.shape[1], 2, rate, len(y), "NONE", "not compressed")
+            )
+            w.writeframes(np.rint(y * 32767).astype("<i2").tobytes())
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
