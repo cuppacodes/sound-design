@@ -24,6 +24,8 @@ Download the [audio library](https://github.com/cuppacodes/audio-library) once o
 python scripts/synth.py scene train_v7 --library ../audio-library -o out/train.wav
 python scripts/synth.py scene argument_v7 --library ../audio-library --stems -o out/wall.wav
 python scripts/synth.py scene out/wall.json --library ../audio-library --mono -o out/wall-fold.wav
+python scripts/synth.py scene fright_v7 --library ../audio-library --stems -o out/startle.wav
+python scripts/synth.py scene panic_v7 --library ../audio-library --stems -o out/panic.wav
 ```
 
 | Start here | Keep | First edit to try |
@@ -35,9 +37,17 @@ python scripts/synth.py scene out/wall.json --library ../audio-library --mono -o
 | `distant_shot_v7` | A single recognisable onset with delayed returns | Change `blocks` to `open` at the same master gain |
 | `shootout_v7` | Two distinct report sources and a lull | Rearrange `at` times in groups. Leave headroom for overlapping tails |
 | `argument_v7` | Two adult voices and a shared barrier | Compare the voices with `wall` on and off at equal perceived level |
-| `scream_v7` | The intake, voice break and fading breath | Move to a garage with a brighter early return |
-| `creature_v7` | A breath, irregular voice and mouth detail | Keep the saliva and air intact when deepening the call |
+| `fright_v7` | A quick gasp, startled yelp and two recovery breaths | Move the cry and strain together to meet the action |
+| `panic_v7` | A longer scream that catches, opens up and runs out of breath | Lower the strain layer first if it sounds too harsh |
+| `scream_v7` | The original high, sustained stairwell shriek | Lower the room send to bring the voice forward |
+| `creature_v7` | The first choice for a tunnel encounter, with breath and a broken snarl | Keep the saliva and air intact when deepening the call |
 | `stalker_v7` | A rasping close encounter in the trees | Widen the change in bearing as the mouth moves past the listener |
+
+### Directing a scream
+
+Play the dry cry quietly before adding the room. If one high note dominates from the attack to the cutoff, try a take with a change in vowel or a catch in the throat. For a surprise, audition a short performance first. Cutting a sustained note short often loses the release.
+
+In `fright_v7` and `panic_v7`, solo `cry`, then bring in `strain` until the peak starts to fray. If you can hear two people, back it down. Keep the intake and recovery near the same position as the mouth. When changing the duration, leave room for the first breath after the voice drops. Check the mix in mono and at the same loudness as the original.
 
 ## A recipe you can change
 

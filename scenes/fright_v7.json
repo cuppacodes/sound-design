@@ -1,0 +1,178 @@
+{
+  "version": 7,
+  "seconds": 3.65,
+  "seed": 218,
+  "place": "garage",
+  "loop": false,
+  "target_lufs": -23,
+  "takes": {
+    "shallow_gasp": {
+      "prompt": "Short breathless gasps, an adult woman panting in terror and struggling to catch her breath, quiet shaky inhales and exhales, clear close microphone.",
+      "seconds": 4,
+      "seed": 8022,
+      "guidance": 3.8,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "b55cf5b7f18d375404116ba2831682fae7a199eaa6577db5381a52cad7d421c0"
+    },
+    "shock_cry": {
+      "prompt": "Sound effect of a woman screaming in fear and gasping, a breathless shriek with an intense cracking throat, short and sudden. Isolated human voice.",
+      "seconds": 2.4,
+      "seed": 7012,
+      "guidance": 3.2,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "94dc114a1a7da5a70fd75f8a18a8bada9fe93609ebe45e93ba802f8b1d2a9320"
+    },
+    "frayed_voice": {
+      "prompt": "A single woman screams in terror. Sharp strained human shriek. Distant indoor echo.",
+      "seconds": 2.7,
+      "seed": 6638,
+      "guidance": 3.7,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "7e089d6e4c131ef10997b4d3ced7558fe0ec27488843b45d017c6fc5b45f5148"
+    },
+    "catch_breath": {
+      "prompt": "A terrified woman suddenly gasps for air, a short sharp intake of breath, then quick panicked breathing. Close isolated breath sound effect.",
+      "seconds": 3.5,
+      "seed": 1413,
+      "guidance": 4,
+      "steps": 100,
+      "model": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "source_sha256": "c097fe78995c54a3bff69b72bf6d3c74132a1bd1a704248c29907b23288b350e"
+    }
+  },
+  "layers": {
+    "room_air": {
+      "source": "air",
+      "gain_db": -39,
+      "low": 94,
+      "high": 4500
+    },
+    "structure": {
+      "source": "rumble",
+      "gain_db": -40.6,
+      "high": 290
+    },
+    "intake": {
+      "source": "shallow_gasp",
+      "trim": 0.015,
+      "at": 0.11,
+      "duration": 0.387,
+      "gain_db": -9.5,
+      "pan": 0.06,
+      "low": 96,
+      "high": 16300,
+      "distance_m": 2.7,
+      "send_db": -0.65,
+      "attack_ms": 12,
+      "release_ms": 80
+    },
+    "cry": {
+      "source": "shock_cry",
+      "trim": 0.097,
+      "at": 0.371,
+      "duration": 1.31,
+      "gain_db": 0,
+      "pan": 0.093,
+      "low": 154,
+      "high": 16300,
+      "distance_m": 3,
+      "send_db": 0.25,
+      "attack_ms": 43,
+      "release_ms": 163,
+      "semitones": -1.24,
+      "amp": [
+        [
+          0,
+          0.45
+        ],
+        [
+          0.135,
+          1
+        ],
+        [
+          0.28,
+          0.97
+        ],
+        [
+          0.48,
+          0.78
+        ],
+        [
+          0.51,
+          0.85
+        ],
+        [
+          0.67,
+          1.59
+        ],
+        [
+          0.84,
+          1.6
+        ],
+        [
+          1,
+          0.74
+        ]
+      ]
+    },
+    "strain": {
+      "source": "frayed_voice",
+      "trim": 0.682,
+      "at": 0.492,
+      "duration": 0.548,
+      "gain_db": -12.8,
+      "pan": 0.095,
+      "low": 528,
+      "high": 7800,
+      "distance_m": 3,
+      "send_db": 0.24,
+      "attack_ms": 68,
+      "release_ms": 115,
+      "semitones": -1.11,
+      "amp": [
+        [
+          0,
+          0.25
+        ],
+        [
+          0.18,
+          0.72
+        ],
+        [
+          0.57,
+          0.96
+        ],
+        [
+          0.82,
+          1
+        ],
+        [
+          1,
+          0.64
+        ]
+      ]
+    },
+    "recovery": {
+      "source": "catch_breath",
+      "trim": 0.798,
+      "at": 1.627,
+      "duration": 1.32,
+      "gain_db": -12.3,
+      "pan": 0.07,
+      "low": 96,
+      "high": 16300,
+      "distance_m": 2.8,
+      "send_db": -0.65,
+      "attack_ms": 39,
+      "release_ms": 118,
+      "semitones": -0.67
+    }
+  }
+}
