@@ -146,7 +146,8 @@ def catalog(root, encode=False):
         if group == "procedural":
             lines.append(
                 "Render a recipe with `python scripts/synth.py render file.json -o take.wav` "
-                "in the skill folder. Add `--mono` for a FiveM master. "
+                "in the skill folder. For a moving FiveM emitter, remove each layer's `travel` "
+                "(V3 uses `speed`, set it to zero) and render with `--mono`. "
                 "V4 and V3 recipes enforce scratch mode and need no profiles. The V2 car, bike, duck, "
                 "hinge, gunshot and siren use spectral measurements of the corresponding "
                 "[studio clips](studio) by cuppacodes. The engine synthesizes the tones and "

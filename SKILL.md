@@ -22,7 +22,7 @@ For reuse and direct links, check the [public audio library](https://github.com/
 
 For an original effect or editable variation, start with the [local engine](references/engine.md). Run `python scripts/synth.py list` from this skill folder. If the skill already has a virtual environment, use `.venv/bin/python` on macOS and Linux or `.venv/Scripts/python.exe` on Windows for all commands.
 
-Adapt the closest preset or build a JSON patch. For a listening sample, render stereo, e.g. `python scripts/synth.py render hinge_v4 --scratch -o /path/to/door.wav --stereo --stems`. Write to a fresh path in the user's project. Use `--mono` for game emitters and `--fivem` for a native one-shot resource. The builder is optional for ordinary WAVs.
+Adapt the closest preset or build a JSON patch. For a listening sample, render stereo, e.g. `python scripts/synth.py render hinge_v4 --scratch -o /path/to/door.wav --stereo --stems`. Write to a fresh path in the user's project. For moving game emitters remove `travel` from every layer (set V3 `speed` to zero), then render with `--mono`. Use `--fivem` for a native one-shot resource. The builder is optional for ordinary WAVs.
 
 For original synthesis prefer [V4 from scratch](references/engine.md#v4-from-scratch). Try `python scripts/synth.py render hinge_v4 --scratch --stereo -o out/pin.wav`. When the request excludes references, design by event and ear without consulting recordings, profiles, measured curves or external generators. Keep `scratch` true. Follow the [research and listening guide](references/realism.md) for cue-specific tests and blind pairs at matched levels. Fix gesture, pitch, noise and space separately.
 

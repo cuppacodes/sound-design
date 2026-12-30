@@ -106,6 +106,38 @@ class SynthTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "travel"):
                 render(p)
 
+    def test_direction_and_ground(self):
+        from foley.space import travel_path
+
+        rate = 48000
+        x = np.sin(2 * np.pi * 4300 * np.arange(rate * 2) / rate)
+        front, _ = travel_path(x, rate, 32, 8, focus=1, ground=0)
+        rear, _ = travel_path(x, rate, 32, 8, focus=-1, ground=0)
+        self.assertGreater(np.std(front[:12000]), np.std(rear[:12000]))
+        self.assertLess(np.std(front[-12000:]), np.std(rear[-12000:]))
+        x[:] = 0
+        x[0] = 1
+        dry, _ = travel_path(x, rate, 32, 8, ground=0)
+        wet, _ = travel_path(x, rate, 32, 8, ground=0.5)
+        distance = np.hypot(8, 32 * (len(x) - 1) / rate / 2)
+        delay = (np.hypot(distance, 2.4) - distance) * rate / 343
+        self.assertAlmostEqual(np.flatnonzero(wet - dry)[0], np.ceil(delay))
+
+    def test_firing_count(self):
+        from foley.organic import cylinder_bank
+
+        for bike, expected in [(False, 120), (True, 60)]:
+            c = Clock(48000, 48000, np.random.default_rng(42))
+            with (
+                patch.object(c, "drift", return_value=np.zeros(c.n)),
+                patch.object(c, "modes", wraps=c.modes) as modes,
+            ):
+                cylinder_bank(c, 1800, 0.5, bike=bike)
+            # The intake force is the merged train before the body resonance.
+            impulses = modes.call_args_list[-3].args[0]
+            events = np.count_nonzero(np.diff((impulses > 0).astype(int), prepend=0) == 1)
+            self.assertEqual(events, expected)
+
     def test_contact_and_breath(self):
         from foley.organic import bearing, waterfowl
 
